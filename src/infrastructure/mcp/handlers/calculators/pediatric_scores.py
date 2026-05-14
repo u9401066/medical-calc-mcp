@@ -5,11 +5,12 @@ Handlers for pediatric assessment calculators:
 - APGAR Score (Newborn assessment)
 - PEWS (Pediatric Early Warning Score)
 - pSOFA (Pediatric SOFA)
+- Phoenix Sepsis Score / Phoenix-8 (2024 Pediatric Sepsis Consensus)
 - PIM3 (Pediatric Index of Mortality 3)
 - Pediatric GCS (Age-adapted Glasgow Coma Scale)
 """
 
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
 from mcp.server.fastmcp import FastMCP
 
@@ -189,6 +190,78 @@ def register_pediatric_score_tools(mcp: FastMCP, use_case: CalculateUseCase) -> 
             "on_mechanical_ventilation": on_mechanical_ventilation,
         }
         return use_case.execute(CalculateRequest(tool_id="pediatric_sofa", params=params)).to_dict()
+
+    # ========================================
+    # Phoenix Sepsis Score / Phoenix-8
+    # ========================================
+    @mcp.tool()
+    def calculate_phoenix_sepsis(
+        spo2_fio2_ratio: Optional[float] = None,
+        pao2_fio2_ratio: Optional[float] = None,
+        respiratory_support: Literal["none", "non_invasive", "invasive_mv"] = "none",
+        vasoactive_agents: int = 0,
+        lactate: Optional[float] = None,
+        map_mmhg: Optional[float] = None,
+        age_months: Optional[int] = None,
+        platelets: Optional[float] = None,
+        inr: Optional[float] = None,
+        ddimer: Optional[float] = None,
+        fibrinogen: Optional[float] = None,
+        gcs: Optional[int] = None,
+        suspected_infection: bool = True,
+    ) -> dict[str, Any]:
+        """
+        🐦 Phoenix Sepsis Score / Phoenix-8: 2024 小兒敗血症共識標準
+
+        適用 0-17 歲疑似/確診感染兒童，取代 2005 SIRS-based 小兒敗血症定義。
+
+        **四大器官面向 (總分 0-13):**
+        1. 呼吸 (0-3): SpO2/FiO2 或 PaO2/FiO2，依呼吸支持類型判定
+        2. 心血管 (0-6): 升壓藥數量、乳酸、年齡調整 MAP
+        3. 凝血 (0-2): 血小板、INR、D-dimer、纖維蛋白原
+        4. 神經 (0-2): GCS
+
+        **診斷門檻:**
+        - Phoenix ≥2 + 疑似/確診感染: 小兒敗血症
+        - Phoenix ≥2 + 心血管分數 ≥1: 小兒敗血症休克
+        - Phoenix-8 ≥8: 資源有限環境重度器官功能障礙門檻
+
+        **參考文獻:** Schlapbach 2024. PMID: 38245889
+
+        Args:
+            spo2_fio2_ratio: SpO2/FiO2 比值
+            pao2_fio2_ratio: PaO2/FiO2 比值，可替代 SpO2/FiO2
+            respiratory_support: "none", "non_invasive", "invasive_mv"
+            vasoactive_agents: 使用中升壓/強心藥數量
+            lactate: 乳酸 (mmol/L)
+            map_mmhg: 平均動脈壓 (mmHg)
+            age_months: 年齡（月）；提供 MAP 時必填
+            platelets: 血小板 (×10⁹/L)
+            inr: INR
+            ddimer: D-dimer (mg/L FEU)
+            fibrinogen: 纖維蛋白原 (mg/dL)
+            gcs: Glasgow Coma Scale (3-15)
+            suspected_infection: 是否疑似或確診感染
+
+        Returns:
+            Phoenix 分數、敗血症/休克判定與 Phoenix-8 解讀
+        """
+        params = {
+            "spo2_fio2_ratio": spo2_fio2_ratio,
+            "pao2_fio2_ratio": pao2_fio2_ratio,
+            "respiratory_support": respiratory_support,
+            "vasoactive_agents": vasoactive_agents,
+            "lactate": lactate,
+            "map_mmhg": map_mmhg,
+            "age_months": age_months,
+            "platelets": platelets,
+            "inr": inr,
+            "ddimer": ddimer,
+            "fibrinogen": fibrinogen,
+            "gcs": gcs,
+            "suspected_infection": suspected_infection,
+        }
+        return use_case.execute(CalculateRequest(tool_id="phoenix_sepsis", params=params)).to_dict()
 
     # ========================================
     # PIM3 (Pediatric Index of Mortality 3)

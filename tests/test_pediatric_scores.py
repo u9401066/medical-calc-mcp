@@ -16,6 +16,7 @@ from src.domain.services.calculators import (
     PediatricGCSCalculator,
     PediatricSOFACalculator,
     PEWSCalculator,
+    PhoenixSepsisCalculator,
     PIM3Calculator,
 )
 
@@ -182,6 +183,89 @@ class TestPediatricSOFA:
             calc.calculate(age_group="invalid", pao2_fio2_ratio=400, platelets=200, bilirubin=1.0, gcs_score=15, creatinine=0.5)
 
 
+class TestPhoenixSepsis:
+    """Tests for Phoenix Sepsis Score / Phoenix-8."""
+
+    def test_metadata(self) -> None:
+        """Test Phoenix Sepsis metadata."""
+        calc = PhoenixSepsisCalculator()
+        meta = calc.metadata
+        assert meta.low_level.tool_id == "phoenix_sepsis"
+        assert "pediatric sepsis" in meta.low_level.purpose.lower()
+        assert len(meta.references) == 1
+
+    def test_normal_values(self) -> None:
+        """Test normal inputs score 0."""
+        calc = PhoenixSepsisCalculator()
+        result = calc.calculate(age_months=96, map_mmhg=70, gcs=15, suspected_infection=True)
+        assert result.value == 0
+        assert result.calculation_details is not None
+        assert result.calculation_details["sepsis_criteria_met"] is False
+        assert result.calculation_details["phoenix_8_threshold_met"] is False
+
+    def test_sepsis_and_shock_threshold(self) -> None:
+        """Test Phoenix sepsis and septic shock criteria."""
+        calc = PhoenixSepsisCalculator()
+        result = calc.calculate(
+            spo2_fio2_ratio=250,
+            respiratory_support="non_invasive",
+            lactate=5,
+            suspected_infection=True,
+        )
+        assert result.value == 2
+        assert result.calculation_details is not None
+        assert result.calculation_details["component_scores"]["respiratory"] == 1
+        assert result.calculation_details["component_scores"]["cardiovascular"] == 1
+        assert result.calculation_details["sepsis_criteria_met"] is True
+        assert result.calculation_details["septic_shock_criteria_met"] is True
+
+    def test_maximum_score_and_phoenix_8(self) -> None:
+        """Test maximum score reaches 13 and Phoenix-8 threshold."""
+        calc = PhoenixSepsisCalculator()
+        result = calc.calculate(
+            spo2_fio2_ratio=100,
+            respiratory_support="invasive_mv",
+            vasoactive_agents=3,
+            lactate=11,
+            map_mmhg=30,
+            age_months=144,
+            platelets=50,
+            inr=1.5,
+            ddimer=3,
+            fibrinogen=80,
+            gcs=10,
+        )
+        assert result.value == 13
+        assert result.calculation_details is not None
+        assert result.calculation_details["component_scores"] == {
+            "respiratory": 3,
+            "cardiovascular": 6,
+            "coagulation": 2,
+            "neurological": 2,
+        }
+        assert result.calculation_details["phoenix_8_threshold_met"] is True
+
+    def test_pao2_fio2_substitution(self) -> None:
+        """Test PaO2/FiO2 can substitute for SpO2/FiO2."""
+        calc = PhoenixSepsisCalculator()
+        result = calc.calculate(pao2_fio2_ratio=150, respiratory_support="non_invasive")
+        assert result.value == 2
+        assert result.calculation_details is not None
+        assert result.calculation_details["component_scores"]["respiratory"] == 2
+
+    def test_map_requires_age_months(self) -> None:
+        """Test age is required for MAP scoring."""
+        calc = PhoenixSepsisCalculator()
+        with pytest.raises(ValueError):
+            calc.calculate(map_mmhg=40)
+
+    def test_invalid_age_range(self) -> None:
+        """Test Phoenix age range is 0-17 years."""
+        calc = PhoenixSepsisCalculator()
+        with pytest.raises(ValueError):
+            calc.calculate(age_months=216)
+
+
 class TestPIM3:
     """Tests for Pediatric Index of Mortality 3."""
 
@@ -320,6 +404,7 @@ class TestIntegration:
             APGARScoreCalculator(),
             PEWSCalculator(),
             PediatricSOFACalculator(),
+            PhoenixSepsisCalculator(),
             PIM3Calculator(),
             PediatricGCSCalculator(),
         ]
@@ -348,6 +433,12 @@ class TestIntegration:
         # pSOFA
         psofa = PediatricSOFACalculator()
         result = psofa.calculate("5-12y", 400, 200, 0.5, 15, 0.5)
+        assert result.calculation_details is not None
+        assert "next_step" in result.calculation_details
+
+        # Phoenix Sepsis
+        phoenix = PhoenixSepsisCalculator()
+        result = phoenix.calculate()
         assert result.calculation_details is not None
         assert "next_step" in result.calculation_details
 
