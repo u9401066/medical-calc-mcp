@@ -4,6 +4,14 @@
 
 例如同一名稱的量表有更新版本，先核對公式和分界點。若定義改變，需增加可區分的版本、測例與相容策略。新推導的研究公式需先完成來源、適用性和獨立驗算審查才能納入。量表風險值不能直接當成個案因果結論。
 
+## 從實數定理到計分實作
+
+以 [ShockIndexCalculator](../src/domain/services/calculators/shock_index.py#L172) 為例，令 h 為每分鐘心跳數、p 為收縮壓（mmHg）。有限且通過範圍檢查時 p > 0。可直接查 Mathlib 的 [div_lt_iff₀](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Algebra/Order/GroupWithZero/Unbundled/Basic.lean#L1134) 和 [div_lt_div_of_pos_right](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Algebra/Order/GroupWithZero/Unbundled/Basic.lean#L1192)。實數下 h/p < t 等價於 h < t·p，固定 p 時比值隨 h 嚴格遞增。
+
+程式先以浮點數計算，再以 `round(h / p, 2)` 分類。成人合成輸入中，200/201 嚴格小於 1，計分與 100/100 同為 1.00。199/200 的 Python 結果為 0.99。直接用未捨入比值判斷閾值會改變分支。調整順序前應核對原量表版本，針對實際輸出與解讀分別保留邊界案例。
+
+以上為固定版本的定理對照。本庫未用 Lean 驗證 Python 浮點語義、閾值的臨床有效性或完整計分流程。
+
 ## 相依與驗收
 
 Python 支援從 3.11 起，建議以 3.12 開發。執行 `uv sync --locked --extra dev --group dev`。目前使用 `mcp.server.fastmcp.FastMCP`，獨立程序鎖定 MCP 1.30.0。遷移 2.x 前先驗證工具結構、stdio、SSE、Streamable HTTP 和自訂路由。Starlette 1.10.0、Pydantic 2.14.4、pytest 9.2.0、mypy 2.4.1 及 Ruff 0.17.7 可與推導環境採同版。
