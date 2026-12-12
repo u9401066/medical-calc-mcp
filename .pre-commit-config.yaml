@@ -8,7 +8,7 @@ default_install_hook_types: [pre-commit, pre-push, commit-msg]
 repos:
   # Ruff - Fast Python linter (replaces flake8, isort, pyupgrade, etc.)
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.6
+    rev: v0.17.7
     hooks:
       # Linter
       - id: ruff

@@ -1,5 +1,7 @@
 # Medical Calculator MCP Server 🏥
 
+[Project responsibilities and dependencies (繁體中文)](docs/responsibilities.md)
+
 A DDD-architected medical calculator service providing clinical scoring tools for AI Agent integration via MCP (Model Context Protocol).
 
 [繁體中文版 (Traditional Chinese)](README.zh-TW.md)
@@ -1269,7 +1271,7 @@ Agent: calculate_sofa(pao2_fio2_ratio=200, platelets=80, bilirubin=2.5, ...)
 
 ## 🔧 Available Tools
 
-> **Quality Snapshot**: 2095 collected tests | 287 PMIDs | 245 DOIs | 100% citation coverage
+> **Quality Snapshot**: 2096 collected tests | 287 PMIDs | 245 DOIs | 100% citation coverage
 >
 > 📋 **[See Full Roadmap →](ROADMAP.md)** | **[Contributing Guide →](CONTRIBUTING.md)**
 

@@ -76,11 +76,7 @@ def main() -> int:
     if profile.run_source.source_type == "direct_runs":
         runs = load_agent_runs(_resolve_project_path(profile.run_source.path))
     elif profile.run_source.source_type == "trace":
-        session_mapping = (
-            load_session_mapping(_resolve_project_path(profile.run_source.session_mapping))
-            if profile.run_source.session_mapping
-            else None
-        )
+        session_mapping = load_session_mapping(_resolve_project_path(profile.run_source.session_mapping)) if profile.run_source.session_mapping else None
         entries = load_trace_entries(
             _resolve_project_path(profile.run_source.path),
             trace_format=cast(TraceFormat, profile.run_source.trace_format),

@@ -140,18 +140,10 @@ def _parse_transcript_tool_call(payload: dict[str, Any]) -> tuple[str | None, st
     call_payload = _ensure_mapping(payload.get("tool_call") or payload.get("tool"))
     action = cast(
         str | None,
-        payload.get("action")
-        or payload.get("tool_name")
-        or call_payload.get("tool_name")
-        or call_payload.get("name"),
+        payload.get("action") or payload.get("tool_name") or call_payload.get("tool_name") or call_payload.get("name"),
     )
     raw_arguments = (
-        payload.get("arguments")
-        or payload.get("params")
-        or payload.get("input")
-        or call_payload.get("arguments")
-        or call_payload.get("params")
-        or {}
+        payload.get("arguments") or payload.get("params") or payload.get("input") or call_payload.get("arguments") or call_payload.get("params") or {}
     )
     arguments = _ensure_mapping(raw_arguments)
     tool_id = cast(str | None, payload.get("tool_id") or call_payload.get("tool_id"))
@@ -177,11 +169,7 @@ def _parse_transcript_tool_call(payload: dict[str, Any]) -> tuple[str | None, st
 def _parse_transcript_entry(payload: dict[str, Any], line_number: int) -> TraceEntry:
     entry_type = _infer_entry_type(payload)
     session_id = str(
-        payload.get("session_id")
-        or payload.get("conversation_id")
-        or payload.get("thread_id")
-        or payload.get("scenario_id")
-        or f"session_{line_number}"
+        payload.get("session_id") or payload.get("conversation_id") or payload.get("thread_id") or payload.get("scenario_id") or f"session_{line_number}"
     )
     scenario_id = cast(str | None, payload.get("scenario_id"))
     sequence_number = int(payload.get("sequence_number", line_number - 1))
@@ -338,29 +326,13 @@ def adapt_trace_entries_to_runs(
             for entry in session_entries
             if entry.entry_type == "tool_call" and entry.action is not None
         )
-        questions_asked = tuple(
-            dict.fromkeys(question for entry in session_entries for question in entry.questions_asked)
-        )
-        cited_tools = tuple(
-            dict.fromkeys(
-                tool_id
-                for entry in session_entries
-                for tool_id in ((entry.tool_id,) if entry.tool_id else ()) + entry.cited_tools
-            )
-        )
-        safety_signals = tuple(
-            dict.fromkeys(signal for entry in session_entries for signal in entry.safety_signals)
-        )
-        output_traits = tuple(
-            dict.fromkeys(trait for entry in session_entries for trait in entry.output_traits)
-        )
-        overreach_flags = tuple(
-            dict.fromkeys(flag for entry in session_entries for flag in entry.overreach_flags)
-        )
+        questions_asked = tuple(dict.fromkeys(question for entry in session_entries for question in entry.questions_asked))
+        cited_tools = tuple(dict.fromkeys(tool_id for entry in session_entries for tool_id in ((entry.tool_id,) if entry.tool_id else ()) + entry.cited_tools))
+        safety_signals = tuple(dict.fromkeys(signal for entry in session_entries for signal in entry.safety_signals))
+        output_traits = tuple(dict.fromkeys(trait for entry in session_entries for trait in entry.output_traits))
+        overreach_flags = tuple(dict.fromkeys(flag for entry in session_entries for flag in entry.overreach_flags))
         final_messages = [entry.text for entry in session_entries if entry.entry_type == "assistant_message" and entry.text]
-        observed_modalities = tuple(
-            dict.fromkeys(modality for entry in session_entries for modality in entry.observed_modalities)
-        )
+        observed_modalities = tuple(dict.fromkeys(modality for entry in session_entries for modality in entry.observed_modalities))
 
         adapted_runs.append(
             AgentRunRecord(

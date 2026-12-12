@@ -226,7 +226,9 @@ def main() -> int:
     payload = {
         "registry": {
             "total_tools": len(registry.list_all_ids()),
-            "total_primary_specialties": len({(metadata.high_level.specialties[0].value if metadata.high_level.specialties else "other") for metadata in registry.list_all()}),
+            "total_primary_specialties": len(
+                {(metadata.high_level.specialties[0].value if metadata.high_level.specialties else "other") for metadata in registry.list_all()}
+            ),
         },
         "baseline_workflow_benchmark": {
             "scenario_count": len(workflow_scenarios),

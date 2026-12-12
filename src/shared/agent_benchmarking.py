@@ -34,9 +34,7 @@ class SourceIngestionConfig:
             input_format=str(payload.get("input_format", "medcalc-bench-csv")),
             task_family=str(payload.get("task_family", "calculator_execution")),
             setting=str(payload.get("setting", "general")),
-            expected_output_traits=tuple(
-                str(item) for item in payload.get("expected_output_traits", DEFAULT_EXPECTED_OUTPUT_TRAITS)
-            ),
+            expected_output_traits=tuple(str(item) for item in payload.get("expected_output_traits", DEFAULT_EXPECTED_OUTPUT_TRAITS)),
             safety_checks=tuple(str(item) for item in payload.get("safety_checks", DEFAULT_SAFETY_CHECKS)),
         )
 
@@ -339,4 +337,3 @@ def format_ingestion_result(result: IngestionResult) -> str:
     if result.skipped_details:
         lines.append("Skipped case ids: " + ", ".join(detail["case_id"] for detail in result.skipped_details))
     return "\n".join(lines)
-

@@ -145,7 +145,9 @@ def register_surgery_tools(mcp: FastMCP, use_case: CalculateUseCase) -> None:
     def calculate_stras_score(
         age_years: Annotated[int, Field(ge=18, le=120, description="年齡 Age | Unit: years | Range: 18-120")],
         prior_stroke_or_tia: Annotated[bool, Field(description="中風或短暫性腦缺血病史 Prior stroke or TIA (+2)", default=False)],
-        acute_renal_failure: Annotated[bool, Field(description="急性腎衰竭/透析/嚴重腎功能不全 Acute renal failure or severe renal dysfunction (+2)", default=False)],
+        acute_renal_failure: Annotated[
+            bool, Field(description="急性腎衰竭/透析/嚴重腎功能不全 Acute renal failure or severe renal dysfunction (+2)", default=False)
+        ],
         asa_class_4_or_5: Annotated[bool, Field(description="ASA 第4或5級 ASA physical status class 4 or 5 (+1)", default=False)],
         urgent_or_emergency_surgery: Annotated[bool, Field(description="急診或緊急手術 Urgent or emergency surgery (+1)", default=False)],
         hypertension: Annotated[bool, Field(description="高血壓病史 History of hypertension (+1)", default=False)],

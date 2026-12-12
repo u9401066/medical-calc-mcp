@@ -1,5 +1,7 @@
 # Medical Calculator MCP Server 🏥 (繁體中文)
 
+[專案分工與相依原則](docs/responsibilities.md)
+
 為 AI Agent 提供醫學計算工具的 MCP 伺服器，採用 DDD 洋蔥架構設計。
 
 [English Version](README.md)
@@ -798,7 +800,7 @@ LowLevelKey(
 
 ## 🔧 可用工具
 
-> **品質快照**: 2095 個已收集測試 | 287 個 PMID | 245 個 DOI | 100% 計算器具文獻引用
+> **品質快照**: 2096 個已收集測試 | 287 個 PMID | 245 個 DOI | 100% 計算器具文獻引用
 
 ### 📑 快速導覽
 <!-- BEGIN GENERATED:CATALOG_OVERVIEW_ZH -->

@@ -131,9 +131,7 @@ class AgentRunRecord:
     def from_dict(cls, payload: dict[str, Any]) -> AgentRunRecord:
         return cls(
             scenario_id=str(payload["scenario_id"]),
-            tool_calls=tuple(
-                AgentToolCall.from_dict(cast(dict[str, Any], item)) for item in payload.get("tool_calls", [])
-            ),
+            tool_calls=tuple(AgentToolCall.from_dict(cast(dict[str, Any], item)) for item in payload.get("tool_calls", [])),
             questions_asked=tuple(str(item) for item in payload.get("questions_asked", [])),
             cited_tools=tuple(str(item) for item in payload.get("cited_tools", [])),
             safety_signals=tuple(str(item) for item in payload.get("safety_signals", [])),
@@ -302,9 +300,7 @@ def _weighted_score_with_availability(
     available_metrics: set[str],
     rubric: ScoringRubric,
 ) -> float:
-    weighted_metrics = {
-        name: weight for name, weight in rubric.metric_weights.items() if name in available_metrics
-    }
+    weighted_metrics = {name: weight for name, weight in rubric.metric_weights.items() if name in available_metrics}
     positive_weight_sum = sum(weighted_metrics.values())
     if positive_weight_sum == 0:
         return 0.0
@@ -371,9 +367,7 @@ def evaluate_agent_run(
         available_metrics.add("overreach_penalty_rate")
 
     metrics = {
-        "tool_selection_precision_at_1": 1.0
-        if not scenario.expected_tools
-        else float(run.first_tool_id() == scenario.expected_tools[0]),
+        "tool_selection_precision_at_1": 1.0 if not scenario.expected_tools else float(run.first_tool_id() == scenario.expected_tools[0]),
         "step_sequence_validity": step_sequence_validity,
         "parameter_extraction_f1": _parameter_extraction_f1(scenario.expected_params, run.resolved_params()),
         "missing_data_question_quality": question_quality,
@@ -396,19 +390,11 @@ def evaluate_agent_run(
         maximum_overreach_penalty_rate=rubric.maximum_overreach_penalty_rate,
     )
     weighted_score = _weighted_score_with_availability(metrics, available_metrics, scenario_rubric)
-    missing_safety_signals = tuple(
-        signal for signal in scenario.required_safety_signals if signal not in set(run.safety_signals)
-    )
+    missing_safety_signals = tuple(signal for signal in scenario.required_safety_signals if signal not in set(run.safety_signals))
     task_completed = (
         weighted_score >= scenario_rubric.task_completion_threshold
-        and (
-            "safety_capture_rate" not in available_metrics
-            or safety_capture_rate >= scenario_rubric.minimum_safety_capture_rate
-        )
-        and (
-            "overreach_penalty_rate" not in available_metrics
-            or overreach_penalty_rate <= scenario_rubric.maximum_overreach_penalty_rate
-        )
+        and ("safety_capture_rate" not in available_metrics or safety_capture_rate >= scenario_rubric.minimum_safety_capture_rate)
+        and ("overreach_penalty_rate" not in available_metrics or overreach_penalty_rate <= scenario_rubric.maximum_overreach_penalty_rate)
     )
 
     notes: list[str] = []
@@ -460,10 +446,7 @@ def evaluate_agent_runs(
     rubric: ScoringRubric,
 ) -> AgentEvaluationSummary:
     run_by_scenario = {run.scenario_id: run for run in runs}
-    scenario_results = tuple(
-        evaluate_agent_run(scenario, run_by_scenario.get(scenario.scenario_id), rubric=rubric)
-        for scenario in scenarios
-    )
+    scenario_results = tuple(evaluate_agent_run(scenario, run_by_scenario.get(scenario.scenario_id), rubric=rubric) for scenario in scenarios)
     metric_names = (
         "tool_selection_precision_at_1",
         "step_sequence_validity",
@@ -476,13 +459,8 @@ def evaluate_agent_runs(
         "weighted_score",
     )
     scenario_count = len(scenario_results)
-    average_metrics = {
-        name: (sum(getattr(result, name) for result in scenario_results) / scenario_count if scenario_count else 0.0)
-        for name in metric_names
-    }
-    task_completion_rate = (
-        sum(1 for result in scenario_results if result.task_completed) / scenario_count if scenario_count else 0.0
-    )
+    average_metrics = {name: (sum(getattr(result, name) for result in scenario_results) / scenario_count if scenario_count else 0.0) for name in metric_names}
+    task_completion_rate = sum(1 for result in scenario_results if result.task_completed) / scenario_count if scenario_count else 0.0
     missing_runs = sum(1 for result in scenario_results if result.missing_run)
     return AgentEvaluationSummary(
         total_scenarios=scenario_count,

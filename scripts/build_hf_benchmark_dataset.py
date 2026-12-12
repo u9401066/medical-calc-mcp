@@ -169,13 +169,7 @@ def parse_guideline_tool_domains() -> dict[str, tuple[str, ...]]:
             tool_id = raw_tool.strip()
             if not tool_id:
                 continue
-            normalized = (
-                tool_id.replace(" ", "_")
-                .replace("&", "and")
-                .replace("/", "_")
-                .replace("-", "_")
-                .replace(".", "")
-            )
+            normalized = tool_id.replace(" ", "_").replace("&", "and").replace("/", "_").replace("-", "_").replace(".", "")
             normalized = normalized.lower()
             alias_map = {
                 "news2": "news_score",
@@ -618,7 +612,15 @@ def build_seed_cases(
     for extracted_call, calculator, expected_value in ordered_payloads:
         tool_id = calculator.tool_id
         per_tool_counter[tool_id] += 1
-        cases.append(_build_case(calculator=calculator, params=extracted_call.kwargs, expected_value=expected_value, extracted_call=extracted_call, ordinal=per_tool_counter[tool_id]))
+        cases.append(
+            _build_case(
+                calculator=calculator,
+                params=extracted_call.kwargs,
+                expected_value=expected_value,
+                extracted_call=extracted_call,
+                ordinal=per_tool_counter[tool_id],
+            )
+        )
     return cases
 
 
