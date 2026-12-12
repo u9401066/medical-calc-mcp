@@ -357,7 +357,7 @@ uv run python -m src.main --mode http
 
 | 模式 | 指令 | 連接埠 | 適用場景 |
 |------|---------|------|----------|
-| **api** | `python src/main.py --mode api` | 8080 | 自定義 Agent、Web 應用、腳本 |
+| **api** | `uv run --locked medical-calc-api` | 8080 | 自定義 Agent、Web 應用、腳本 |
 | **sse** | `python src/main.py --mode sse` | 8000 | 遠端 MCP 客戶端、Docker |
 | **stdio** | `python src/main.py --mode stdio` | - | 本地 Claude Desktop、VS Code |
 
@@ -409,7 +409,7 @@ print(f"SOFA Score: {result['result']['value']}")
 
 ```bash
 # 啟動 API 伺服器
-python src/main.py --mode api --port 8080
+uv run --locked medical-calc-api
 
 # 測試端點
 curl http://localhost:8080/health
@@ -439,7 +439,7 @@ docker build -t medical-calc-mcp .
 docker run -p 8000:8000 medical-calc-mcp
 
 # 檢查服務是否運行
-curl -sf http://localhost:8000/sse -o /dev/null && echo "OK"
+curl -sf http://localhost:8000/health -o /dev/null && echo "OK"
 ```
 
 ### 傳輸模式
@@ -697,7 +697,7 @@ docker-compose -f docker-compose.https.yml up -d
 
 ```bash
 # 啟動 API 伺服器
-python src/main.py --mode api --port 8080
+uv run --locked medical-calc-api
 
 # 使用 uvicorn（生產環境）
 uvicorn src.infrastructure.api.server:app --host 0.0.0.0 --port 8080

@@ -5,7 +5,6 @@ FROM python:3.11-slim
 
 LABEL maintainer="Medical-Calc-MCP"
 LABEL description="Medical Calculator MCP Server for AI Agent Integration"
-LABEL version="1.2.0"
 
 # Set working directory
 WORKDIR /app
@@ -16,19 +15,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install uv
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /uvx /bin/
 
 # Copy dependency files
 COPY pyproject.toml uv.lock ./
 
 # Install dependencies
-RUN uv sync --frozen --no-install-project
+RUN uv sync --locked --no-dev --no-install-project
 
 # Copy source code
+COPY README.md ./
+COPY data/formula_provenance.json ./data/
 COPY src/ ./src/
 
 # Install the project
-RUN uv sync --frozen
+RUN uv sync --locked --no-dev
 
 # Create non-root user for security
 RUN useradd --create-home --shell /bin/bash mcpuser

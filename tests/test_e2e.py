@@ -394,7 +394,7 @@ class TestDockerE2E:
     @pytest.fixture
     def docker_api_url(self) -> Any:
         """URL for Docker-based API"""
-        return os.environ.get("DOCKER_API_URL", "http://localhost:8000")
+        return os.environ.get("DOCKER_API_URL", "http://localhost:8080")
 
     @pytest.mark.skipif(not HTTPX_AVAILABLE, reason="httpx not installed")
     def test_docker_health(self, docker_api_url: Any) -> None:

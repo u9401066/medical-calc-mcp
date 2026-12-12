@@ -76,6 +76,9 @@ medical-calc-api = "src.infrastructure.api.server:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"data/formula_provenance.json" = "src/shared/formula_provenance.json"
+
 [tool.ruff]
 line-length = 160
 target-version = "py311"

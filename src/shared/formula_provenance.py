@@ -6,12 +6,17 @@ import json
 import re
 from datetime import UTC, datetime
 from functools import lru_cache
+from pathlib import Path
 from typing import cast
 
 from ..domain.value_objects.reference import Reference
 from .project_metadata import PROJECT_ROOT
 
-FORMULA_PROVENANCE_PATH = PROJECT_ROOT / "data" / "formula_provenance.json"
+# Wheels ship the manifest beside this module. Editable installs use the
+# repository copy so changes to the source manifest are visible immediately.
+FORMULA_PROVENANCE_PATH = Path(__file__).with_name("formula_provenance.json")
+if not FORMULA_PROVENANCE_PATH.is_file():
+    FORMULA_PROVENANCE_PATH = PROJECT_ROOT / "data" / "formula_provenance.json"
 ALLOWED_FORMULA_SOURCE_TYPES = ("original", "guideline", "derived")
 
 PMID_PATTERN = re.compile(r"^\d{1,9}$")

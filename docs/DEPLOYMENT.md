@@ -58,7 +58,7 @@ This guide explains how to deploy the Medical Calculator MCP Server as a standal
 uv sync
 
 # 啟動 REST API 伺服器
-uv run python -m src.main --mode api --port 8080
+uv run --locked medical-calc-api
 
 # 或使用 uvicorn（生產環境）
 uv run uvicorn src.infrastructure.api.server:app --host 0.0.0.0 --port 8080 --workers 4
@@ -241,14 +241,14 @@ docker run -d -p 8000:8000 --name mcp-sse \
 
 # 執行 REST API 模式
 docker run -d -p 8080:8080 --name mcp-api \
-  medical-calc-mcp python src/main.py --mode api --port 8080
+  --health-cmd="curl -fsS http://localhost:8080/health" medical-calc-mcp medical-calc-api
 ```
 
 ### Environment Variables | 環境變數
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `MCP_MODE` | `stdio` | 傳輸模式 (stdio, sse, http, api) |
+| `MCP_MODE` | `stdio` | MCP 傳輸模式 (stdio, sse, http) |
 | `MCP_HOST` | `0.0.0.0` | 綁定主機 |
 | `MCP_PORT` | `8000` | 綁定埠號 |
 | `API_PORT` | `8080` | REST API 埠號 |
@@ -540,7 +540,7 @@ sudo security add-trusted-cert -d -r trustRoot \
       "portMappings": [
         {"containerPort": 8080, "protocol": "tcp"}
       ],
-      "command": ["python", "src/main.py", "--mode", "api", "--port", "8080"],
+      "command": ["medical-calc-api"],
       "environment": [
         {"name": "LOG_LEVEL", "value": "INFO"}
       ]
@@ -558,6 +558,7 @@ gcloud builds submit --tag gcr.io/PROJECT_ID/medical-calc-mcp
 # 部署
 gcloud run deploy medical-calc-mcp \
   --image gcr.io/PROJECT_ID/medical-calc-mcp \
+  --command medical-calc-api \
   --platform managed \
   --port 8080 \
   --allow-unauthenticated
@@ -571,7 +572,7 @@ az container create \
   --name medical-calc-mcp \
   --image your-registry/medical-calc-mcp:latest \
   --ports 8080 \
-  --environment-variables MCP_MODE=api
+  --command-line medical-calc-api
 ```
 
 ---
@@ -833,7 +834,7 @@ location / {
 # 找出佔用埠號的程序
 lsof -i :8080
 # 或使用其他埠號
-python src/main.py --mode api --port 8081
+API_PORT=8081 uv run --locked medical-calc-api
 ```
 
 **2. Module not found | 找不到模組**

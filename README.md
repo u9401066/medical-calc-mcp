@@ -423,7 +423,7 @@ This project supports multiple deployment modes for different use cases:
 
 | Mode | Command | Port | Best For |
 |------|---------|------|----------|
-| **api** | `uv run python src/main.py --mode api` | 8080 | Custom agents, web apps, scripts |
+| **api** | `uv run --locked medical-calc-api` | 8080 | Custom agents, web apps, scripts |
 | **sse** | `uv run python src/main.py --mode sse` | 8000 | Remote MCP clients, Docker |
 | **stdio** | `uv run python src/main.py --mode stdio` | - | Local Claude Desktop, VS Code |
 
@@ -475,7 +475,7 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#-agent-integration-examples) for Lan
 
 ```bash
 # Start API server
-uv run python src/main.py --mode api --port 8080
+uv run --locked medical-calc-api
 
 # Test endpoints
 curl http://localhost:8080/health
@@ -505,7 +505,7 @@ docker build -t medical-calc-mcp .
 docker run -p 8000:8000 medical-calc-mcp
 
 # Check service is running
-curl -sf http://localhost:8000/sse -o /dev/null && echo "OK"
+curl -sf http://localhost:8000/health -o /dev/null && echo "OK"
 ```
 
 ### Transport Modes
@@ -595,7 +595,7 @@ services:
     build: .
     ports:
       - "8080:8080"
-    command: ["python", "src/main.py", "--mode", "api", "--port", "8080"]
+    command: ["medical-calc-api"]
 ```
 
 ---
@@ -885,7 +885,7 @@ Besides MCP protocol, the server also provides a **standalone REST API** for dir
 
 ```bash
 # Start API server
-uv run python src/main.py --mode api --port 8080
+uv run --locked medical-calc-api
 
 # With uvicorn (production)
 uv run uvicorn src.infrastructure.api.server:app --host 0.0.0.0 --port 8080

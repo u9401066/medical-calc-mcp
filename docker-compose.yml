@@ -14,7 +14,7 @@ services:
       - LOG_LEVEL=INFO
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-sf", "http://localhost:8000/sse", "-o", "/dev/null", "-m", "5"]
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health", "-o", "/dev/null", "-m", "5"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -37,11 +37,10 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - MCP_MODE=api
-      - MCP_HOST=0.0.0.0
+      - API_HOST=0.0.0.0
       - API_PORT=8080
       - LOG_LEVEL=INFO
-    command: ["python", "src/main.py", "--mode", "api", "--host", "0.0.0.0", "--port", "8080"]
+    command: ["medical-calc-api"]
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
