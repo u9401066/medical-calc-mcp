@@ -1,7 +1,7 @@
 # Medical Calculator MCP Server
 # Supports both STDIO (local) and SSE (remote) modes
 
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 LABEL maintainer="Medical-Calc-MCP"
 LABEL description="Medical Calculator MCP Server for AI Agent Integration"

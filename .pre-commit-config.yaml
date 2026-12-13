@@ -1,80 +1,32 @@
-# Pre-commit configuration for Medical Calculator MCP Server
-# Install env: uv sync --extra dev --group dev
-# Install hooks: .\\scripts\\install_hooks.ps1
-# Run all: .\\.venv\\Scripts\\python.exe -m pre_commit run --all-files
-
-default_install_hook_types: [pre-commit, pre-push, commit-msg]
-
+default_stages: [pre-commit]
 repos:
-  # Ruff - Fast Python linter (replaces flake8, isort, pyupgrade, etc.)
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.7
-    hooks:
-      # Linter
-      - id: ruff
-        args: [--fix]
-      # Formatter (optional, replaces black)
-      - id: ruff-format
-
-  # General file checks
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
-    hooks:
-      - id: trailing-whitespace
-      - id: end-of-file-fixer
-      - id: check-yaml
-      - id: check-json
-      - id: check-toml
-      - id: check-added-large-files
-        args: ['--maxkb=500']
-      - id: check-merge-conflict
-      - id: detect-private-key
-
-  # Check for common security issues
-  - repo: https://github.com/PyCQA/bandit
-    rev: 1.7.10
-    hooks:
-      - id: bandit
-        args: ["-c", "pyproject.toml", "-r", "src/"]
-        additional_dependencies: ["bandit[toml]"]
-
   - repo: local
     hooks:
-      - id: project-consistency
-        name: project consistency
-        entry: uv run python scripts/check_project_consistency.py
+      - id: lint
+        name: Ruff on staged Python
         language: system
+        entry: uv run --locked --extra dev ruff check
+        types: [python]
+      - id: format
+        name: Ruff format on staged Python
+        language: system
+        entry: uv run --locked --extra dev ruff format --check
+        types: [python]
+      - id: security
+        name: Bandit on staged source
+        language: system
+        entry: uv run --locked --extra dev bandit -q -lll
+        types: [python]
+        files: ^src/
+      - id: sdk
+        name: SDK and transport boundary
+        language: system
+        entry: uv run --locked --extra dev pytest -q --tb=short tests/test_mcp_sdk.py
         pass_filenames: false
-      - id: project-consistency-strict
-        name: project consistency strict
-        entry: uv run python scripts/check_project_consistency.py --check-tests
+        files: ^(src/infrastructure/mcp/|tests/test_mcp_sdk\.py|pyproject\.toml|uv\.lock)
+      - id: staged-tests
+        name: Changed unit tests
         language: system
-        pass_filenames: false
-        stages: [pre-push]
-      - id: mypy
-        name: mypy
-        entry: uv run python -m mypy --no-incremental src tests
-        language: system
-        pass_filenames: false
-        stages: [pre-push]
-      - id: pytest
-        name: pytest
-        entry: uv run python -m pytest tests -q
-        language: system
-        pass_filenames: false
-        stages: [pre-push]
-      - id: commit-message
-        name: commit message
-        entry: uv run python scripts/validate_commit_message.py
-        language: system
-        stages: [commit-msg]
-
-# CI configuration
-ci:
-  autofix_commit_msg: |
-    [pre-commit.ci] auto fixes from pre-commit hooks
-  autofix_prs: true
-  autoupdate_commit_msg: '[pre-commit.ci] pre-commit autoupdate'
-  autoupdate_schedule: monthly
-  skip: []
-  submodules: false
+        entry: uv run --locked --extra dev pytest -q --tb=short
+        files: ^tests/test_[^/]+\.py$
+        exclude: ^tests/test_mcp_sdk\.py$

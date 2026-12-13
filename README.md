@@ -6,10 +6,9 @@ A DDD-architected medical calculator service providing clinical scoring tools fo
 
 [繁體中文版 (Traditional Chinese)](README.zh-TW.md)
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![MCP SDK](https://img.shields.io/badge/MCP-FastMCP-green.svg)](https://github.com/modelcontextprotocol/python-sdk)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
+[![MCP SDK](https://img.shields.io/badge/MCP-MCPServer-green.svg)](https://github.com/modelcontextprotocol/python-sdk)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![CI](https://github.com/u9401066/medical-calc-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/u9401066/medical-calc-mcp/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-2073%20collected-brightgreen.svg)](#-development)
 [![References](https://img.shields.io/badge/references-244%20PMIDs%20|%20205%20DOIs-blue.svg)](#references)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
@@ -61,7 +60,7 @@ A DDD-architected medical calculator service providing clinical scoring tools fo
 
 ## 🎯 Features
 
-- **🔌 MCP Native Integration**: Built with FastMCP SDK for seamless AI agent integration
+- **🔌 MCP Native Integration**: Built with MCPServer SDK for seamless AI agent integration
 - **🔍 Intelligent Tool Discovery**: Two-level key system + Tool Relation Graph (Hypergraph) for smart tool selection
 - **🛡️ Smart Parameter Matching**: Alias support, fuzzy matching, and typo tolerance
 - **⚠️ Boundary Validation**: Literature-backed clinical range checking with automatic warnings
@@ -206,7 +205,7 @@ We employ a human-in-the-loop, AI-augmented workflow to ensure clinical accuracy
 | Decision | Rationale |
 |----------|-----------|
 | **DDD Onion** | Domain logic isolated from infrastructure |
-| **FastMCP** | Native Python MCP SDK, simple decorator-based API |
+| **MCPServer** | Native Python MCP SDK, simple decorator-based API |
 | **Dataclasses** | Immutable, type-safe entities |
 | **Two-Level Keys** | Enable both precise lookup and exploratory discovery |
 | **Layered Validation** | 3-layer validation (MCP/Application/Domain) |
@@ -248,7 +247,7 @@ We employ a human-in-the-loop, AI-augmented workflow to ensure clinical accuracy
 
 ### Prerequisites
 
-- Python 3.11+ (required by MCP SDK)
+- Python 3.12+ (required by MCP SDK)
 - **uv** package manager (recommended) - [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ### Installation
@@ -286,7 +285,7 @@ This repository is intentionally structured so OpenClaw-style crawlers, MCP regi
 
 - MCP server
 - medical calculator MCP
-- FastMCP
+- MCPServer
 - stdio MCP server
 - SSE MCP server
 - evidence-based medical scoring
@@ -560,7 +559,7 @@ uv run python -m src.main --mode http
 
 ### API Endpoints
 
-> ⚠️ FastMCP SSE mode only provides these endpoints:
+> ⚠️ MCPServer SSE mode only provides these endpoints:
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
@@ -1544,143 +1543,22 @@ doi:10.1056/NEJMoa2102953
 | Phase 13 | ✅ Complete | Additional Clinical Tools (ABCD2, mRS, TIMI STEMI, Rockall, FIB-4) |
 | Phase 17-18 | ✅ Complete | Obstetrics (Bishop, Ballard), Trauma (ISS, TBSA, Parkland) |
 
-### Quick Start (Developer)
+### Local development
+
+Use Python 3.12+ and MCP SDK 2.3.0. Install the locked dependencies and enable the local hook.
 
 ```bash
-# 1. Install uv (if not already installed)
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# 2. Setup environment and install dependencies
-uv sync
-
-# CI-parity install using the lock file
-uv sync --frozen --extra dev --group dev
-
-# 3. Run tests
-uv run pytest
-
-# 4. Run MCP server in dev mode
-uv run mcp dev src/main.py
+uv sync --locked --extra dev --group dev
+git config core.hooksPath .githooks
 ```
 
----
-
-## 🧪 Testing
-
-### Testing Strategy
-
-We maintain a high-quality codebase with **2,019 collected tests** and automated coverage reporting in CI.
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        Testing Pyramid                          │
-├─────────────────────────────────────────────────────────────────┤
-│                     E2E Tests (MCP Protocol)                     │
-│                    (700+ tests covering all tools)               │
-│                               ╱  ╲                               │
-│           Integration Tests              MCP Inspector           │
-│          (Use Cases + Registry)          (Manual Testing)        │
-│                  ╱              ╲                                │
-│      Unit Tests (Domain)    Validation Tests                     │
-│      (940+ tests for logic) (Parameter constraints)              │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-### Running Tests
-
-```bash
-# Run all tests
-uv run pytest
-
-# Run with coverage
-uv run pytest --cov=src --cov-report=html
-
-# Run specific layer tests
-uv run pytest tests/test_acid_base.py -v
-
-# Run with verbose output
-uv run pytest -v --tb=short
-```
-
-### Type Safety
-
-The project enforces **strict type checking** across the entire codebase.
-
-```bash
-# Run strict type check
-uv run mypy --no-incremental --strict src tests
-
-# Run linter
-uv run ruff check src tests
-
-# Auto-fix linting issues
-uv run ruff check --fix src tests
-```
-
-### API Contract
-
-The REST API OpenAPI contract is tracked as a generated artifact so schema drift is caught in CI before downstream clients break.
-
-```bash
-# Refresh the generated OpenAPI snapshot
-uv run python scripts/generate_openapi_spec.py
-
-# Refresh the generated REST API reference
-uv run python scripts/generate_rest_api_docs.py
-
-# Verify generated docs and API contract are current
-uv run python scripts/check_project_consistency.py --check-tests
-```
-
-Dependency upgrade policy is documented in [docs/DEPENDENCY_UPGRADE_PLAYBOOK.md](docs/DEPENDENCY_UPGRADE_PLAYBOOK.md).
-
-### CI/CD Pipeline
-
-The project uses GitHub Actions for continuous integration with the following features:
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Push to develop                          │
-├─────────────────────────────────────────────────────────────┤
-│  auto-fix:                                                  │
-│    • ruff check --fix (auto-fix linting)                    │
-│    • ruff format (auto-format code)                         │
-│    • uv lock (update dependency lock)                       │
-│    • Auto-commit back to develop [skip ci]                  │
-└─────────────────────────────────────────────────────────────┘
-                            ↓
-┌─────────────────────────────────────────────────────────────┐
-│                    test (3.11, 3.12, 3.13)                  │
-├─────────────────────────────────────────────────────────────┤
-│    • ruff check (lint)                                      │
-│    • ruff format --check (format check)                     │
-│    • mypy (type check)                                      │
-│    • pytest (tests + coverage ≥90%)                         │
-└─────────────────────────────────────────────────────────────┘
-                            ↓ (main only)
-┌─────────────────────────────────────────────────────────────┐
-│                    docker + release                         │
-├─────────────────────────────────────────────────────────────┤
-│    • Build & test Docker image (/health endpoint)           │
-│    • Auto-create GitHub Release when version changes        │
-└─────────────────────────────────────────────────────────────┘
-```
-
-| Feature | Description |
-|---------|-------------|
-| **Auto-fix on develop** | Automatically fix linting/formatting issues |
-| **Multi-Python testing** | Tests on Python 3.11, 3.12, 3.13 |
-| **Docker health check** | Uses `/health` endpoint for liveness probes |
-| **Auto-release** | Creates GitHub Release when `pyproject.toml` version changes |
-| **Concurrency control** | Cancels in-progress runs for same branch |
-
----
+GitHub Actions and bulk tests are disabled. Stage changes before running targeted pre-commit checks. See [contribution rules](CONTRIBUTING.md).
 
 ## 🛠️ Requirements
 
-- **Python 3.11+**
+- **Python 3.12+**
 - **[uv](https://docs.astral.sh/uv/)** - Fast Python package manager (required)
-- **MCP SDK** (FastMCP) - Installed automatically via `uv sync`
+- **MCP SDK** (MCPServer) - Installed automatically via `uv sync`
 
 ---
 
@@ -1726,5 +1604,5 @@ Apache 2.0 - See [LICENSE](LICENSE)
 ## 🙏 Acknowledgments
 
 - [Model Context Protocol](https://modelcontextprotocol.io/) - Anthropic's open protocol for AI-tool communication
-- [FastMCP](https://github.com/modelcontextprotocol/python-sdk) - Python SDK for MCP
+- [MCPServer](https://github.com/modelcontextprotocol/python-sdk) - Python SDK for MCP
 - Original authors of all cited medical calculators and scoring systems

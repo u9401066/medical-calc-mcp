@@ -25,7 +25,7 @@ HIGH-LEVEL TOOLS (Agent 決策層) - 3 個:
 
 from typing import Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from ....application.dto import DiscoveryMode, DiscoveryRequest
 from ....application.use_cases import DiscoveryUseCase
@@ -57,7 +57,7 @@ class DiscoveryHandler:
     the high-level / low-level separation.
     """
 
-    def __init__(self, mcp: FastMCP, registry: ToolRegistry):
+    def __init__(self, mcp: MCPServer, registry: ToolRegistry):
         self._mcp = mcp
         self._registry = registry
         self._use_case = DiscoveryUseCase(registry)

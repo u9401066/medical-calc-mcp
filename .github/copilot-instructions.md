@@ -1,3 +1,5 @@
+> 開發依 AGENTS.md，直接改寫並同步呼叫端。只跑本機 pre-commit 必要選測，停用 CI、全量測試與 pre-push。
+
 # Copilot Instructions for Medical Calculator MCP
 
 > Medical Calculator MCP Server - 醫學計算工具 MCP 伺服器
@@ -12,8 +14,8 @@
 | **測試數量** | 2073+ |
 | **測試覆蓋率** | 92% |
 | **文獻引用** | 244 PMIDs, 205 DOIs (100% 覆蓋) |
-| **架構** | DDD Onion + FastMCP |
-| **Python 版本** | 3.11+ |
+| **架構** | DDD Onion + MCPServer |
+| **Python 版本** | 3.12+ |
 | **套件管理** | uv |
 
 ## 🛠️ 開發環境
@@ -23,13 +25,7 @@
 uv sync
 
 # 執行測試
-uv run pytest
-
-# 執行型別檢查 (必須通過 --strict)
-uv run mypy --no-incremental --strict src tests
-
-# 執行 Lint 檢查
-uv run ruff check .
+git hook run pre-commit
 
 # 計算工具數量
 uv run python scripts/count_tools.py

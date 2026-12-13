@@ -22,7 +22,7 @@ LOW-LEVEL TOOLS (計算執行層) - 3 個:
 
 from typing import Any
 
-from mcp.server.fastmcp import Context, FastMCP
+from mcp.server.mcpserver import Context, MCPServer
 
 from ....application.dto import CalculateRequest, DiscoveryMode, DiscoveryRequest
 from ....application.use_cases import CalculateUseCase, DiscoveryUseCase
@@ -30,7 +30,7 @@ from ....domain.registry.tool_registry import ToolRegistry
 from ....infrastructure.logging import get_logger
 from ....shared.smart_input import resolve_identifier
 
-McpContext = Context[Any, Any, Any]
+McpContext = Context[Any, Any]
 
 # ============================================================================
 # OLD DESIGN: 75 個獨立工具 (已註解以節省 token)
@@ -71,7 +71,7 @@ class CalculatorHandler:
     - get_calculator_info() + get_calculation_schema() → get_tool_schema()
     """
 
-    def __init__(self, mcp: FastMCP, registry: ToolRegistry):
+    def __init__(self, mcp: MCPServer, registry: ToolRegistry):
         self._mcp = mcp
         self._registry = registry
         self._use_case = CalculateUseCase(registry)

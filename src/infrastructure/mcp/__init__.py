@@ -1,7 +1,7 @@
 """
 MCP Server Implementation
 
-Provides the FastMCP-based server for exposing medical calculators
+Provides the MCPServer-based server for exposing medical calculators
 via the Model Context Protocol.
 
 Architecture:

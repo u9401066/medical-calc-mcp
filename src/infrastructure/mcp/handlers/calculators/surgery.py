@@ -6,14 +6,14 @@ MCP tool handlers for surgical and perioperative risk calculators.
 
 from typing import Annotated, Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
 from .....application.dto import CalculateRequest
 from .....application.use_cases import CalculateUseCase
 
 
-def register_surgery_tools(mcp: FastMCP, use_case: CalculateUseCase) -> None:
+def register_surgery_tools(mcp: MCPServer, use_case: CalculateUseCase) -> None:
     """Register all surgery/perioperative calculator tools with MCP"""
 
     @mcp.tool()

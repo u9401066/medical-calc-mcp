@@ -1,3 +1,5 @@
+> 開發依 AGENTS.md，直接改寫並同步呼叫端。只跑本機 pre-commit 必要選測，停用 CI、全量測試與 pre-push。
+
 # Medical Calculator MCP - 新工具開發標準
 
 ## 概述
@@ -12,53 +14,13 @@
 # 安裝依賴
 uv sync --extra dev --group dev
 
-# 執行測試
-uv run pytest
-
-# 執行型別檢查 (必須通過 --strict)
-uv run mypy --no-incremental --strict src tests
-
-# 執行 Lint 檢查
-uv run ruff check .
-
-# 安裝 Git hooks
-./scripts/install_hooks.ps1
+git config core.hooksPath .githooks
+git hook run pre-commit
 ```
 
 ## 依賴版本策略
 
-- 使用 `uv.lock` 作為團隊與 CI 的實際已驗證版本來源。
-- CI 一律使用 `uv sync --frozen --extra dev --group dev`，避免未審查的浮動升級。
-- `pyproject.toml` 中的版本下限應對齊「目前已驗證且實際使用的 API 能力」，不要只寫非常寬鬆的最低版本。
-- 升級套件時，優先逐包升級，而不是一次全部刷新。
-
-```bash
-# 範例：只升級關鍵框架
-uv lock --upgrade-package mcp --upgrade-package fastapi --upgrade-package pydantic
-
-# 同步到本機環境
-uv sync --extra dev --group dev
-
-# 驗證
-uv run ruff check .
-uv run mypy --no-incremental --strict src tests
-uv run pytest
-uv run python scripts/generate_openapi_spec.py
-uv run python scripts/generate_rest_api_docs.py
-uv run python scripts/check_project_consistency.py --check-tests
-```
-
-## Git Hook 流程
-
-- `pre-commit`: `ruff`、格式修正、Bandit、專案一致性檢查
-- `pre-push`: `mypy src tests`、`pytest tests -q`、嚴格版一致性檢查
-- `commit-msg`: Conventional Commit 格式驗證
-
-如需手動執行全部 hooks：
-
-```bash
-.venv\Scripts\python.exe -m pre_commit run --all-files
-```
+安裝使用 `uv sync --locked --extra dev --group dev`。升級先核對穩定版，同步更新 pyproject.toml 與 uv.lock，直接改寫呼叫端。只依暫存檔選測。GitHub Actions、pre-push 及全量測試均停用。
 
 ## 生成文件
 

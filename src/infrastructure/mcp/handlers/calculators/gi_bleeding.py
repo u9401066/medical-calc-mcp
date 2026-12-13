@@ -13,13 +13,13 @@ References:
 
 from typing import Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .....application.dto import CalculateRequest
 from .....application.use_cases import CalculateUseCase
 
 
-def register_gi_bleeding_tools(mcp: FastMCP, use_case: CalculateUseCase) -> None:
+def register_gi_bleeding_tools(mcp: MCPServer, use_case: CalculateUseCase) -> None:
     """Register all GI bleeding calculator tools"""
 
     @mcp.tool()

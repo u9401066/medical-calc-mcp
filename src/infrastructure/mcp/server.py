@@ -41,7 +41,8 @@ import os
 from collections.abc import Awaitable, Callable
 from typing import Any, Optional, cast
 
-from mcp.server.fastmcp import FastMCP
+import uvicorn
+from mcp.server.mcpserver import MCPServer
 
 from ...domain.registry.tool_registry import ToolRegistry, get_registry
 from ...domain.services.calculators import CALCULATORS
@@ -64,7 +65,7 @@ class MedicalCalculatorServer:
     Main MCP Server for Medical Calculators.
 
     This class orchestrates:
-    - FastMCP server initialization
+    - MCPServer server initialization
     - Calculator registration
     - Handler registration (Discovery, Calculator)
     - Resource registration
@@ -100,13 +101,9 @@ class MedicalCalculatorServer:
         else:
             logger.info("Security features: DISABLED (default)")
 
-        # Create FastMCP server with network settings
-        self._mcp = FastMCP(
+        self._mcp = MCPServer(
             name=self._config.name,
-            json_response=self._config.json_response,
             instructions=self._config.instructions,
-            host=self._config.host,  # For SSE/HTTP transport
-            port=self._config.port,  # For SSE/HTTP transport
         )
 
         # Use singleton registry for consistency
@@ -212,8 +209,8 @@ class MedicalCalculatorServer:
         )
 
     @property
-    def mcp(self) -> FastMCP:
-        """Get the FastMCP server instance"""
+    def mcp(self) -> MCPServer:
+        """Get the MCPServer server instance"""
         return self._mcp
 
     @property
@@ -251,19 +248,24 @@ class MedicalCalculatorServer:
             # Run without SSL
             server.run(transport="sse")
         """
-        # Build run kwargs
-        run_kwargs: dict[str, str | None] = {}
-        if ssl_keyfile and ssl_certfile:
-            run_kwargs["ssl_keyfile"] = ssl_keyfile
-            run_kwargs["ssl_certfile"] = ssl_certfile
-
-        if transport == "http":
-            self._mcp.run(transport="streamable-http", **run_kwargs)
-        elif transport == "sse":
-            self._mcp.run(transport="sse", **run_kwargs)
-        else:
-            # stdio mode - SSL is not applicable
+        if transport == "stdio":
             self._mcp.run(transport="stdio")
+            return
+        if bool(ssl_keyfile) != bool(ssl_certfile):
+            raise ValueError("TLS requires both a key and a certificate")
+        if transport == "http":
+            app = self._mcp.streamable_http_app(host=self._config.host, json_response=self._config.json_response)
+        elif transport == "sse":
+            app = self._mcp.sse_app(host=self._config.host)
+        else:
+            raise ValueError(f"Unsupported transport: {transport}")
+        uvicorn.run(
+            app,
+            host=self._config.host,
+            port=self._config.port,
+            ssl_keyfile=ssl_keyfile,
+            ssl_certfile=ssl_certfile,
+        )
 
 
 # =============================================================================
@@ -283,9 +285,9 @@ def get_server() -> MedicalCalculatorServer:
     return _server
 
 
-# Export the mcp instance for FastMCP compatibility
+# Export the mcp instance for MCPServer compatibility
 # This is accessed after module is fully loaded
-def _get_mcp() -> FastMCP:
+def _get_mcp() -> MCPServer:
     return get_server().mcp
 
 

@@ -1,3 +1,5 @@
+> 開發依 AGENTS.md，直接改寫並同步呼叫端。只跑本機 pre-commit 必要選測，停用 CI、全量測試與 pre-push。
+
 # MedicalCalc MCP 的計算責任
 
 本庫維護指定版本的既有量表、醫學公式和評分解讀。使用者要執行已收錄計算時，由註冊表選定工具，驗證輸入、量綱、族群與時間窗後回傳結果。缺少必要值時列出缺口，禁止猜值。保留工具 ID、服務版本、來源、捨入與限制，交由呼叫端解讀。
@@ -14,9 +16,8 @@
 
 ## 相依與驗收
 
-Python 支援從 3.11 起，建議以 3.12 開發。執行 `uv sync --locked --extra dev --group dev`。目前使用 `mcp.server.fastmcp.FastMCP`，獨立程序鎖定 MCP 1.30.0。遷移 2.x 前先驗證工具結構、stdio、SSE、Streamable HTTP 和自訂路由。Starlette 1.10.0、Pydantic 2.14.4、pytest 9.2.0、mypy 2.4.1 及 Ruff 0.17.7 可與推導環境採同版。
+使用 Python 3.12 以上，執行 `uv sync --locked --extra dev --group dev`。採用 MCPServer 2.3.0，HTTP 與 SSE 由 Uvicorn 設定網路與 TLS。Starlette 1.10.0、Pydantic 2.14.4、pytest 9.2.0、mypy 2.4.1 及 Ruff 0.17.7 與推導環境同版。
 
-用 `uv run --no-sync` 執行 `ruff check .`、`ruff format --check src tests scripts`、`mypy --no-incremental src tests`、`pytest tests` 及 `python scripts/check_project_consistency.py --check-tests`。新增測試時同步更新文件中的收集數。測試生成的資料可驗收封裝與欄位一致性，不能作為獨立臨床驗證。
 
 ## 先判斷要回答的問題
 

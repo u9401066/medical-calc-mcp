@@ -4,7 +4,7 @@ Calculator Resources Handler
 MCP resource handlers for calculator information.
 """
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from src.infrastructure.mcp.guidance import TOOL_USAGE_SEQUENCE, get_tool_usage_playbook_markdown
 
@@ -21,7 +21,7 @@ class CalculatorResourceHandler:
     that can be loaded by AI agents.
     """
 
-    def __init__(self, mcp: FastMCP, registry: ToolRegistry):
+    def __init__(self, mcp: MCPServer, registry: ToolRegistry):
         self._mcp = mcp
         self._registry = registry
 

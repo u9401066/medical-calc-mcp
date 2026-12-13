@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -8,7 +8,7 @@ version = "1.6.2"
 description = "DDD-architected medical calculator MCP server with intelligent tool discovery"
 readme = "README.md"
 license = "Apache-2.0"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 authors = [
     { name = "u9401066" }
 ]
@@ -19,7 +19,6 @@ keywords = [
     "mcp-server",
     "model-context-protocol",
     "model-context-protocol-server",
-    "fastmcp",
     "medical-calculator",
     "clinical-decision-support",
     "ai-agent-tools",
@@ -34,18 +33,17 @@ classifiers = [
     "Intended Audience :: Healthcare Industry",
     "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
 ]
 dependencies = [
-    "mcp[cli]>=1.30.0,<2.0.0",
-    "pydantic>=2.12.5,<3.0.0",
-    "starlette>=1.3.1,<2.0.0",
-    "uvicorn>=0.40.0,<1.0.0",
-    "sse-starlette>=3.1.2,<4.0.0",
-    "fastapi>=0.163.2,<1.0.0",
-    "rapidfuzz>=3.14.3,<4.0.0",
+    "mcp[cli]==2.3.0",
+    "pydantic==2.14.4",
+    "starlette==1.10.0",
+    "uvicorn==0.56.0",
+    "sse-starlette==3.7.2",
+    "fastapi==0.168.0",
+    "rapidfuzz==3.14.7",
     # Note: networkx is optional (tool_graph.py has fallback)
 ]
 
@@ -59,12 +57,13 @@ OpenClaw = "https://github.com/u9401066/medical-calc-mcp/blob/main/docs/OPENCLAW
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=9.0.2,<10.0.0",
-    "pytest-cov>=7.0.0,<8.0.0",
-    "pytest-asyncio>=1.3.0,<2.0.0",
-    "mypy>=2.4.1,<3.0.0",
-    "ruff>=0.17.7,<1.0.0",
-    "pre-commit>=4.5.1,<5.0.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "pytest-asyncio==1.5.0",
+    "mypy==2.4.1",
+    "ruff==0.17.7",
+    "bandit==1.9.4",
+    "pre-commit==4.7.0",
 ]
 # Note: NO ML dependencies (torch, transformers) required
 # networkx is pure Python, ~2MB, no native compilation
@@ -81,14 +80,14 @@ packages = ["src"]
 
 [tool.ruff]
 line-length = 160
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["F", "I", "N", "W", "UP"]
 ignore = ["UP045", "E501", "E402", "N818"]  # Allow long lines, late imports, exception naming
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 strict = true
 
 [tool.bandit]
@@ -105,5 +104,5 @@ markers = [
 
 [dependency-groups]
 dev = [
-    "mkdocs-awesome-pages-plugin>=2.10.1",
+    "mkdocs-awesome-pages-plugin==2.10.1",
 ]

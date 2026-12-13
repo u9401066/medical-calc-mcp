@@ -10,13 +10,13 @@ Infectious Disease Calculator MCP Handlers
 
 from typing import Any, Literal
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .....application.dto import CalculateRequest
 from .....application.use_cases import CalculateUseCase
 
 
-def register_infectious_disease_tools(mcp: FastMCP, use_case: CalculateUseCase) -> None:
+def register_infectious_disease_tools(mcp: MCPServer, use_case: CalculateUseCase) -> None:
     """Register infectious disease calculator tools"""
 
     @mcp.tool()

@@ -1,6 +1,6 @@
 from typing import Any, cast
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from src.domain.registry import ToolRegistry
 from src.infrastructure.mcp.config import McpServerConfig
@@ -49,7 +49,7 @@ def test_server_instructions_enforce_safe_sequence() -> None:
 
 def test_tool_usage_playbook_prompt_guides_small_models() -> None:
     fake_mcp = _FakeMCP()
-    PromptHandler(cast(FastMCP, fake_mcp), ToolRegistry())
+    PromptHandler(cast(MCPServer, fake_mcp), ToolRegistry())
 
     assert "tool_usage_playbook" in fake_mcp.prompts
 
@@ -83,7 +83,7 @@ def test_server_instructions_use_unified_tool_flow_examples() -> None:
 
 def test_workflow_prompts_reference_canonical_tool_ids() -> None:
     fake_mcp = _FakeMCP()
-    PromptHandler(cast(FastMCP, fake_mcp), ToolRegistry())
+    PromptHandler(cast(MCPServer, fake_mcp), ToolRegistry())
 
     workflow_prompt_names = {
         "sepsis_evaluation",

@@ -16,7 +16,7 @@ class TestCalculatorResourceHandler:
 
     @pytest.fixture
     def mock_mcp(self) -> Any:
-        """Create a mock FastMCP instance"""
+        """Create a mock MCPServer instance"""
         mcp = MagicMock()
         # Store registered resources
         mcp._resources = {}
@@ -250,7 +250,7 @@ class TestResourceContent:
 
     @pytest.fixture
     def mock_mcp(self) -> Any:
-        """Create a mock FastMCP instance"""
+        """Create a mock MCPServer instance"""
         mcp = MagicMock()
         mcp._resources = {}
 

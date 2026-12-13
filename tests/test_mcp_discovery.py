@@ -21,7 +21,7 @@ class TestDiscoveryHandler:
 
     @pytest.fixture
     def mock_mcp(self) -> Any:
-        """Create a mock FastMCP instance"""
+        """Create a mock MCPServer instance"""
         mcp = MagicMock()
         # Store registered tools
         mcp._tools = {}
@@ -246,7 +246,7 @@ class TestDiscoveryWorkflow:
 
     @pytest.fixture
     def mock_mcp(self) -> Any:
-        """Create a mock FastMCP instance"""
+        """Create a mock MCPServer instance"""
         mcp = MagicMock()
         mcp._tools = {}
 

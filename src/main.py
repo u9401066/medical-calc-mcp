@@ -1,7 +1,7 @@
 """
 Medical Calculator MCP Server - Main Entry Point
 
-Supports multiple transport modes via FastMCP:
+Supports multiple transport modes via MCPServer:
 - stdio: Local mode for MCP Inspector and Claude Desktop (default)
 - sse: Server-Sent Events for remote/Docker deployment
 - http: Streamable HTTP transport

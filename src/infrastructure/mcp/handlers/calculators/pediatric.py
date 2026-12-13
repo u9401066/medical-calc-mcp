@@ -7,14 +7,14 @@ Uses Annotated + Field for rich parameter descriptions in JSON Schema.
 
 from typing import Annotated, Any, Literal, Optional
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
 from .....application.dto import CalculateRequest
 from .....application.use_cases import CalculateUseCase
 
 
-def register_pediatric_tools(mcp: FastMCP, use_case: CalculateUseCase) -> None:
+def register_pediatric_tools(mcp: MCPServer, use_case: CalculateUseCase) -> None:
     """Register all pediatric and anesthesia calculator tools with MCP"""
 
     @mcp.tool()

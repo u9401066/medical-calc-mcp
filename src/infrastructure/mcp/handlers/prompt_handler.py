@@ -11,7 +11,7 @@ MCP Prompts are different from Tools:
 Reference: https://modelcontextprotocol.io/docs/concepts/prompts
 """
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from src.infrastructure.mcp.guidance import get_tool_usage_playbook_markdown
 
@@ -56,7 +56,7 @@ class PromptHandler:
     patient assessments.
     """
 
-    def __init__(self, mcp: FastMCP, registry: ToolRegistry):
+    def __init__(self, mcp: MCPServer, registry: ToolRegistry):
         self._mcp = mcp
         self._registry = registry
         self._register_prompts()

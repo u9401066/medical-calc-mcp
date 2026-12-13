@@ -15,7 +15,7 @@ from src.domain.services.calculators import CALCULATORS
 
 
 class MockMCP:
-    """Mock FastMCP for testing tool registration"""
+    """Mock MCPServer for testing tool registration"""
 
     def __init__(self) -> None:
         self._tools: dict[str, Any] = {}
