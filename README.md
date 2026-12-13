@@ -1,5 +1,7 @@
 # MedicalCalc
 
+[引用方式 · Cite this software](CITING.md) · [BibTeX](CITATION.bib)
+
 [Agent contract](agent-contract.json)
 
 [Project responsibilities and dependencies (繁體中文)](docs/responsibilities.md)

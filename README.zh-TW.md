@@ -1,5 +1,7 @@
 # MedicalCalc
 
+[引用方式 · Cite this software](CITING.md) · [BibTeX](CITATION.bib)
+
 [Agent 交接契約](agent-contract.json)
 
 [專案分工與相依原則](docs/responsibilities.md)
