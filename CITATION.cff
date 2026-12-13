@@ -4,6 +4,11 @@ title: "MedicalCalc"
 message: "Please cite this software with its exact Git commit and cite the original publications and datasets used."
 authors:
   - name: "u9401066"
+contact:
+  - family-names: "Gau"
+    given-names: "TZ Ping"
+    email: "u9401066@gap.kmu.edu.tw"
+    orcid: "https://orcid.org/0000-0001-9331-505X"
 repository-code: "https://github.com/u9401066/medical-calc-mcp"
 license: Apache-2.0
 abstract: "MedicalCalc exposes deterministic clinical scores and medical formulas with input validation, units, rounding rules and references through MCP and REST."
