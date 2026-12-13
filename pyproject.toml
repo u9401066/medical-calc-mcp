@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "medical-calc-mcp"
 version = "1.6.2"
-description = "DDD-architected medical calculator MCP server with intelligent tool discovery"
+description = "MedicalCalc exposes deterministic clinical scores and medical formulas with input validation, units, rounding rules and references through MCP and REST."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"

@@ -1,4 +1,6 @@
-# Medical Calculator MCP Server 🏥 (繁體中文)
+# MedicalCalc
+
+[Agent 交接契約](agent-contract.json)
 
 [專案分工與相依原則](docs/responsibilities.md)
 
@@ -6,10 +8,9 @@
 
 [English Version](README.md)
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![MCP SDK](https://img.shields.io/badge/MCP-FastMCP-green.svg)](https://github.com/modelcontextprotocol/python-sdk)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
+[![MCP SDK](https://img.shields.io/badge/MCP-MCPServer-green.svg)](https://github.com/modelcontextprotocol/python-sdk)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![CI](https://github.com/u9401066/medical-calc-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/u9401066/medical-calc-mcp/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-2073%20collected-brightgreen.svg)](#-開發指南)
 [![References](https://img.shields.io/badge/references-244%20PMIDs%20|%20205%20DOIs-blue.svg)](#-參考文獻)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
@@ -59,7 +60,7 @@
 
 ## 🎯 特色功能
 
-- **🔌 MCP 原生整合**：使用 FastMCP SDK，與 AI Agent 無縫整合
+- **🔌 MCP 原生整合**：使用 MCPServer SDK，與 AI Agent 無縫整合
 - **🔍 智慧工具探索**：雙層 Key 系統（Low/High Level），讓 AI 智慧選擇工具
 - **🏗️ 乾淨 DDD 架構**：洋蔥式架構，關注點分離清晰
 - **📚 循證醫學**：所有公式均引用原始同儕審查論文（Vancouver 格式）
@@ -148,7 +149,7 @@
 | 決策 | 決策理由 |
 |----------|-----------|
 | **DDD 洋蔥架構** | 領域邏輯與基礎設施隔離 |
-| **FastMCP** | 原生 Python MCP SDK，簡潔裝飾器 API |
+| **MCPServer** | 原生 Python MCP SDK，簡潔裝飾器 API |
 | **Dataclasses** | 不可變、型別安全的實體 |
 | **雙層 Key 系統** | 同時支援精確查找與探索式發現 |
 | **分層驗證** | 三層驗證架構 (MCP/Application/Domain) |
@@ -182,7 +183,7 @@
 
 ### 前置需求
 
-- Python 3.11+ (MCP SDK 要求)
+- Python 3.12+ (MCP SDK 要求)
 - **uv** 套件管理工具（必要）- [安裝 uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ### 安裝
@@ -220,7 +221,7 @@ uv run mcp dev src/main.py
 
 - MCP server
 - medical calculator MCP
-- FastMCP
+- MCPServer
 - stdio MCP server
 - SSE MCP server
 - evidence-based medical scoring
@@ -494,7 +495,7 @@ uv run python -m src.main --mode http
 
 ### REST API 端點
 
-> ⚠️ FastMCP SSE 模式僅提供以下端點：
+> ⚠️ MCPServer SSE 模式僅提供以下端點：
 
 | 端點 | 方法 | 說明 |
 |----------|--------|-------------|
@@ -925,65 +926,14 @@ uv run python examples/clinical_workflows.py
 
 ---
 
-## 👨‍💻 開發指南
-
-### 快速開始 (開發者)
-
-```bash
-# 1. 安裝 uv
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# 2. 設定環境並安裝依賴
-uv sync
-
-# 3. 執行測試
-uv run pytest
-
-# 4. 在開發模式下執行 MCP 伺服器
-uv run mcp dev src/main.py
-```
-
----
-
-## 🧪 測試
-
-### 測試策略
-
-我們維持高品質的程式碼庫，擁有 **2019 個已收集測試**，並由 CI 自動產出覆蓋率報告。
-
-```bash
-# 執行所有測試
-uv run pytest
-
-# 執行並計算覆蓋率
-uv run pytest --cov=src --cov-report=html
-
-# 執行 linter
-uv run ruff check src tests
-
-# 自動修正 linting 問題
-uv run ruff check --fix src tests
-```
-
-### CI/CD 流程
-
-本專案使用 GitHub Actions 進行持續整合，具備以下功能：
-
-| 功能 | 說明 |
-|------|------|
-| **develop 自動修正** | 自動修正 linting/格式問題並提交 |
-| **多 Python 版本測試** | 在 Python 3.11, 3.12, 3.13 上測試 |
-| **Docker 健康檢查** | 使用 `/health` endpoint 進行存活探針 |
-| **自動發布** | 當 `pyproject.toml` 版本變更時自動建立 GitHub Release |
-| **並行控制** | 取消同一分支上進行中的執行 |
-
----
+## 本機開發
+使用 `uv sync --locked --extra dev --group dev` 安裝依賴，執行 `git config core.hooksPath .githooks`。只跑本機 pre-commit 必要選測。
 
 ## 🛠️ 需求
 
-- **Python 3.11+**
+- **Python 3.12+**
 - **uv** (建議用於套件管理)
-- **MCP SDK** (FastMCP)
+- **MCP SDK** (MCPServer)
 
 ---
 
@@ -996,5 +946,5 @@ Apache 2.0 - 詳見 [LICENSE](LICENSE)
 ## 🙏 致謝
 
 - [Model Context Protocol](https://modelcontextprotocol.io/) - Anthropic 提出的開源 AI-工具通訊協定
-- [FastMCP](https://github.com/modelcontextprotocol/python-sdk) - MCP 的 Python SDK
+- [MCPServer](https://github.com/modelcontextprotocol/python-sdk) - MCP 的 Python SDK
 - 所有被引用醫學計算公式與評分系統的原始作者

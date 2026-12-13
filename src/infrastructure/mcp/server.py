@@ -103,6 +103,7 @@ class MedicalCalculatorServer:
 
         self._mcp = MCPServer(
             name=self._config.name,
+            title="MedicalCalc",
             instructions=self._config.instructions,
         )
 

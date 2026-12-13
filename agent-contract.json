@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "display_name": "MedicalCalc",
+  "description": "MedicalCalc exposes deterministic clinical scores and medical formulas with input validation, units, rounding rules and references through MCP and REST.",
+  "repository": "https://github.com/u9401066/medical-calc-mcp",
+  "default_branch": "main",
+  "runtime_peer_dependencies": [],
+  "optional_inputs": [],
+  "provides": {
+    "kind": "score",
+    "required_fields": [
+      "calculator_id",
+      "formula_version",
+      "input_units",
+      "rounding",
+      "score",
+      "reference"
+    ],
+    "supports": [
+      "arithmetic"
+    ]
+  },
+  "handoff_fields": [
+    "kind",
+    "source_commit",
+    "input_sha256",
+    "limitations",
+    "payload"
+  ],
+  "agent_guidance": "Use a published calculator with its documented inputs. Never substitute a score for a likelihood ratio.",
+  "stop_if": [
+    "missing_provenance",
+    "incompatible_assumptions",
+    "unverified_scope",
+    "identifiable_patient_data"
+  ]
+}

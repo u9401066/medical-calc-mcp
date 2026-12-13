@@ -19,6 +19,14 @@
 使用 Python 3.12 以上，執行 `uv sync --locked --extra dev --group dev`。採用 MCPServer 2.3.0，HTTP 與 SSE 由 Uvicorn 設定網路與 TLS。Starlette 1.10.0、Pydantic 2.14.4、pytest 9.2.0、mypy 2.4.1 及 Ruff 0.17.7 與推導環境同版。
 
 
+## Agent 交接契約
+
+[agent-contract.json](../agent-contract.json) 列出本庫能提供的成果、支援的主張、選用輸入與停止條件。五個專案獨立安裝，沒有跨庫執行時依賴。選用輸入是可攜式成果，允許雙向審查，禁止自動遞迴呼叫。契約描述宿主包裝的交接格式，原生工具輸出仍由各自的介面定義。
+
+宿主 Agent 負責拆解問題、選工具、核對假設及判斷是否需要補資料。工具只接受明確輸入，回傳可重播的結果或失敗原因。宿主保留原始目標、使用的命令與結果，將缺漏交給模型判斷。缺少前提或結果互相矛盾時要停止推論。不得用數學或數值測試替代臨床驗證。
+
+交接必填 kind、source_commit（完整 Git SHA）、input_sha256（已授權去識別輸入的摘要）、limitations（限制清單）、payload（依 provides.required_fields）。不傳病歷原文或病人識別資訊。定理未驗、量表超出適用範圍或資料可能重複使用時，保留未決狀態。
+
 ## 先判斷要回答的問題
 
 | 問題 | 維護者 | 可以採用的產物 |

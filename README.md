@@ -1,4 +1,6 @@
-# Medical Calculator MCP Server 🏥
+# MedicalCalc
+
+[Agent contract](agent-contract.json)
 
 [Project responsibilities and dependencies (繁體中文)](docs/responsibilities.md)
 
