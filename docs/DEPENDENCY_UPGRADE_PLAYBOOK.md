@@ -18,7 +18,9 @@ In this repo, Dependabot is intentionally split into multiple update lanes in [.
 - `docker` lane: monthly PRs for Docker image updates
 - `github-actions` lane: weekly PRs for workflow action version bumps
 
-Because this repo uses `uv.lock`, Dependabot alone is not enough for Python packages. A companion workflow in [.github/workflows/dependabot-lockfile.yml](../.github/workflows/dependabot-lockfile.yml) detects `pyproject.toml` changes on Dependabot PRs and regenerates `uv.lock` automatically.
+Use local, changed-file pre-commit hooks for verification. The historical workflows are disabled. Regenerate uv.lock locally after manifest changes.
+
+Documentation uses an explicit nav tree in [mkdocs.yml](../mkdocs.yml) and the built-in search plugin. The site has no .pages files or navigation wildcards. The old [awesome-pages plugin](https://github.com/lukasgeiter/mkdocs-awesome-nav) moved to a successor. Keep documentation tooling separate from the SDK environment and use the Material theme in the site environment.
 
 ### Lane A: Safe to auto-upgrade in grouped PRs
 
@@ -26,10 +28,9 @@ These are tooling-only or low-blast-radius dependencies. They may still break CI
 
 | Package | Why it can be grouped | Required validation |
 |---------|------------------------|---------------------|
-| `ruff` | Formatter/linter only | `ruff check .`, `ruff format --check src tests scripts` |
-| `pre-commit` | Hook runner only | `python -m pre_commit run --all-files` |
-| `pytest-cov` | Reporting layer only | `pytest tests --cov=src --cov-report=xml` |
-| `mkdocs-awesome-pages-plugin` | Docs navigation only | `docs.yml` workflow or local MkDocs build |
+| `ruff` | Formatter/linter only | Staged lint and format hooks |
+| `pre-commit` | Hook runner only | Staged hooks |
+| `pytest-cov` | Reporting layer only | Relevant tests via pre-commit |
 
 These packages are grouped into a single weekly PR by Dependabot.
 

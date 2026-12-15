@@ -22,14 +22,12 @@ updates:
       - dependency-name: "ruff"
       - dependency-name: "pre-commit"
       - dependency-name: "pytest-cov"
-      - dependency-name: "mkdocs-awesome-pages-plugin"
     groups:
       tooling-safe:
         patterns:
           - "ruff"
           - "pre-commit"
           - "pytest-cov"
-          - "mkdocs-awesome-pages-plugin"
 
   # Runtime, protocol, typing, and test-engine upgrades should remain isolated.
   - package-ecosystem: "pip"
