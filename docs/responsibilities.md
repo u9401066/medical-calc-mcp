@@ -6,6 +6,30 @@
 
 例如同一名稱的量表有更新版本，先核對公式和分界點。若定義改變，需增加可區分的版本、測例與相容策略。新推導的研究公式需先完成來源、適用性和獨立驗算審查才能納入。量表風險值不能直接當成個案因果結論。
 
+## 架構與流程
+
+**計算與審查分工**
+
+```mermaid
+flowchart LR
+    N1["工具識別碼"] --> N2["領域層公式"] --> N3["計分結果"]
+    N4["版本與輸入單位"] --> N2
+    N3 --> N5["宿主審閱"]
+```
+
+**如何核對量表**
+
+```mermaid
+flowchart LR
+    N1["取得原始定義"] --> N2["查適用條件"] --> N3["測試閾值兩側"] --> N4["比較取整規則"] --> N5["保留出處"]
+```
+
+### 操作畫面
+
+兩組合成心率及收縮壓直接呼叫領域層計算器，結果為比值。
+
+![兩組合成心率及收縮壓直接呼叫領域層計算器，結果為比值](../docs_site/assets/screenshots/shock-index.png)
+
 ## 從實數定理到計分實作
 
 以 [ShockIndexCalculator](../src/domain/services/calculators/shock_index.py#L172) 為例，令 h 為每分鐘心跳數、p 為收縮壓（mmHg）。有限且通過範圍檢查時 p > 0。可直接查 Mathlib 的 [div_lt_iff₀](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Algebra/Order/GroupWithZero/Unbundled/Basic.lean#L1134) 和 [div_lt_div_of_pos_right](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Algebra/Order/GroupWithZero/Unbundled/Basic.lean#L1192)。實數下 h/p < t 等價於 h < t·p，固定 p 時比值隨 h 嚴格遞增。

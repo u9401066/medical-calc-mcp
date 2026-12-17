@@ -4,6 +4,24 @@
 > Scope: Evaluate agent completion of clinical decision-support tasks, not only calculator correctness
 > Last Updated: 2026-03-21
 
+## Architecture and workflow
+
+**What the benchmark specification evaluates**
+
+```mermaid
+flowchart LR
+    N1["Case description"] --> N2["Tool selection"] --> N3["Input mapping"] --> N4["Calculation"] --> N5["Interpretation"]
+    N6["Reference evidence"] --> N7["Evaluation"]
+    N5 --> N7
+```
+
+**Separate failure modes**
+
+```mermaid
+flowchart LR
+    N1["Check eligibility"] --> N2["Inspect missing inputs"] --> N3["Compare the score"] --> N4["Review the explanation"]
+```
+
 ## Executive Summary
 
 Medical-Calc-MCP already tests calculators well. That is necessary but insufficient.

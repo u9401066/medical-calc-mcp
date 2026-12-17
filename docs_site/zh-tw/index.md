@@ -1,5 +1,29 @@
 # 繁體中文文檔
 
+## 架構與流程
+
+**可用介面與共用核心**
+
+```mermaid
+flowchart LR
+    N1["代理工具"] --> N2["量表登錄"]
+    N3["REST 服務"] --> N2
+    N2 --> N4["領域計算器"] --> N5["附單位的結果"]
+```
+
+**第一次使用**
+
+```mermaid
+flowchart LR
+    N1["選擇量表"] --> N2["檢視參數範圍"] --> N3["代入合成值"] --> N4["核對回傳單位"]
+```
+
+### 操作畫面
+
+本機 MCP 客戶端以合成心率 80 次／分和收縮壓 100 mmHg 呼叫 calculate，回傳休克指數 0.8。
+
+![本機 MCP 客戶端以合成心率 80 次／分和收縮壓 100 mmHg 呼叫 calculate，回傳休克指數 0.8](../assets/screenshots/sdk.png)
+
 ## Medical Calculator MCP Server
 
 🏥 **121 個經驗證的醫學計算器，專為 AI Agent 設計**

@@ -25,6 +25,30 @@ configs:
 
 # Medical-Calc-MCP Benchmark
 
+## Architecture and workflow
+
+**Public dataset layout**
+
+```mermaid
+flowchart LR
+    N1["Public development data"] --> N2["Training rows"]
+    N1 --> N3["Validation rows"]
+    N4["Dataset metadata"] --> N5["Coverage audit"]
+```
+
+**Reviewing a benchmark case**
+
+```mermaid
+flowchart LR
+    N1["Locate case"] --> N2["Inspect tool and inputs"] --> N3["Check expected output"] --> N4["Record scoring limits"]
+```
+
+### Example output
+
+The command displays public training and validation counts and the field names of one public record. No hidden split is loaded.
+
+![The command displays public training and validation counts and the field names of one public record](../../../docs/screenshots/public-dev.png)
+
 ## Dataset Description
 
 Medical-Calc-MCP Benchmark is a project-authored benchmark dataset for structured medical calculator execution. Every case is grounded in a real calculator implementation from the Medical-Calc-MCP repository and is regenerated from validated unit-test style inputs instead of freeform synthetic labels.

@@ -83,6 +83,8 @@ def render_rest_api_docs() -> str:
             f"across **{len(paths)} paths**, backed by **{len(component_schemas)} shared schemas**."
         ),
         "",
+        (PROJECT_ROOT / "docs" / "visuals/rest-api.md.inc").read_text(encoding="utf-8").rstrip(),
+        "",
         "## Base URL",
         "",
         "```",

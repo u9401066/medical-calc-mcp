@@ -6,6 +6,29 @@ This guide explains how to deploy the Medical Calculator MCP Server as a standal
 
 ---
 
+## 架構與流程
+
+**部署後的呼叫路徑**
+
+```mermaid
+flowchart LR
+    N1["代理程式"] --> N2["MCP 介面"] --> N3["計算器登錄表"]
+    N4["HTTP 用戶端"] --> N5["REST 介面"] --> N3
+```
+
+**部署驗收**
+
+```mermaid
+flowchart LR
+    N1["核對環境設定"] --> N2["確認可用端點"] --> N3["使用合成輸入"] --> N4["核對回應與單位"]
+```
+
+### 操作畫面
+
+行程內 HTTP 請求傳入合成值 4、5、6，取得昏迷指數總分 15。
+
+![行程內 HTTP 請求傳入合成值 4、5、6，取得昏迷指數總分 15](../docs_site/assets/screenshots/api.png)
+
 ## 📋 Table of Contents | 目錄
 
 - [Deployment Modes Overview | 部署模式總覽](#-deployment-modes-overview--部署模式總覽)

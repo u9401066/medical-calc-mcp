@@ -2,9 +2,36 @@
 
 Get up and running with Medical-Calc-MCP in minutes.
 
+## Architecture and workflow
+
+**Choose a local interface**
+
+```mermaid
+flowchart LR
+    N1["Local environment"] --> N2["MCP server"] --> N3["Tool call"]
+    N1 --> N4["REST server"] --> N5["HTTP response"]
+```
+
+**First calculation**
+
+```mermaid
+flowchart LR
+    N1["Install the package"] --> N2["Discover calculate"] --> N3["Supply parameters"] --> N4["Inspect structured output"]
+```
+
+### Example output
+
+An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100 mmHg. The returned shock index is 0.8.
+
+![An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100 mmHg](../assets/screenshots/sdk.png)
+
+An in-process HTTP request returns a Glasgow Coma Scale score of 15 for the synthetic inputs 4, 5 and 6.
+
+![An in-process HTTP request returns a Glasgow Coma Scale score of 15 for the synthetic inputs 4, 5 and 6.](../assets/screenshots/api.png)
+
 ## Prerequisites
 
-- Python 3.11+
+- Python 3.12+
 - [uv](https://github.com/astral-sh/uv) (recommended) or pip
 
 ## Installation

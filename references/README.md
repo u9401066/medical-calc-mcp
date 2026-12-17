@@ -3,6 +3,25 @@
 This folder contains reference information for all medical calculators.
 PDFs are git-ignored for copyright reasons - store locally only.
 
+## Architecture and workflow
+
+**What supports a calculator**
+
+```mermaid
+flowchart LR
+    N1["Publication"] --> N2["Definition"]
+    N1 --> N3["Study population"]
+    N2 --> N4["Calculator record"]
+    N3 --> N4
+```
+
+**When reviewing a citation**
+
+```mermaid
+flowchart LR
+    N1["Find the original source"] --> N2["Check formula version"] --> N3["Verify units and endpoints"] --> N4["List limits"]
+```
+
 ## Paper References by Calculator
 
 ### CKD-EPI 2021 (eGFR)

@@ -2,6 +2,31 @@
 
 Medical-Calc-MCP follows **Domain-Driven Design (DDD)** with an **Onion Architecture**.
 
+## Architecture and workflow
+
+**Dependency direction**
+
+```mermaid
+flowchart LR
+    N1["MCP adapter"] --> N2["Use cases"]
+    N3["HTTP adapter"] --> N2
+    N2 --> N4["Domain calculator"]
+    N5["Registry"] --> N4
+```
+
+**How to review a formula change**
+
+```mermaid
+flowchart LR
+    N1["Find the cited definition"] --> N2["Update domain code"] --> N3["Check boundary inputs"] --> N4["Compare interfaces"]
+```
+
+### Example output
+
+Synthetic pairs of heart rate and systolic pressure exercise the domain calculator directly.
+
+![Synthetic pairs of heart rate and systolic pressure exercise the domain calculator directly.](../assets/screenshots/shock-index.png)
+
 ## Design Principles
 
 1. **Domain at the Center**: Business logic is isolated from infrastructure

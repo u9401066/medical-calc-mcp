@@ -30,3 +30,15 @@ repos:
         entry: uv run --locked --extra dev pytest -q --tb=short
         files: ^tests/test_[^/]+\.py$
         exclude: ^tests/test_mcp_sdk\.py$
+      - id: visual-catalog
+        name: Check generated calculator guides
+        language: system
+        entry: uv run --locked --extra dev python -m scripts.generate_tool_catalog_docs --check
+        pass_filenames: false
+        files: ^(scripts/generate_tool_catalog_docs\.py|docs/(visuals/catalog-.*\.md\.inc|CALCULATOR_CATALOG.*\.md)|docs_site/(calculators/index|zh-tw/calculators)\.md)$
+      - id: visual-rest
+        name: Check generated REST examples
+        language: system
+        entry: uv run --locked --extra dev python -m scripts.generate_rest_api_docs --check
+        pass_filenames: false
+        files: ^(scripts/generate_rest_api_docs\.py|docs/visuals/rest-api\.md\.inc|docs_site/api/rest-api\.md)$

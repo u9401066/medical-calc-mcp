@@ -4,6 +4,30 @@
 > Scope: How to use the benchmark datasets, profiles, trace adapters, and reporting pipeline
 > Last Updated: 2026-03-23
 
+## Architecture and workflow
+
+**Benchmark inputs and outputs**
+
+```mermaid
+flowchart LR
+    N1["Source registry"] --> N2["Scenario ingestion"]
+    N3["Calculator definitions"] --> N4["Public development data"]
+    N2 --> N5["Profile run"] --> N6["Report"]
+```
+
+**Inspecting the public split**
+
+```mermaid
+flowchart LR
+    N1["Check metadata"] --> N2["Read public schema"] --> N3["Compare case counts"] --> N4["Keep hidden splits separate"]
+```
+
+### Example output
+
+The command displays public training and validation counts and the field names of one public record. No hidden split is loaded.
+
+![The command displays public training and validation counts and the field names of one public record](screenshots/public-dev.png)
+
 ## Overview
 
 The benchmark stack now has three layers:

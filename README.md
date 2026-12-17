@@ -22,6 +22,34 @@ A DDD-architected medical calculator service providing clinical scoring tools fo
 
 ---
 
+## Architecture and workflow
+
+**One calculation across two interfaces**
+
+```mermaid
+flowchart LR
+    N1["MCP client"] --> N2["Calculator registry"]
+    N3["REST request"] --> N2
+    N2 --> N4["Domain calculator"] --> N5["Result and units"]
+```
+
+**Before interpreting a score**
+
+```mermaid
+flowchart LR
+    N1["Find tool"] --> N2["Inspect required inputs"] --> N3["Check units and population"] --> N4["Calculate"] --> N5["Review limits"]
+```
+
+### Example output
+
+An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100 mmHg. The returned shock index is 0.8.
+
+![An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100 mmHg](docs_site/assets/screenshots/sdk.png)
+
+An in-process HTTP request returns a Glasgow Coma Scale score of 15 for the synthetic inputs 4, 5 and 6.
+
+![An in-process HTTP request returns a Glasgow Coma Scale score of 15 for the synthetic inputs 4, 5 and 6.](docs_site/assets/screenshots/api.png)
+
 ## 📖 Table of Contents
 
 - [Features](#features)

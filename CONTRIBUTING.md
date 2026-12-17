@@ -2,6 +2,24 @@
 
 # Medical Calculator MCP - 新工具開發標準
 
+## Architecture and workflow
+
+**Where calculator changes belong**
+
+```mermaid
+flowchart LR
+    N1["Clinical source"] --> N2["Domain formula"]
+    N2 --> N3["Registry"]
+    N3 --> N4["MCP and REST adapters"]
+```
+
+**Contributor review**
+
+```mermaid
+flowchart LR
+    N1["Cite the source"] --> N2["Specify unit boundaries"] --> N3["Update registration"] --> N4["Run selected pre-commit checks"]
+```
+
 ## 概述
 
 本文件定義了新增醫學計算工具的開發標準，確保所有工具符合一致的品質標準。

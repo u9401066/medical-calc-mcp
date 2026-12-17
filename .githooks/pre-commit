@@ -1,4 +1,5 @@
 #!/bin/sh
 set -eu
+python3 .githooks/visual-docs || exit 1
 git diff --cached --check
 uv run --locked --extra dev pre-commit run --hook-stage pre-commit

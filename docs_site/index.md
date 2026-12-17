@@ -2,16 +2,40 @@
 
 <div align="center">
 
-🏥 **152 Validated Medical Calculators for AI Agents**
+🏥 **152 Registered Medical Calculators for AI Agents**
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![MCP SDK](https://img.shields.io/badge/MCP-FastMCP-green.svg)](https://github.com/modelcontextprotocol/python-sdk)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
+[![MCP SDK](https://img.shields.io/badge/MCP-SDK-green.svg)](https://github.com/modelcontextprotocol/python-sdk)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/u9401066/medical-calc-mcp/blob/main/LICENSE)
 [![Tests](https://img.shields.io/badge/tests-2096%20collected-brightgreen.svg)](https://github.com/u9401066/medical-calc-mcp)
 
 </div>
 
 ---
+
+## Architecture and workflow
+
+**From a client to the calculation**
+
+```mermaid
+flowchart LR
+    N1["Agent"] --> N2["MCP tool"] --> N3["Calculator registry"]
+    N4["API client"] --> N5["REST endpoint"] --> N3
+    N3 --> N6["Domain result"]
+```
+
+**A minimal review**
+
+```mermaid
+flowchart LR
+    N1["Choose a score"] --> N2["Check inputs"] --> N3["Run a synthetic example"] --> N4["Inspect the reported unit"]
+```
+
+### Example output
+
+An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100 mmHg. The returned shock index is 0.8.
+
+![An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100 mmHg](assets/screenshots/sdk.png)
 
 ## 🎯 What is this?
 

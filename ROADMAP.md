@@ -10,6 +10,25 @@
 
 ---
 
+## Architecture and workflow
+
+**How to assess a proposed calculator**
+
+```mermaid
+flowchart LR
+    N1["Publication"] --> N2["Eligibility rules"]
+    N3["Formula"] --> N4["Reference examples"]
+    N2 --> N5["Review"]
+    N4 --> N5
+```
+
+**How to confirm availability**
+
+```mermaid
+flowchart LR
+    N1["Check the registry"] --> N2["Inspect the input contract"] --> N3["Compare a reference result"] --> N4["Record remaining validation work"]
+```
+
 ## 📊 Quick Navigation | 快速導覽
 
 | Section | Description |

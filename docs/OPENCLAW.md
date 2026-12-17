@@ -2,6 +2,30 @@
 
 This document is intended for OpenClaw-style crawlers, MCP registries, and autonomous agent platforms that index GitHub repositories and decide whether to install or connect to an MCP server.
 
+## Architecture and workflow
+
+**What a registry can index**
+
+```mermaid
+flowchart LR
+    N1["Repository description"] --> N2["Discovery record"]
+    N3["Published entry points"] --> N2
+    N4["Tool schemas"] --> N5["Invocation contract"]
+```
+
+**What to verify before invoking a tool**
+
+```mermaid
+flowchart LR
+    N1["Resolve the server"] --> N2["Inspect available tools"] --> N3["Check required fields"] --> N4["Call with synthetic inputs"]
+```
+
+### Example output
+
+An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100 mmHg. The returned shock index is 0.8.
+
+![An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100 mmHg](../docs_site/assets/screenshots/sdk.png)
+
 ## Recommended GitHub Repository Metadata
 
 These values cannot be changed from inside the repository files alone, but they should be set in the GitHub repository settings.

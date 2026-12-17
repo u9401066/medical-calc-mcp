@@ -1,0 +1,22 @@
+# Document path, then required screenshot paths from the repository root (tab-separated).
+CONTRIBUTING.md
+README.md	docs_site/assets/screenshots/sdk.png	docs_site/assets/screenshots/api.png
+README.zh-TW.md	docs_site/assets/screenshots/sdk.png	docs_site/assets/screenshots/api.png
+ROADMAP.md
+data/benchmarks/medical_calc_mcp_hf_v1/README.md	docs/screenshots/public-dev.png
+docs/AGENT_DECISION_SUPPORT_E2E_BENCHMARK.md
+docs/BENCHMARK_USAGE.md	docs/screenshots/public-dev.png
+docs/CALCULATOR_CATALOG.md
+docs/CALCULATOR_CATALOG.zh-TW.md
+docs/DEPLOYMENT.md	docs_site/assets/screenshots/api.png
+docs/OPENCLAW.md	docs_site/assets/screenshots/sdk.png
+docs/responsibilities.md	docs_site/assets/screenshots/shock-index.png
+docs_site/api/mcp-tools.md	docs_site/assets/screenshots/sdk.png
+docs_site/api/rest-api.md	docs_site/assets/screenshots/api.png
+docs_site/calculators/index.md
+docs_site/development/architecture.md	docs_site/assets/screenshots/shock-index.png
+docs_site/getting-started/quickstart.md	docs_site/assets/screenshots/sdk.png	docs_site/assets/screenshots/api.png
+docs_site/index.md	docs_site/assets/screenshots/sdk.png
+docs_site/zh-tw/calculators.md
+docs_site/zh-tw/index.md	docs_site/assets/screenshots/sdk.png
+references/README.md

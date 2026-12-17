@@ -2,6 +2,29 @@
 
 Medical-Calc-MCP exposes tools via the Model Context Protocol (MCP).
 
+## Architecture and workflow
+
+**Discovery and execution**
+
+```mermaid
+flowchart LR
+    N1["MCP client"] --> N2["Discovery tools"] --> N3["Tool metadata"]
+    N1 --> N4["Calculate"] --> N5["Structured result"]
+```
+
+**Calling a tool**
+
+```mermaid
+flowchart LR
+    N1["Select tool ID"] --> N2["Inspect input schema"] --> N3["Supply parameters"] --> N4["Read value and unit"]
+```
+
+### Example output
+
+An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100 mmHg. The returned shock index is 0.8.
+
+![An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100 mmHg](../assets/screenshots/sdk.png)
+
 ## Discovery Tools
 
 ### list_specialties
