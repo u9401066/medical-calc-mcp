@@ -3,6 +3,23 @@
 > Generated from the live calculator registry. Do not edit manually.
 > Regenerate with `uv run python scripts/generate_specialty_coverage_gap_analysis.py` (v1.6.2).
 
+**How is a specialty counted?**
+
+```mermaid
+flowchart LR
+    R["Calculator metadata"] --> S["All specialty labels"] --> T["Distinct tools per label"]
+    E["Specialty enum"] --> T
+```
+
+**Which counts prompt a coverage review?**
+
+```mermaid
+flowchart LR
+    C["Tool count"] --> N{"Zero tools"}
+    N -->|Yes| Z["Review the gap"]
+    N -->|No| B["Classify breadth and review clinical scope separately"]
+```
+
 ## Current Status
 
 - Specialty enum total: 76
@@ -24,16 +41,16 @@
 | Specialty | Tool Count | Example Tool IDs |
 |-----------|-----------:|------------------|
 | Internal Medicine | 84 | 4ts_hit, aa_gradient, abcd2, aims65, anion_gap |
-| Critical Care | 72 | 4ts_hit, aa_gradient, acef_ii, aims65, aldrete_score |
+| Critical Care | 74 | 4ts_hit, aa_gradient, acef_ii, aims65, aldrete_score |
 | Emergency Medicine | 61 | aa_gradient, abcd2, aims65, anion_gap, apache_ii |
-| Anesthesiology | 37 | aa_gradient, acef_ii, aldrete_score, anion_gap, apache_ii |
+| Anesthesiology | 39 | aa_gradient, acef_ii, aldrete_score, anion_gap, apache_ii |
 | Geriatrics | 29 | barthel_index, braden_scale, cfs, charlson_comorbidity_index, cockcroft_gault |
 | Surgery | 27 | 4ts_hit, acef_ii, aldrete_score, apfel_ponv, asa_physical_status |
 | Neurology | 24 | abcd2, barthel_index, cam_icu, chads2_va, chads2_vasc |
 | Family Medicine | 21 | athens_insomnia_scale, audit, audit_c, berlin_questionnaire, cage |
 | Psychiatry | 21 | athens_insomnia_scale, audit, audit_c, cage, cam_icu |
 | Pulmonology | 21 | aa_gradient, apache_ii, berlin_questionnaire, cpis, curb65 |
-| Cardiology | 18 | 4ts_hit, acef_ii, body_surface_area, chads2_va, chads2_vasc |
+| Cardiology | 20 | 4ts_hit, acef_ii, body_surface_area, cardiac_output_trace, cardiac_output_window |
 | Nephrology | 14 | anion_gap, bosniak, charlson_comorbidity_index, ckd_epi_2021, cockcroft_gault |
 | Pediatrics | 12 | apgar_score, ballard_score, body_surface_area, centor_score, parkland_formula |
 | Oncology | 10 | body_surface_area, charlson_comorbidity_index, corrected_calcium, ecog_performance_status, karnofsky_performance_scale |

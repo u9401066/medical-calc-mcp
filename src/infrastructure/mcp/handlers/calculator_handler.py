@@ -383,7 +383,10 @@ class CalculatorHandler:
             high_level = metadata.high_level
 
             # Build parameter schemas with source mapping
-            if include_param_sources:
+            properties = calculator.get_input_schema().get("properties")
+            if properties:
+                param_schemas = properties
+            elif include_param_sources:
                 await ctx.report_progress(55, 100, f"Building parameter schema for {tool_id}")
                 param_schemas = _build_param_schemas(calculator)
             else:

@@ -1,5 +1,9 @@
 #!/bin/sh
 set -eu
+case "${1:-}" in
+  --cardiac-window-readback) exec uv run --locked --extra dev python -m scripts.cardiac_window ;;
+  --cardiac-window-stdin) exec uv run --locked --extra dev python -m scripts.cardiac_window --stdin ;;
+esac
 python3 .githooks/visual-docs || exit 1
 git diff --cached --check
 uv run --locked --extra dev pre-commit run --hook-stage pre-commit

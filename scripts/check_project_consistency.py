@@ -90,20 +90,20 @@ IMPLEMENTED_GUIDELINE_TOOL_ALIASES: dict[str, str] = {
 
 DOC_EXPECTATIONS: dict[str, list[str]] = {
     "README.md": [
-        "Registry Snapshot**: 152 calculators across 31 specialties",
+        "Registry Snapshot**: 154 calculators across 31 specialties",
         "### Generated calculator catalog",
     ],
     "README.zh-TW.md": [
-        "Registry Snapshot**: 152 個計算器，涵蓋 31 個專科",
+        "Registry Snapshot**: 154 個計算器，涵蓋 31 個專科",
         "### 自動生成工具目錄",
     ],
     "docs_site/index.md": [
-        "152 Validated Medical Calculators for AI Agents",
-        "provides **152 validated medical calculators**",
-        "**152 Clinical Calculators**",
+        "154 Registered Medical Calculators for AI Agents",
+        "provides **154 registered medical calculators**",
+        "**154 Clinical Calculators**",
     ],
     "docs_site/development/roadmap.md": [
-        "- ✅ 152 Medical Calculators",
+        "- ✅ 154 Medical Calculators",
     ],
 }
 
@@ -231,18 +231,18 @@ def collect_test_count() -> int:
     return int(match.group(1))
 
 
-def validate_docs(stats: RegistryStats, version: str, check_tests: bool) -> list[str]:
+def validate_docs(stats: RegistryStats, version: str, collected_tests: int | None) -> list[str]:
     """Validate core documentation snapshots against implementation stats."""
     issues: list[str] = []
 
-    if stats.calculator_count != 152:
-        issues.append(f"Expected 152 calculators, found {stats.calculator_count}.")
+    if stats.calculator_count != 154:
+        issues.append(f"Expected 154 calculators, found {stats.calculator_count}.")
     if stats.specialty_count != 31:
         issues.append(f"Expected 31 specialties, found {stats.specialty_count}.")
-    if stats.unique_pmids != 287:
-        issues.append(f"Expected 287 unique PMIDs, found {stats.unique_pmids}.")
-    if stats.unique_dois != 245:
-        issues.append(f"Expected 245 unique DOIs, found {stats.unique_dois}.")
+    if stats.unique_pmids != 289:
+        issues.append(f"Expected 289 unique PMIDs, found {stats.unique_pmids}.")
+    if stats.unique_dois != 246:
+        issues.append(f"Expected 246 unique DOIs, found {stats.unique_dois}.")
     if stats.tools_without_references:
         issues.append("Calculators without references: " + ", ".join(stats.tools_without_references))
 
@@ -257,18 +257,21 @@ def validate_docs(stats: RegistryStats, version: str, check_tests: bool) -> list
             if snippet not in text:
                 issues.append(f"{relative_path} is missing '{snippet}'.")
 
-    if check_tests:
-        collected_tests = collect_test_count()
-        dynamic_expectations = {
-            "README.md": f"Quality Snapshot**: {collected_tests} collected tests | 287 PMIDs | 245 DOIs | 100% citation coverage",
-            "README.zh-TW.md": f"品質快照**: {collected_tests} 個已收集測試 | 287 個 PMID | 245 個 DOI | 100% 計算器具文獻引用",
-            "docs_site/index.md": f"tests-{collected_tests}%20collected-brightgreen.svg",
-            "docs_site/development/roadmap.md": f"- ✅ {collected_tests:,} Collected Tests",
-        }
-        for relative_path, snippet in dynamic_expectations.items():
-            text = (PROJECT_ROOT / relative_path).read_text(encoding="utf-8")
-            if snippet not in text:
-                issues.append(f"{relative_path} is missing '{snippet}'.")
+    # Publish registry counts independently of test collection. Targeted
+    # pre-commit runs do not establish a current full-suite count.
+    for relative_path, expected in (
+        ("README.md", f"{stats.unique_pmids} PMIDs | {stats.unique_dois} DOIs | 100% citation coverage"),
+        ("README.zh-TW.md", f"{stats.unique_pmids} 個 PMID | {stats.unique_dois} 個 DOI | 100% 計算器具文獻引用"),
+        ("docs_site/index.md", "tests-targeted%20local-blue.svg"),
+        ("docs_site/development/roadmap.md", "Targeted local pre-commit checks"),
+    ):
+        text = (PROJECT_ROOT / relative_path).read_text(encoding="utf-8")
+        if expected not in text:
+            issues.append(f"{relative_path} is missing '{expected}'.")
+        if collected_tests is not None:
+            counts = re.findall(r"([0-9][0-9,]*)(?: |%20)(?:collected(?: tests)?|個已收集測試)", text, re.I)
+            if any(int(count.replace(",", "")) != collected_tests for count in counts):
+                issues.append(f"{relative_path} has a stale test count.")
 
     return issues
 
@@ -402,7 +405,7 @@ def main() -> int:
     collected_tests: int | None = collect_test_count() if args.check_tests else None
 
     issues = [
-        *validate_docs(stats, version, check_tests=args.check_tests),
+        *validate_docs(stats, version, collected_tests),
         *validate_guideline_docs(tool_ids),
         *validate_reference_provenance(),
         *validate_generated_catalog_docs(),

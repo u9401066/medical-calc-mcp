@@ -38,6 +38,10 @@ flowchart LR
 
 以上為固定版本的定理對照。本庫未用 Lean 驗證 Python 浮點語義、閾值的臨床有效性或完整計分流程。
 
+## 不規則節律的量測算術
+
+[兩個心輸出工具](cardiac-output-window.md)接收同截面的配對時間與體積，或獨立流量波形。不得由 ECG、A-line 或指端波形猜出每搏量。缺少校準、時鐘或連續資料要先處理。
+
 ## 相依與驗收
 
 使用 Python 3.12 以上，執行 `uv sync --locked --extra dev --group dev`。採用 MCPServer 2.3.0，HTTP 與 SSE 由 Uvicorn 設定網路與 TLS。Starlette 1.10.0、Pydantic 2.14.4、pytest 9.2.0、mypy 2.4.1 及 Ruff 0.17.7 與推導環境同版。

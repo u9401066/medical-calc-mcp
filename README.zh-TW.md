@@ -2,7 +2,7 @@
 
 [引用方式 · Cite this software](CITING.md) · [BibTeX](CITATION.bib)
 
-[Agent 交接契約](agent-contract.json)
+[Agent 交接契約](agent-contract.json) · [用每搏量或有向血流計算心輸出](docs/cardiac-output-window.md)
 
 [專案分工與相依原則](docs/responsibilities.md)
 
@@ -13,8 +13,8 @@
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![MCP SDK](https://img.shields.io/badge/MCP-MCPServer-green.svg)](https://github.com/modelcontextprotocol/python-sdk)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-2073%20collected-brightgreen.svg)](#-開發指南)
-[![References](https://img.shields.io/badge/references-244%20PMIDs%20|%20205%20DOIs-blue.svg)](#-參考文獻)
+[![Tests](https://img.shields.io/badge/tests-targeted%20local-blue.svg)](#-開發指南)
+[![References](https://img.shields.io/badge/references-289%20PMIDs%20|%20246%20DOIs-blue.svg)](#-參考文獻)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 [![Code Style](https://img.shields.io/badge/code%20style-ruff-orange.svg)](https://github.com/astral-sh/ruff)
 [![Architecture](https://img.shields.io/badge/architecture-DDD%20Onion-purple.svg)](#-架構)
@@ -831,13 +831,13 @@ LowLevelKey(
 
 ## 🔧 可用工具
 
-> **品質快照**: 2096 個已收集測試 | 287 個 PMID | 245 個 DOI | 100% 計算器具文獻引用
+> **品質快照**: 289 個 PMID | 246 個 DOI | 100% 計算器具文獻引用
 
 ### 📑 快速導覽
 <!-- BEGIN GENERATED:CATALOG_OVERVIEW_ZH -->
 此 README 不再內嵌手動維護的完整工具清單；repository docs 與網站版都改由同一生成來源輸出。
 
-**Registry Snapshot**: 152 個計算器，涵蓋 31 個專科
+**Registry Snapshot**: 154 個計算器，涵蓋 31 個專科
 
 - [完整工具目錄](docs/CALCULATOR_CATALOG.zh-TW.md)
 - [English catalog](docs/CALCULATOR_CATALOG.md)
@@ -848,8 +848,8 @@ LowLevelKey(
 | 專科 | 工具數 |
 |------|------:|
 | 重症醫學科 | 18 |
+| 心臟科 | 13 |
 | 老年醫學科 | 13 |
-| 心臟科 | 11 |
 | 麻醉科 | 9 |
 | 急診醫學科 | 9 |
 | 精神科 | 9 |

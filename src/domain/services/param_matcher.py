@@ -19,7 +19,7 @@ from __future__ import annotations
 import inspect
 import re
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
 from ...shared.fuzzy_matching import similarity_ratio
 from ..services.base import BaseCalculator
@@ -228,12 +228,14 @@ class ParamMatcher:
         # Track which expected params have been matched
         matched_expected: set[str] = set()
 
+        # A closed schema may bind units to field names. Even a one-letter
+        # typo (mL vs L) must be corrected by the caller before calculation.
+        exact = calculator.get_input_schema().get("additionalProperties") is False
         for provided_name, value in provided_params.items():
-            matched_name = self._find_match(
-                provided_name,
-                expected_params,
-                matched_expected,
-            )
+            if exact:
+                matched_name = provided_name if provided_name in expected_params else None
+            else:
+                matched_name = self._find_match(provided_name, expected_params, matched_expected)
 
             if matched_name:
                 matched[matched_name] = value
@@ -251,7 +253,7 @@ class ParamMatcher:
 
         # Determine success
         success = len(missing) == 0
-        if self.strict_mode and unmatched:
+        if (exact or self.strict_mode) and unmatched:
             success = False
 
         return ParamMatchResult(
@@ -469,6 +471,10 @@ def _get_type_string(type_hint: Any, default: Any) -> str:
                 return "null"
             # For Optional[X], return X
             args = getattr(type_hint, "__args__", ())
+            if args and origin is list:
+                return f"array of {_get_type_string(args[0], inspect.Parameter.empty)}"
+            if args and origin is Literal:
+                return " | ".join(repr(arg) for arg in args)
             if args:
                 non_none = [a for a in args if a is not type(None)]
                 if non_none:

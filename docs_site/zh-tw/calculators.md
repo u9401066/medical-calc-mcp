@@ -3,7 +3,7 @@
 > 由目前 registry 自動產生，請勿手動編輯。
 > 重新產生指令：`uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2)。
 
-此快照包含 **152 個計算器**，涵蓋 **31 個主要專科**。
+此快照包含 **154 個計算器**，涵蓋 **31 個主要專科**。
 
 ## 架構與流程
 
@@ -27,7 +27,7 @@ flowchart LR
 | 專科 | 工具數 | 範例 tool ID |
 |------|------:|--------------|
 | 麻醉科 | 9 | `aldrete_score`, `apfel_ponv`, `asa_physical_status` |
-| 心臟科 | 11 | `acef_ii`, `chads2_va`, `chads2_vasc` |
+| 心臟科 | 13 | `acef_ii`, `cardiac_output_trace`, `cardiac_output_window` |
 | 重症醫學科 | 18 | `anion_gap`, `apache_ii`, `cam_icu` |
 | 皮膚科 | 5 | `bsa_dermatology`, `dlqi`, `pasi` |
 | 急診醫學科 | 9 | `centor_score`, `glasgow_coma_scale`, `heart_score` |
@@ -72,6 +72,8 @@ flowchart LR
 | `stras_score` | Stroke after Surgery (STRAS) Score | 麻醉科 | Estimate postoperative stroke risk after non-cardiac surgery | 1 |
 | `transfusion_calc` | Transfusion Volume Calculator | 麻醉科 | Calculate blood product volume needed for target Hct/Hgb/Plt | 4 |
 | `acef_ii` | ACEF II Score | 心臟科 | Predict cardiac surgery mortality risk | 2 |
+| `cardiac_output_trace` | Cardiac output from sampled flow | 心臟科 | Integrate signed, calibrated ventricular outflow over an explicit time window by linear interpolation. | 2 |
+| `cardiac_output_window` | Time-averaged cardiac output | 心臟科 | Divide total measured outflow volume by matched elapsed time, including irregular beats. | 2 |
 | `chads2_va` | CHA₂DS₂-VA Score (2024 ESC) | 心臟科 | Estimate stroke risk in AF using 2024 ESC sex-neutral criteria for anticoagulation decisions | 2 |
 | `chads2_vasc` | CHA₂DS₂-VASc Score | 心臟科 | Estimate annual stroke risk in atrial fibrillation for anticoagulation decisions | 2 |
 | `corrected_qt` | Corrected QT Interval (QTc) | 心臟科 | Calculate heart-rate corrected QT interval for arrhythmia risk | 3 |
@@ -231,11 +233,13 @@ flowchart LR
 | `stras_score` | Stroke after Surgery (STRAS) Score | Estimate postoperative stroke risk after non-cardiac surgery |
 | `transfusion_calc` | Transfusion Volume Calculator | Calculate blood product volume needed for target Hct/Hgb/Plt |
 
-### 心臟科 (11)
+### 心臟科 (13)
 
 | Tool ID | 名稱 | 用途 |
 |--------|------|------|
 | `acef_ii` | ACEF II Score | Predict cardiac surgery mortality risk |
+| `cardiac_output_trace` | Cardiac output from sampled flow | Integrate signed, calibrated ventricular outflow over an explicit time window by linear interpolation. |
+| `cardiac_output_window` | Time-averaged cardiac output | Divide total measured outflow volume by matched elapsed time, including irregular beats. |
 | `chads2_va` | CHA₂DS₂-VA Score (2024 ESC) | Estimate stroke risk in AF using 2024 ESC sex-neutral criteria for anticoagulation decisions |
 | `chads2_vasc` | CHA₂DS₂-VASc Score | Estimate annual stroke risk in atrial fibrillation for anticoagulation decisions |
 | `corrected_qt` | Corrected QT Interval (QTc) | Calculate heart-rate corrected QT interval for arrhythmia risk |

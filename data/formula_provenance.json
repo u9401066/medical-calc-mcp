@@ -144,6 +144,8 @@
     "anion_gap",
     "body_surface_area",
     "bsa_dermatology",
+    "cardiac_output_trace",
+    "cardiac_output_window",
     "corrected_calcium",
     "corrected_qt",
     "corrected_sodium",
