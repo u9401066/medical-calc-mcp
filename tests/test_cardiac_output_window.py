@@ -63,6 +63,8 @@ def test_partial_bins_have_no_beat_summaries() -> None:
         {"interval_seconds": [1e308, 1e308]},
         {"interval_seconds": [1e-321, 1e-322]},
         {"volume_ml": [1e-323, 0]},
+        {"volume_ml": [1e-307, 0]},  # Nonzero total, subnormal output in L/min.
+        {"volume_ml": [2**53 + 1, -(2**53)]},  # The true 1 mL difference would round to zero.
     ],
 )
 def test_invalid_bins(bad: dict[str, Any]) -> None:
@@ -115,6 +117,33 @@ def test_invalid_trace(bad: dict[str, Any]) -> None:
         CardiacOutputTraceCalculator().calculate(**(TRACE | bad))
 
 
+@pytest.mark.parametrize(
+    ("times", "flow", "start", "end", "message"),
+    [
+        ([0, 1], [0.4, 0.4], 0, math.ulp(0.0), "Window endpoints"),
+        ([0, 1e-200], [1e-200, 1e-200], 0, 1e-200, "Forward volume"),
+        ([0, 1], [-1e-200, 100], 0, 1, "Reverse volume"),
+        ([0, 1], [1e-200, -100], 0, 1, "Forward volume"),
+        ([-1e20, 1], [1e20, 0], 0, 1, "Clipped time boundaries"),
+        ([-1e20, 1], [1e20, 0], -1e20, 0, "Clipped time boundaries"),
+        ([-(2**1023), 2**1023], [1, 1], 0, 1, "Sample spacing"),
+        ([0, 2], [1e308, 1e308], 0, 2, "Forward volume"),
+    ],
+)
+def test_unrepresentable_trace(times: list[float], flow: list[float], start: float, end: float, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        CardiacOutputTraceCalculator().calculate(times, flow, start, end, "net")
+
+
+def test_narrow_resolved_window_and_true_zeroes() -> None:
+    calc = CardiacOutputTraceCalculator()
+    end = math.nextafter(0.5, 1.0)
+    assert calc.calculate([0, 1], [80, 80], 0.5, end, "net").value == pytest.approx(4.8)
+    assert calc.calculate([0, 1], [0, 0], 0.5, end, "forward").value == 0
+    assert calc.calculate([0, 1], [-100, 100], 0, 0.5, "forward").value == 0
+    assert CardiacOutputWindowCalculator().calculate([0.5, 0.5], [30, -30], "time_bins", "net").value == 0
+
+
 async def test_cardio_schema_and_template() -> None:
     template = generate_param_template(CardiacOutputWindowCalculator())
     assert "array of number" in template["interval_seconds"]
@@ -139,6 +168,11 @@ async def test_cardio_schema_and_template() -> None:
         ("cardiac_output_window", BEATS | {"volume_l": [1, 2]}, None),
         ("cardiac_output_window", {**{k: v for k, v in BEATS.items() if k != "volume_ml"}, "volume_l": [1, 2]}, None),
         ("cardiac_output_trace", TRACE | {"start_seconds": -1}, None),
+        (
+            "cardiac_output_trace",
+            TRACE | {"time_seconds": [0, 1e-200], "flow_ml_per_second": [1e-200, 1e-200], "start_seconds": 0, "end_seconds": 1e-200},
+            None,
+        ),
         ("cardiac_output_window", BEATS | {"volume_ml": [None, 90]}, None),
     ],
 )

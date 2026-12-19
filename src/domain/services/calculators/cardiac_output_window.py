@@ -1,6 +1,7 @@
 """Time-averaged flow at one ventricular outflow plane, from supplied interval integrals."""
 
 import math
+import sys
 from typing import Any, Literal
 
 from ...entities.score_result import ScoreResult
@@ -16,28 +17,35 @@ IntervalKind = Literal["complete_rr", "time_bins"]
 VolumeKind = Literal["net", "forward"]
 
 
+def _checked(value: float, field: str, *, nonzero: bool = False) -> float:
+    """Keep true zeroes, but fail on overflow, subnormal results or known underflow."""
+    if not math.isfinite(value) or 0 < abs(value) < sys.float_info.min or (nonzero and value == 0):
+        raise ValueError(f"{field} outside usable floating-point range.")
+    return value
+
+
 def _numbers(values: list[float], field: str) -> None:
     if not isinstance(values, list) or not 1 <= len(values) <= MAX_INTERVALS:
         raise ValueError(f"{field} requires 1–{MAX_INTERVALS} numeric entries.")
     try:
-        if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in values):
-            raise ValueError(f"{field} requires finite numbers. Never replace missing data with zero.")
+        for v in values:
+            if isinstance(v, bool) or not isinstance(v, (int, float)):
+                raise ValueError(f"{field} requires finite numbers. Never replace missing data with zero.")
+            if _checked(float(v), field) != v:
+                raise ValueError(f"{field} contains an integer that loses precision during conversion.")
     except OverflowError as exc:
         raise ValueError(f"{field} exceeds numeric range.") from exc
 
 
 def _sum(values: list[float]) -> float:
     try:
-        return math.fsum(values)
+        return _checked(math.fsum(values), "Integrated volume or time")
     except OverflowError as exc:
         raise ValueError("Integrated volume or time exceeds numeric range.") from exc
 
 
 def _flow(volume: float, duration: float) -> float:
-    flow = (volume / duration) * 0.06
-    if not math.isfinite(flow) or (volume != 0 and flow == 0):
-        raise ValueError("Mean flow exceeds numeric range.")
-    return flow
+    return _checked((volume / duration) * 0.06, "Mean flow", nonzero=volume != 0)
 
 
 def _volume_schema() -> dict[str, Any]:
@@ -141,10 +149,8 @@ class CardiacOutputWindowCalculator(BaseCalculator):
             "total_volume_ml": volume,
         }
         if interval_kind == "complete_rr":
-            rate = 60 * count / duration
-            stroke = volume / count
-            if not math.isfinite(rate) or (volume != 0 and stroke == 0):
-                raise ValueError("Beat summaries exceed numeric range.")
+            rate = _checked(60 * count / duration, "Heart rate", nonzero=True)
+            stroke = _checked(volume / count, "Mean stroke volume", nonzero=volume != 0)
             details.update(heart_rate_per_min=rate, mean_stroke_ml=stroke)
         return ScoreResult(
             tool_id=self.tool_id,
@@ -161,6 +167,13 @@ class CardiacOutputWindowCalculator(BaseCalculator):
             ),
             references=list(self.references),
         )
+
+
+def _interpolate(q0: float, q1: float, fraction: float) -> float:
+    # A real zero crossing is valid. Detect underflow before the two terms can cancel.
+    first = _checked(q0 * (1 - fraction), "Interpolated flow", nonzero=q0 != 0 and fraction < 1)
+    second = _checked(q1 * fraction, "Interpolated flow", nonzero=q1 != 0 and fraction > 0)
+    return _checked(first + second, "Interpolated flow")
 
 
 def _areas(left: float, right: float, width: float) -> tuple[float, float]:
@@ -219,29 +232,31 @@ class CardiacOutputTraceCalculator(BaseCalculator):
         _numbers([start_seconds, end_seconds], "Window endpoints")
         if len(time_seconds) < 2 or len(time_seconds) != len(flow_ml_per_second):
             raise ValueError("Provide matching times and flow rates with at least two samples.")
-        if not (time_seconds[0] <= start_seconds < end_seconds <= time_seconds[-1]) or not math.isfinite(end_seconds - start_seconds):
+        if not (time_seconds[0] <= start_seconds < end_seconds <= time_seconds[-1]):
             raise ValueError("Window must have a finite positive duration within the sampled trace.")
+        duration = _checked(float(end_seconds) - float(start_seconds), "Window duration", nonzero=True)
         positive: list[float] = []
         negative: list[float] = []
         for i in range(1, len(time_seconds)):
             t0, t1 = time_seconds[i - 1 : i + 1]
-            if t1 <= t0 or not math.isfinite(t1 - t0):
+            if t1 <= t0:
                 raise ValueError("Time must increase strictly with finite spacing.")
+            spacing = _checked(float(t1) - float(t0), "Sample spacing", nonzero=True)
             start, end = max(t0, start_seconds), min(t1, end_seconds)
             if end <= start:
                 continue
             q0, q1 = flow_ml_per_second[i - 1 : i + 1]
-            a, b = (start - t0) / (t1 - t0), (end - t0) / (t1 - t0)
-            left, right = q0 * (1 - a) + q1 * a, q0 * (1 - b) + q1 * b
+            a, b = (start - t0) / spacing, (end - t0) / spacing
+            if not 0 <= a < b <= 1 or (a == 0 and start != t0) or (b == 1 and end != t1):
+                raise ValueError("Clipped time boundaries lose precision within a sample interval.")
+            left, right = _interpolate(q0, q1, a), _interpolate(q0, q1, b)
             fwd, rev = _areas(left, right, end - start)
-            if not math.isfinite(fwd) or not math.isfinite(rev):
-                raise ValueError("Integrated volume exceeds numeric range.")
-            positive.append(fwd)
-            negative.append(rev)
+            # A positive-width linear segment has positive area on each side it visits.
+            positive.append(_checked(fwd, "Forward volume", nonzero=max(left, right) > 0))
+            negative.append(_checked(rev, "Reverse volume", nonzero=min(left, right) < 0))
         forward, reverse = _sum(positive), _sum(negative)
         net = _sum(positive + [-v for v in negative])
         volume = forward if volume_kind == "forward" else net
-        duration = end_seconds - start_seconds
         return ScoreResult(
             tool_id=self.tool_id,
             tool_name=self.name,
