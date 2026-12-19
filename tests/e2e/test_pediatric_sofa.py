@@ -43,7 +43,16 @@ class TestPediatricSofaE2E:
     def test_severe_organ_dysfunction(self, test_client: Any) -> None:
         """Test severe organ dysfunction (score ≥10)"""
         payload = {
-            "params": {"age_group": "5-12y", "pao2_fio2_ratio": 150, "platelets": 40, "bilirubin": 8.0, "map_value": 40, "gcs_score": 8, "creatinine": 3.0}
+            "params": {
+                "age_group": "5-12y",
+                "pao2_fio2_ratio": 150,
+                "on_respiratory_support": True,
+                "platelets": 40,
+                "bilirubin": 8.0,
+                "map_value": 40,
+                "gcs_score": 8,
+                "creatinine": 3.0,
+            }
         }
         response = test_client.post(self.ENDPOINT, json=payload)
         data = assert_successful_calculation(response)
@@ -52,22 +61,42 @@ class TestPediatricSofaE2E:
     def test_maximum_score(self, test_client: Any) -> None:
         """Test maximum possible score (24)"""
         payload = {
-            "params": {"age_group": "5-12y", "pao2_fio2_ratio": 80, "platelets": 15, "bilirubin": 15.0, "map_value": 30, "gcs_score": 3, "creatinine": 5.0}
+            "params": {
+                "age_group": "5-12y",
+                "pao2_fio2_ratio": 80,
+                "on_respiratory_support": True,
+                "platelets": 15,
+                "bilirubin": 15.0,
+                "map_value": 30,
+                "vasopressor_type": "dopamine",
+                "vasopressor_dose": 16,
+                "vasopressor_duration_hours": 1,
+                "gcs_score": 3,
+                "creatinine": 5.0,
+            }
         }
         response = test_client.post(self.ENDPOINT, json=payload)
         data = assert_successful_calculation(response)
-        # Maximum possible score
-        assert data["result"]["value"] >= 15
+        assert data["result"]["value"] == 24
 
     def test_respiratory_failure(self, test_client: Any) -> None:
         """Test isolated respiratory failure"""
         payload = {
-            "params": {"age_group": "5-12y", "pao2_fio2_ratio": 100, "platelets": 200, "bilirubin": 0.6, "map_value": 70, "gcs_score": 15, "creatinine": 0.5}
+            "params": {
+                "age_group": "5-12y",
+                "pao2_fio2_ratio": 100,
+                "on_respiratory_support": False,
+                "platelets": 200,
+                "bilirubin": 0.6,
+                "map_value": 70,
+                "gcs_score": 15,
+                "creatinine": 0.5,
+            }
         }
         response = test_client.post(self.ENDPOINT, json=payload)
         data = assert_successful_calculation(response)
-        # High respiratory component
-        assert data["result"]["value"] >= 2
+        # No respiratory support at P/F 100.
+        assert data["result"]["value"] == 2
 
     def test_septic_shock(self, test_client: Any) -> None:
         """Test septic shock presentation"""
@@ -82,7 +111,16 @@ class TestPediatricSofaE2E:
     def test_ards_patient(self, test_client: Any) -> None:
         """Test ARDS patient"""
         payload = {
-            "params": {"age_group": "5-12y", "pao2_fio2_ratio": 120, "platelets": 180, "bilirubin": 1.0, "map_value": 65, "gcs_score": 14, "creatinine": 0.6}
+            "params": {
+                "age_group": "5-12y",
+                "pao2_fio2_ratio": 120,
+                "on_respiratory_support": True,
+                "platelets": 180,
+                "bilirubin": 1.0,
+                "map_value": 65,
+                "gcs_score": 14,
+                "creatinine": 0.6,
+            }
         }
         response = test_client.post(self.ENDPOINT, json=payload)
         data = assert_successful_calculation(response)
@@ -99,7 +137,7 @@ class TestPediatricSofaE2E:
         # Liver predominant
         assert data["result"]["value"] >= 5
 
-    def _skip_test_missing_required_params(self, test_client: Any) -> None:
+    def test_missing_required_params(self, test_client: Any) -> None:
         """Test missing required parameters"""
         payload = {"params": {"age_group": "5-12y", "pao2_fio2_ratio": 300, "platelets": 150}}
         response = test_client.post(self.ENDPOINT, json=payload)

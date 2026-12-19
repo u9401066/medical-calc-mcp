@@ -737,7 +737,7 @@ flowchart LR
 | **DOI** | [10.1001/jamapediatrics.2017.2352](https://doi.org/10.1001/jamapediatrics.2017.2352) |
 | **PMID** | [28783810](https://pubmed.ncbi.nlm.nih.gov/28783810/) |
 | **Year** | 2017 |
-| **Key Points** | Six-system score (`pediatric_sofa`). A single value does not establish infection or a change from baseline. |
+| **Key Points** | [Six-system score](../docs/pediatric-sofa.md) (`pediatric_sofa`). A single value does not establish infection or a change from baseline. |
 
 ### Phoenix Sepsis Score and Phoenix-8
 

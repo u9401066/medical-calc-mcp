@@ -215,7 +215,7 @@ def test_empty_duplicate_or_backward_rows() -> None:
 
 
 def test_pediatric_sofa_has_no_standalone_infection_classification() -> None:
-    psofa = PediatricSOFACalculator().calculate("5-12y", 80, 45, 6, 5, 2.2)
+    psofa = PediatricSOFACalculator().calculate("5-12y", 80, 45, 6, 5, 2.2, on_respiratory_support=True)
     assert psofa.value and psofa.value > 2
     assert psofa.calculation_details and "sepsis_criteria_met" not in psofa.calculation_details
     assert psofa.interpretation.detail and "phoenix_sepsis" in psofa.interpretation.detail

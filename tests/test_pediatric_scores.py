@@ -153,7 +153,9 @@ class TestPediatricSOFA:
         assert result.value is not None
         assert result.value <= 2
         assert result.calculation_details is not None
-        assert "<5%" in result.calculation_details["estimated_mortality"]
+        assert result.value == 0
+        assert "estimated_mortality" not in result.calculation_details
+        assert not result.interpretation.recommendations
 
     def test_multi_organ_dysfunction(self) -> None:
         """Test multi-organ dysfunction (high score)."""
@@ -167,10 +169,11 @@ class TestPediatricSOFA:
             creatinine=2.0,  # Elevated for age
             vasopressor_type="epinephrine",
             vasopressor_dose=0.15,
-            on_mechanical_ventilation=True,
+            vasopressor_duration_hours=1,
+            on_respiratory_support=True,
         )
         assert result.value is not None
-        assert result.value >= 10
+        assert result.value == 20
         # Multiple organs should be affected
         assert result.calculation_details is not None
         assert len(result.calculation_details.get("worst_organs", [])) >= 1

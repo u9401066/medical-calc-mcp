@@ -138,20 +138,20 @@ def register_pediatric_score_tools(mcp: MCPServer, use_case: CalculateUseCase) -
         map_value: Optional[float] = None,
         vasopressor_type: Optional[str] = None,
         vasopressor_dose: Optional[float] = None,
-        on_mechanical_ventilation: bool = False,
+        vasopressor_duration_hours: Optional[float] = None,
+        on_respiratory_support: Optional[bool] = None,
     ) -> dict[str, Any]:
         """
         🏥 pSOFA: 兒童器官衰竭評估 (Pediatric SOFA)
 
-        適應年齡的 SOFA 評分，用於兒童敗血症及器官功能障礙評估。
-        基於 Sepsis-3 標準適應兒童，經 2017 JAMA Pediatrics 驗證。
+        依 2017 年表 1 計算同一日各器官最高分。此工具只支援動脈 P/F 路徑。
 
         **六大器官系統 (各 0-4 分，總分 0-24):**
         1. 呼吸 (PaO2/FiO2)
         2. 凝血 (血小板)
         3. 肝臟 (膽紅素)
         4. 心血管 (MAP/升壓藥，年齡調整)
-        5. 神經 (GCS，年齡調整)
+        5. 神經 (兒童 GCS)
         6. 腎臟 (肌酐，年齡調整)
 
         **年齡組別:**
@@ -169,9 +169,10 @@ def register_pediatric_score_tools(mcp: MCPServer, use_case: CalculateUseCase) -
             gcs_score: GCS 分數 (3-15)
             creatinine: 血清肌酐 (mg/dL)
             map_value: 平均動脈壓 (mmHg)
-            vasopressor_type: 升壓藥類型
+            vasopressor_type: 同一日達最高分的持續輸注藥物，限 dopamine、dobutamine、epinephrine 或 norepinephrine
             vasopressor_dose: 升壓藥劑量 (mcg/kg/min)
-            on_mechanical_ventilation: 是否使用機械通氣
+            vasopressor_duration_hours: 在這 24 小時內以所填劑量持續輸注的時間，至少 1 小時
+            on_respiratory_support: 量測 P/F 時是否有呼吸支持，P/F 低於 200 時必填
 
         Returns:
             pSOFA 分數及器官特異性評估
@@ -186,7 +187,8 @@ def register_pediatric_score_tools(mcp: MCPServer, use_case: CalculateUseCase) -
             "map_value": map_value,
             "vasopressor_type": vasopressor_type,
             "vasopressor_dose": vasopressor_dose,
-            "on_mechanical_ventilation": on_mechanical_ventilation,
+            "vasopressor_duration_hours": vasopressor_duration_hours,
+            "on_respiratory_support": on_respiratory_support,
         }
         return use_case.execute(CalculateRequest(tool_id="pediatric_sofa", params=params)).to_dict()
 

@@ -1,76 +1,60 @@
-"""
-Pediatric SOFA (pSOFA) Score Calculator - 兒童器官衰竭評估
+"""Pediatric SOFA (2017) Table 1, six organ scores for a single 24-hour period.
 
-Age-adapted SOFA score for pediatric patients (0-18 years).
-Validated for pediatric sepsis and organ dysfunction assessment.
-
-Clinical Application:
-- Organ subscores for pediatric Sepsis-3 research with separate infection and baseline assessment
-- Organ dysfunction quantification in PICU
-- Sequential assessment for trend monitoring
-- Research endpoint standardization
-
-Components (0-4 points each, total 0-24):
-1. Respiratory (PaO2/FiO2 with age-adjusted thresholds)
-2. Coagulation (Platelets)
-3. Hepatic (Bilirubin)
-4. Cardiovascular (MAP or vasopressors, age-adjusted)
-5. Neurological (GCS, age-adjusted)
-6. Renal (Creatinine, age-adjusted)
-
-Key Age Adaptations:
-- Age-specific normal MAP thresholds
-- Age-specific creatinine upper limits
-- Age-appropriate GCS interpretation
-
-References:
-    Matics TJ, Sanchez-Pinto LN. Adaptation and Validation of a Pediatric
-    Sequential Organ Failure Assessment Score and Evaluation of the Sepsis-3
-    Definitions in Critically Ill Children.
-    JAMA Pediatr. 2017;171(10):e172352. PMID: 28783810
-
-    Goldstein B, et al. International pediatric sepsis consensus conference.
-    Pediatr Crit Care Med. 2005;6(1):2-8. PMID: 15636651
+This adapter accepts the arterial P/F pathway and a caller-selected qualifying
+vasoactive infusion. It does not infer infection, baseline change or prognosis.
 """
 
-from typing import Optional
+import math
+from typing import Any
 
 from ...entities.score_result import ScoreResult
 from ...entities.tool_metadata import ToolMetadata
-from ...value_objects.interpretation import Interpretation, Severity
+from ...value_objects.interpretation import Interpretation
 from ...value_objects.reference import Reference
 from ...value_objects.tool_keys import ClinicalContext, HighLevelKey, LowLevelKey, Specialty
 from ...value_objects.units import Unit
 from ..base import BaseCalculator
 
+# Matics & Sanchez-Pinto (2017), Table 1. MAP lower limit in mmHg and
+# inclusive creatinine cutoffs in mg/dL for 1, 2, 3 and 4 points.
+_BANDS = {
+    "0-1m": (46, (0.8, 1.0, 1.2, 1.6)),
+    "1-12m": (55, (0.3, 0.5, 0.8, 1.2)),
+    "1-2y": (60, (0.4, 0.6, 1.1, 1.5)),
+    "2-5y": (62, (0.6, 0.9, 1.6, 2.3)),
+    "5-12y": (65, (0.7, 1.1, 1.8, 2.6)),
+    "12-18y": (67, (1.0, 1.7, 2.9, 4.2)),
+}
+_DRUGS = ("dobutamine", "dopamine", "epinephrine", "norepinephrine")
+_REQUIRED = ("age_group", "pao2_fio2_ratio", "platelets", "bilirubin", "gcs_score", "creatinine")
+_VERSION = "2017.2.0"
+
+
+def _nonnegative(name: str, value: Any) -> None:
+    if type(value) not in (int, float) or (type(value) is int and abs(value) > 2**53 - 1) or not math.isfinite(value) or value < 0:
+        raise ValueError(f"{name} must be a finite nonnegative measurement.")
+
+
+def _cardiovascular(threshold: int, pressure: float | None, drug: str | None, dose: float | None, hours: float | None) -> int:
+    if pressure is not None:
+        _nonnegative("map_value", pressure)
+    if drug is None and dose is None and hours is None:
+        return int(pressure is not None and pressure < threshold)
+    if drug not in _DRUGS or dose is None or hours is None:
+        raise ValueError("Supply one eligible infusion with its drug, dose in mcg/kg/min and duration in hours.")
+    _nonnegative("vasopressor_dose", dose)
+    _nonnegative("vasopressor_duration_hours", hours)
+    if dose <= 0 or not 1 <= hours <= 24:
+        raise ValueError("Supply a positive infusion dose sustained for at least one hour within the selected 24-hour period.")
+    if drug == "dobutamine":
+        return 2
+    if drug == "dopamine":
+        return 2 + int(dose > 5) + int(dose > 15)
+    return 3 + int(dose > 0.1)
+
 
 class PediatricSOFACalculator(BaseCalculator):
-    """
-    Pediatric SOFA (pSOFA) Score Calculator
-
-    Age-adapted Sequential Organ Failure Assessment for children.
-    Based on Matics & Sanchez-Pinto 2017 validation study.
-    """
-
-    # Age-specific MAP lower limits (5th percentile)
-    MAP_THRESHOLDS = {
-        "0-1m": 46,
-        "1-12m": 55,
-        "1-2y": 60,
-        "2-5y": 62,
-        "5-12y": 65,
-        "12-18y": 67,
-    }
-
-    # Age-specific creatinine upper limits (mg/dL)
-    CREATININE_THRESHOLDS = {
-        "0-1m": {"normal": 0.8, "mild": 1.0, "mod": 1.5, "severe": 2.0},
-        "1-12m": {"normal": 0.3, "mild": 0.5, "mod": 0.8, "severe": 1.2},
-        "1-2y": {"normal": 0.4, "mild": 0.6, "mod": 1.0, "severe": 1.5},
-        "2-5y": {"normal": 0.5, "mild": 0.8, "mod": 1.2, "severe": 1.8},
-        "5-12y": {"normal": 0.7, "mild": 1.0, "mod": 1.5, "severe": 2.3},
-        "12-18y": {"normal": 1.0, "mild": 1.2, "mod": 2.0, "severe": 3.5},
-    }
+    """Age-specific 2017 pSOFA arithmetic with explicit respiratory and infusion context."""
 
     @property
     def metadata(self) -> ToolMetadata:
@@ -79,49 +63,52 @@ class PediatricSOFACalculator(BaseCalculator):
                 tool_id="pediatric_sofa",
                 name="Pediatric SOFA (pSOFA) Score",
                 purpose="2017 six-system pediatric organ dysfunction assessment (pSOFA). A single value cannot establish sepsis.",
-                input_params=[
-                    "age_group",
-                    "pao2_fio2_ratio",
-                    "platelets",
-                    "bilirubin",
-                    "map_value",
-                    "gcs_score",
-                    "creatinine",
-                    "vasopressor_type",
-                    "on_mechanical_ventilation",
-                ],
+                input_params=list(_REQUIRED),
                 output_type="pSOFA score (0-24) with organ-specific subscores",
             ),
             high_level=HighLevelKey(
-                specialties=(
-                    Specialty.PEDIATRICS,
-                    Specialty.CRITICAL_CARE,
-                    Specialty.PEDIATRIC_CRITICAL_CARE,
-                    Specialty.EMERGENCY_MEDICINE,
-                ),
-                conditions=(
-                    "Pediatric sepsis",
-                    "Organ dysfunction",
-                    "PICU assessment",
-                    "Multi-organ failure",
-                    "Septic shock",
-                ),
-                clinical_contexts=(
-                    ClinicalContext.SEVERITY_ASSESSMENT,
-                    ClinicalContext.SEPSIS_EVALUATION,
-                    ClinicalContext.ICU_ASSESSMENT,
-                    ClinicalContext.PROGNOSIS,
-                ),
+                specialties=(Specialty.PEDIATRICS, Specialty.CRITICAL_CARE, Specialty.PEDIATRIC_CRITICAL_CARE, Specialty.EMERGENCY_MEDICINE),
+                conditions=("Organ dysfunction", "PICU assessment", "Multi-organ failure"),
+                clinical_contexts=(ClinicalContext.SEVERITY_ASSESSMENT, ClinicalContext.ICU_ASSESSMENT),
+                keywords=("pSOFA", "Pediatric SOFA"),
             ),
             references=(
                 Reference(
-                    citation="Matics TJ, Sanchez-Pinto LN. Adaptation and Validation of a Pediatric SOFA Score. JAMA Pediatr. 2017;171(10):e172352.",
+                    citation="Matics TJ, Sanchez-Pinto LN. Adaptation and Validation of a Pediatric Sequential Organ Failure Assessment Score and Evaluation of the Sepsis-3 Definitions in Critically Ill Children. JAMA Pediatr. 2017;171(10):e172352.",
                     doi="10.1001/jamapediatrics.2017.2352",
                     pmid="28783810",
                     year=2017,
                 ),
             ),
+            validation_status="needs_review",
+            version=_VERSION,
         )
+
+    def get_input_schema(self) -> dict[str, Any]:
+        fields: dict[str, dict[str, Any]] = {
+            "age_group": {"type": "string", "enum": list(_BANDS), "description": "Month bands [0,1), [1,12), [12,24), [24,60), [60,144), [144,216]."},
+            "pao2_fio2_ratio": {"type": "number", "minimum": 0, "unit": "mmHg", "description": "Use the arterial P/F pathway only."},
+            "platelets": {"type": "number", "minimum": 0, "unit": "10^3/µL"},
+            "bilirubin": {"type": "number", "minimum": 0, "unit": "mg/dL", "description": "Total bilirubin."},
+            "gcs_score": {"type": "integer", "minimum": 3, "maximum": 15, "description": "Pediatric GCS."},
+            "creatinine": {"type": "number", "minimum": 0, "unit": "mg/dL"},
+            "map_value": {"type": "number", "minimum": 0, "unit": "mmHg", "description": "If unmeasured, the pressure term adds zero."},
+            "on_respiratory_support": {"type": "boolean", "description": "Support concurrent with P/F. Required below 200 mmHg."},
+            "vasopressor_type": {"type": "string", "enum": list(_DRUGS), "description": "Select the highest scoring qualifying infusion in this 24 h period."},
+            "vasopressor_dose": {"type": "number", "unit": "mcg/kg/min", "exclusiveMinimum": 0, "description": "Supply with the drug and duration."},
+            "vasopressor_duration_hours": {
+                "type": "number",
+                "unit": "h",
+                "minimum": 1,
+                "maximum": 24,
+                "description": "Continuous time at that dose within the period.",
+            },
+        }
+        return {
+            **super().get_input_schema(),
+            "additionalProperties": False,
+            "properties": {name: {**spec, "required": name in _REQUIRED} for name, spec in fields.items()},
+        }
 
     def calculate(
         self,
@@ -131,113 +118,54 @@ class PediatricSOFACalculator(BaseCalculator):
         bilirubin: float,
         gcs_score: int,
         creatinine: float,
-        map_value: Optional[float] = None,
-        vasopressor_type: Optional[str] = None,
-        vasopressor_dose: Optional[float] = None,
-        on_mechanical_ventilation: bool = False,
+        map_value: float | None = None,
+        vasopressor_type: str | None = None,
+        vasopressor_dose: float | None = None,
+        vasopressor_duration_hours: float | None = None,
+        on_respiratory_support: bool | None = None,
     ) -> ScoreResult:
-        """
-        Calculate Pediatric SOFA score.
-
-        Args:
-            age_group: Patient age category
-                "0-1m", "1-12m", "1-2y", "2-5y", "5-12y", "12-18y"
-            pao2_fio2_ratio: PaO2/FiO2 ratio (mmHg)
-            platelets: Platelet count (×10³/µL)
-            bilirubin: Total bilirubin (mg/dL)
-            gcs_score: Glasgow Coma Scale (3-15)
-            creatinine: Serum creatinine (mg/dL)
-            map_value: Mean arterial pressure (mmHg), optional
-            vasopressor_type: Type of vasopressor if used
-                "none", "dopamine_low", "dopamine_high", "epinephrine", "norepinephrine"
-            vasopressor_dose: Dose in mcg/kg/min
-            on_mechanical_ventilation: Whether on mechanical ventilation
-
-        Returns:
-            ScoreResult with pSOFA score and organ-specific breakdown
-        """
-        # Validate age group
-        valid_ages = ["0-1m", "1-12m", "1-2y", "2-5y", "5-12y", "12-18y"]
-        if age_group not in valid_ages:
-            raise ValueError(f"age_group must be one of: {valid_ages}")
-
-        # Validate GCS
-        if gcs_score < 3 or gcs_score > 15:
-            raise ValueError("gcs_score must be between 3 and 15")
-
-        # Calculate component scores
-        resp_score = self._calc_respiratory(pao2_fio2_ratio, on_mechanical_ventilation)
-        coag_score = self._calc_coagulation(platelets)
-        hepatic_score = self._calc_hepatic(bilirubin)
-        cv_score = self._calc_cardiovascular(age_group, map_value, vasopressor_type, vasopressor_dose)
-        neuro_score = self._calc_neurological(gcs_score)
-        renal_score = self._calc_renal(age_group, creatinine)
-
-        total_score = resp_score + coag_score + hepatic_score + cv_score + neuro_score + renal_score
-
-        # Component breakdown
+        """Use the worst qualifying inputs within one period. Preserve the support status paired with P/F."""
+        if not isinstance(age_group, str) or age_group not in _BANDS:
+            raise ValueError(f"Select an age_group from {list(_BANDS)}.")
+        for name, value in (("pao2_fio2_ratio", pao2_fio2_ratio), ("platelets", platelets), ("bilirubin", bilirubin), ("creatinine", creatinine)):
+            _nonnegative(name, value)
+        if type(gcs_score) is not int or not 3 <= gcs_score <= 15:
+            raise ValueError("gcs_score must be an integer from 3 to 15.")
+        if on_respiratory_support is not None and type(on_respiratory_support) is not bool:
+            raise ValueError("on_respiratory_support must be a boolean.")
+        if pao2_fio2_ratio < 200 and on_respiratory_support is None:
+            raise ValueError("For P/F below 200, document concurrent on_respiratory_support.")
+        map_limit, renal_limits = _BANDS[age_group]
+        # Without respiratory support, even P/F <100 contributes at most two.
+        respiratory_limits = (400, 300, 200, 100) if on_respiratory_support else (400, 300)
         components = {
-            "Respiratory": resp_score,
-            "Coagulation": coag_score,
-            "Hepatic": hepatic_score,
-            "Cardiovascular": cv_score,
-            "Neurological": neuro_score,
-            "Renal": renal_score,
+            "Respiratory": sum(pao2_fio2_ratio < limit for limit in respiratory_limits),
+            "Coagulation": sum(platelets < limit for limit in (150, 100, 50, 20)),
+            "Hepatic": sum(bilirubin >= limit for limit in (1.2, 2.0, 6.0, 12.0)),
+            "Cardiovascular": _cardiovascular(map_limit, map_value, vasopressor_type, vasopressor_dose, vasopressor_duration_hours),
+            "Neurological": sum(gcs_score < limit for limit in (15, 13, 10, 6)),
+            "Renal": sum(creatinine >= limit for limit in renal_limits),
         }
-
-        # Determine severity
-        if total_score <= 3:
-            severity = Severity.MILD
-            risk = "Low mortality risk"
-            mortality = "<5%"
-        elif total_score <= 6:
-            severity = Severity.MODERATE
-            risk = "Moderate organ dysfunction"
-            mortality = "5-15%"
-        elif total_score <= 9:
-            severity = Severity.SEVERE
-            risk = "Significant organ dysfunction"
-            mortality = "15-30%"
-        elif total_score <= 12:
-            severity = Severity.CRITICAL
-            risk = "Severe multi-organ dysfunction"
-            mortality = "30-50%"
-        else:
-            severity = Severity.CRITICAL
-            risk = "Critical multi-organ failure"
-            mortality = ">50%"
-
-        # Identify most affected organs
-        max_score = max(components.values())
-        worst_organs = [k for k, v in components.items() if v == max_score and v >= 2]
-
-        interpretation = Interpretation(
-            severity=severity,
-            summary=f"pSOFA {total_score}: {risk}",
-            detail=(
-                f"Age group: {age_group}\n"
-                f"Organ subscores: Resp={resp_score}, Coag={coag_score}, Liver={hepatic_score}, "
-                f"CV={cv_score}, CNS={neuro_score}, Renal={renal_score}\n"
-                f"Estimated PICU mortality: {mortality}\n"
-                "A single pSOFA value does not determine a change from baseline or infection. Use phoenix_sepsis for 2024 consensus criteria."
-            ),
-            recommendations=(self._get_recommendation(total_score, worst_organs),),
-        )
-
-        details = {
-            "total_score": total_score,
-            "age_group": age_group,
-            "component_scores": components,
-            "worst_organs": worst_organs if worst_organs else None,
-            "estimated_mortality": mortality,
-            "on_mechanical_ventilation": on_mechanical_ventilation,
-            "next_step": self._get_next_step(total_score),
-        }
-
+        total = sum(components.values())
+        peak = max(components.values())
+        warnings = [
+            "Use the worst qualifying measurements in one 24-hour period. Only the arterial P/F pathway is supported.",
+            "This score cannot establish infection or direct treatment. No individual mortality estimate is provided.",
+        ]
+        if bilirubin == 12:
+            warnings.append("Table 1 leaves bilirubin exactly 12 mg/dL unspecified. This implementation uses 4 points at 12. Verify the local convention.")
+        if map_value is None and vasopressor_type is None:
+            warnings.append("No MAP or eligible infusion supplied. Cardiovascular score defaults to zero and may underestimate dysfunction.")
+        next_step = "Review the 24-hour period, age band, support at P/F measurement and infusion records."
         return ScoreResult(
-            value=total_score,
+            value=total,
             unit=Unit.SCORE,
-            interpretation=interpretation,
+            interpretation=Interpretation(
+                summary=f"pSOFA {total}/24 across six organ systems.",
+                detail="A single pSOFA value does not determine a change from baseline or infection. Use phoenix_sepsis for 2024 consensus criteria.",
+                warnings=tuple(warnings),
+                next_steps=(next_step,),
+            ),
             references=list(self.references),
             tool_id=self.tool_id,
             tool_name=self.name,
@@ -251,114 +179,17 @@ class PediatricSOFACalculator(BaseCalculator):
                 "map_value": map_value,
                 "vasopressor_type": vasopressor_type,
                 "vasopressor_dose": vasopressor_dose,
-                "on_mechanical_ventilation": on_mechanical_ventilation,
+                "vasopressor_duration_hours": vasopressor_duration_hours,
+                "on_respiratory_support": on_respiratory_support,
             },
-            calculation_details=details,
+            calculation_details={
+                "formula_version": _VERSION,
+                "total_score": total,
+                "age_group": age_group,
+                "component_scores": components,
+                "worst_organs": [key for key, score in components.items() if score == peak and score >= 2] or None,
+                "on_respiratory_support": on_respiratory_support,
+                "limitations": warnings,
+                "next_step": next_step,
+            },
         )
-
-    def _calc_respiratory(self, pf_ratio: float, on_mv: bool) -> int:
-        """Calculate respiratory subscore."""
-        if pf_ratio >= 400:
-            return 0
-        elif pf_ratio >= 300:
-            return 1
-        elif pf_ratio >= 200:
-            return 2 if not on_mv else 2
-        elif pf_ratio >= 100:
-            return 3 if on_mv else 2
-        else:
-            return 4 if on_mv else 3
-
-    def _calc_coagulation(self, platelets: float) -> int:
-        """Calculate coagulation subscore."""
-        if platelets >= 150:
-            return 0
-        elif platelets >= 100:
-            return 1
-        elif platelets >= 50:
-            return 2
-        elif platelets >= 20:
-            return 3
-        else:
-            return 4
-
-    def _calc_hepatic(self, bilirubin: float) -> int:
-        """Calculate hepatic subscore."""
-        if bilirubin < 1.2:
-            return 0
-        elif bilirubin < 2.0:
-            return 1
-        elif bilirubin < 6.0:
-            return 2
-        elif bilirubin < 12.0:
-            return 3
-        else:
-            return 4
-
-    def _calc_cardiovascular(self, age_group: str, map_value: Optional[float], vaso_type: Optional[str], vaso_dose: Optional[float]) -> int:
-        """Calculate cardiovascular subscore with age-adjusted MAP."""
-        # Get age-specific MAP threshold
-        map_threshold = self.MAP_THRESHOLDS.get(age_group, 65)
-
-        # Vasopressor scoring
-        if vaso_type == "epinephrine" or vaso_type == "norepinephrine":
-            if vaso_dose and vaso_dose > 0.1:
-                return 4
-            return 3
-        elif vaso_type == "dopamine_high" or (vaso_type == "dopamine_low" and vaso_dose and vaso_dose > 5):
-            return 3
-        elif vaso_type == "dopamine_low" or (vaso_dose and vaso_dose <= 5):
-            return 2
-        elif map_value is not None and map_value < map_threshold:
-            return 1
-        else:
-            return 0
-
-    def _calc_neurological(self, gcs: int) -> int:
-        """Calculate neurological subscore."""
-        if gcs >= 15:
-            return 0
-        elif gcs >= 13:
-            return 1
-        elif gcs >= 10:
-            return 2
-        elif gcs >= 6:
-            return 3
-        else:
-            return 4
-
-    def _calc_renal(self, age_group: str, creatinine: float) -> int:
-        """Calculate renal subscore with age-adjusted thresholds."""
-        thresholds = self.CREATININE_THRESHOLDS.get(age_group, self.CREATININE_THRESHOLDS["12-18y"])
-
-        if creatinine <= thresholds["normal"]:
-            return 0
-        elif creatinine <= thresholds["mild"]:
-            return 1
-        elif creatinine <= thresholds["mod"]:
-            return 2
-        elif creatinine <= thresholds["severe"]:
-            return 3
-        else:
-            return 4
-
-    def _get_recommendation(self, score: int, worst_organs: list[str]) -> str:
-        """Get clinical recommendation."""
-        if score <= 3:
-            return "Continue supportive care; monitor for progression"
-        elif score <= 6:
-            organ_str = ", ".join(worst_organs) if worst_organs else "multiple organs"
-            return f"Targeted support for {organ_str}; consider escalation if worsening"
-        elif score <= 9:
-            return "Intensive organ support required; PICU level care; consider ECMO evaluation if respiratory failure"
-        else:
-            return "Maximum organ support; consider goals of care discussion; evaluate for ECMO/renal replacement"
-
-    def _get_next_step(self, score: int) -> str:
-        """Get clinical next step."""
-        if score <= 3:
-            return "Reassess in 4-6 hours or if clinical change"
-        elif score <= 6:
-            return "Reassess in 2-4 hours; optimize organ-specific support"
-        else:
-            return "Continuous monitoring; reassess with any intervention change"
