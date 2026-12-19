@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 case "${1:-}" in
+  --phoenix-readback) exec uv run --locked --extra dev python -m scripts.phoenix_readback ;;
   --cardiac-window-readback) exec uv run --locked --extra dev python -m scripts.cardiac_window ;;
   --cardiac-window-stdin) exec uv run --locked --extra dev python -m scripts.cardiac_window --stdin ;;
 esac

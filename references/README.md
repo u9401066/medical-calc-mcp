@@ -737,7 +737,11 @@ flowchart LR
 | **DOI** | [10.1001/jamapediatrics.2017.2352](https://doi.org/10.1001/jamapediatrics.2017.2352) |
 | **PMID** | [28783810](https://pubmed.ncbi.nlm.nih.gov/28783810/) |
 | **Year** | 2017 |
-| **Key Points** | Age-adjusted SOFA for pediatrics; validated against adult SOFA; Sepsis-3 compatible |
+| **Key Points** | Six-system score (`pediatric_sofa`). A single value does not establish infection or a change from baseline. |
+
+### Phoenix Sepsis Score and Phoenix-8
+
+See the [input, timing and threshold guide](../docs/phoenix-sepsis.md) for `phoenix_sepsis`.
 
 | Field | Value |
 |-------|-------|
@@ -745,7 +749,9 @@ flowchart LR
 | **DOI** | [10.1001/jama.2024.0179](https://doi.org/10.1001/jama.2024.0179) |
 | **PMID** | [38245889](https://pubmed.ncbi.nlm.nih.gov/38245889/) |
 | **Year** | 2024 |
-| **Key Points** | Phoenix Sepsis criteria; new international pediatric sepsis definition |
+| **Development and validation** | Sanchez-Pinto LN, Bennett TD, DeWitt PE, et al. *JAMA*. 2024, 331(8), 675–686. [10.1001/jama.2024.0196](https://doi.org/10.1001/jama.2024.0196) · [PMID 38245897](https://pubmed.ncbi.nlm.nih.gov/38245897/). The authors corrected eFigure 9 on March 6, 2024. |
+| **Reference implementation** | DeWitt PE, Russell S, Rebull MN, et al. *JAMIA Open*. 2024, 7(3), ooae066. [10.1093/jamiaopen/ooae066](https://doi.org/10.1093/jamiaopen/ooae066) · [PMID 38966078](https://pubmed.ncbi.nlm.nih.gov/38966078/) · [author software 1.1.3](https://pypi.org/project/phoenix-sepsis/1.1.3/) |
+| **Key Points** | With suspected infection, the four core organs determine criteria. The separate eight-organ sum is descriptive. Unmeasured inputs score zero and cannot exclude disease. |
 
 ---
 

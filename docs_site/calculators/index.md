@@ -3,7 +3,7 @@
 > Generated from the live calculator registry. Do not edit manually.
 > Regenerate with `uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2).
 
-This snapshot contains **154 calculators** across **31 primary specialties**.
+This snapshot contains **155 calculators** across **31 primary specialties**.
 
 ## Architecture and workflow
 
@@ -49,7 +49,7 @@ flowchart LR
 | Oncology | 4 | `body_surface_area`, `ecog_performance_status`, `karnofsky_performance_scale` |
 | Pain Medicine | 1 | `mme_calculator` |
 | Palliative Care | 2 | `palliative_performance_scale`, `palliative_prognostic_index` |
-| Pediatrics | 6 | `apgar_score`, `pediatric_dosing`, `pediatric_gcs` |
+| Pediatrics | 7 | `apgar_score`, `pediatric_dosing`, `pediatric_gcs` |
 | Psychiatry | 9 | `caps5`, `gad7`, `hama` |
 | Pulmonology | 4 | `aa_gradient`, `curb65`, `psi_port` |
 | Rheumatology | 1 | `das28` |
@@ -183,8 +183,9 @@ flowchart LR
 | `apgar_score` | APGAR Score | Pediatrics | Newborn assessment at 1 and 5 minutes after birth | 2 |
 | `pediatric_dosing` | Pediatric Drug Dosing Calculator | Pediatrics | Calculate weight-based drug doses for pediatric patients | 3 |
 | `pediatric_gcs` | Pediatric Glasgow Coma Scale | Pediatrics | Age-adapted consciousness assessment for children | 2 |
-| `pediatric_sofa` | Pediatric SOFA (pSOFA) Score | Pediatrics | Age-adapted organ dysfunction assessment for pediatric patients | 2 |
+| `pediatric_sofa` | Pediatric SOFA (pSOFA) Score | Pediatrics | 2017 six-system pediatric organ dysfunction assessment (pSOFA). A single value cannot establish sepsis. | 1 |
 | `pews` | Pediatric Early Warning Score (PEWS) | Pediatrics | Identify hospitalized children at risk of clinical deterioration | 2 |
+| `phoenix_sepsis` | Phoenix Sepsis Score and Phoenix-8 | Pediatrics | Score pediatric organ dysfunction in the first 24 h. Assess 2024 Phoenix criteria only with suspected infection. | 3 |
 | `pim3` | Pediatric Index of Mortality 3 (PIM3) | Pediatrics | Predict PICU mortality for quality benchmarking | 2 |
 | `caps5` | CAPS-5 (Clinician-Administered PTSD Scale for DSM-5) | Psychiatry | Gold standard diagnostic assessment for PTSD | 2 |
 | `gad7` | GAD-7 (Generalized Anxiety Disorder 7-item) | Psychiatry | Screen for anxiety and assess severity | 2 |
@@ -452,15 +453,16 @@ flowchart LR
 | `palliative_performance_scale` | Palliative Performance Scale (PPS) | Assess functional status and prognosis in palliative care |
 | `palliative_prognostic_index` | Palliative Prognostic Index (PPI) | Estimate short-term prognosis in palliative care using PPS and bedside symptoms |
 
-### Pediatrics (6)
+### Pediatrics (7)
 
 | Tool ID | Name | Purpose |
 |--------|------|---------|
 | `apgar_score` | APGAR Score | Newborn assessment at 1 and 5 minutes after birth |
 | `pediatric_dosing` | Pediatric Drug Dosing Calculator | Calculate weight-based drug doses for pediatric patients |
 | `pediatric_gcs` | Pediatric Glasgow Coma Scale | Age-adapted consciousness assessment for children |
-| `pediatric_sofa` | Pediatric SOFA (pSOFA) Score | Age-adapted organ dysfunction assessment for pediatric patients |
+| `pediatric_sofa` | Pediatric SOFA (pSOFA) Score | 2017 six-system pediatric organ dysfunction assessment (pSOFA). A single value cannot establish sepsis. |
 | `pews` | Pediatric Early Warning Score (PEWS) | Identify hospitalized children at risk of clinical deterioration |
+| `phoenix_sepsis` | Phoenix Sepsis Score and Phoenix-8 | Score pediatric organ dysfunction in the first 24 h. Assess 2024 Phoenix criteria only with suspected infection. |
 | `pim3` | Pediatric Index of Mortality 3 (PIM3) | Predict PICU mortality for quality benchmarking |
 
 ### Psychiatry (9)

@@ -16,7 +16,8 @@ def main():
         ("rockall_score", "GI - Rockall"),
         # Pediatrics
         ("pews", "Peds - PEWS"),
-        ("pediatric_sofa", "Peds - pSOFA/Phoenix"),
+        ("pediatric_sofa", "Peds - pSOFA 2017"),
+        ("phoenix_sepsis", "Peds - Phoenix and Phoenix-8 (2024)"),
         ("pim3", "Peds - PIM-3"),
         # Trauma/Burns
         ("iss", "Trauma - ISS"),
@@ -28,7 +29,6 @@ def main():
         ("fisher_grade", "Neuro - Fisher Grade"),
         ("hunt_hess", "Neuro - Hunt & Hess"),
         # Check non-existent
-        ("phoenix_sepsis", "Peds - Phoenix (separate?)"),
         ("rts", "Trauma - RTS"),
         ("triss", "Trauma - TRISS"),
         ("maddrey_df", "Hepat - Maddrey DF"),

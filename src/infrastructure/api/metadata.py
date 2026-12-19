@@ -56,7 +56,7 @@ def build_api_description() -> str:
     lines = [
         "## 醫學計算器 REST API",
         "",
-        (f"提供 {summary.calculator_count} 個經過驗證的臨床評分工具，涵蓋 {summary.specialty_count} 個主要專科；所有計算器均引用同儕審查研究論文。"),
+        (f"提供 {summary.calculator_count} 個已註冊的臨床評分工具，涵蓋 {summary.specialty_count} 個主要專科。各工具附文獻，臨床驗證狀態須逐項核對。"),
         "",
         "### 功能特色",
         "",

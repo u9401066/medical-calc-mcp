@@ -2,7 +2,7 @@
 
 [引用方式 · Cite this software](CITING.md) · [BibTeX](CITATION.bib)
 
-[Agent contract](agent-contract.json) · [Cardiac output from beat volumes or signed flow](docs/cardiac-output-window.md)
+[Agent contract](agent-contract.json) · [Cardiac output from beat volumes or signed flow](docs/cardiac-output-window.md) · [Phoenix Sepsis Score and Phoenix-8](docs/phoenix-sepsis.md)
 
 [Project responsibilities and dependencies (繁體中文)](docs/responsibilities.md)
 
@@ -14,7 +14,7 @@ A DDD-architected medical calculator service providing clinical scoring tools fo
 [![MCP SDK](https://img.shields.io/badge/MCP-MCPServer-green.svg)](https://github.com/modelcontextprotocol/python-sdk)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-targeted%20local-blue.svg)](#-development)
-[![References](https://img.shields.io/badge/references-289%20PMIDs%20|%20246%20DOIs-blue.svg)](#references)
+[![References](https://img.shields.io/badge/references-291%20PMIDs%20|%20248%20DOIs-blue.svg)](#references)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 [![Code Style](https://img.shields.io/badge/code%20style-ruff-orange.svg)](https://github.com/astral-sh/ruff)
 [![Architecture](https://img.shields.io/badge/architecture-DDD%20Onion-purple.svg)](#architecture)
@@ -97,7 +97,7 @@ An in-process HTTP request returns a Glasgow Coma Scale score of 15 for the synt
 - **🛡️ Smart Parameter Matching**: Alias support, fuzzy matching, and typo tolerance
 - **⚠️ Boundary Validation**: Literature-backed clinical range checking with automatic warnings
 - **🏗️ Clean DDD Architecture**: Onion architecture with clear separation of concerns
-- **📚 Evidence-Based**: All 154 registered calculators include references. Validation depends on the individual tool.
+- **📚 Evidence-Based**: All 155 registered calculators include references. Validation depends on the individual tool.
 - **🔒 Type Safe**: Full Python type hints with dataclass entities
 - **🌐 Bilingual**: Chinese/English documentation and tool descriptions
 
@@ -1302,7 +1302,7 @@ Agent: calculate_sofa(pao2_fio2_ratio=200, platelets=80, bilirubin=2.5, ...)
 
 ## 🔧 Available Tools
 
-> **Quality Snapshot**: 289 PMIDs | 246 DOIs | 100% citation coverage
+> **Quality Snapshot**: 291 PMIDs | 248 DOIs | 100% citation coverage
 >
 > 📋 **[See Full Roadmap →](ROADMAP.md)** | **[Contributing Guide →](CONTRIBUTING.md)**
 
@@ -1310,7 +1310,7 @@ Agent: calculate_sofa(pao2_fio2_ratio=200, platelets=80, bilirubin=2.5, ...)
 <!-- BEGIN GENERATED:CATALOG_OVERVIEW -->
 This README no longer carries a hand-maintained calculator inventory. The same generated source now feeds repository docs and MkDocs pages.
 
-**Registry Snapshot**: 154 calculators across 31 specialties
+**Registry Snapshot**: 155 calculators across 31 specialties
 
 - [Full calculator catalog](docs/CALCULATOR_CATALOG.md)
 - [Traditional Chinese catalog](docs/CALCULATOR_CATALOG.zh-TW.md)
@@ -1525,7 +1525,7 @@ We systematically map our calculators to clinical guidelines:
 <!-- BEGIN GENERATED:GUIDELINE_OVERVIEW -->
 We systematically map our calculators to major clinical guideline reviews, and this overview is generated from the same source used by the docs and website.
 
-Tracked coverage: **65/65** recommended tools across **16** domains.
+Tracked coverage: **66/66** recommended tools across **16** domains.
 
 - [Generated guideline coverage summary](docs/GUIDELINE_COVERAGE_SUMMARY.md)
 - [Website guideline coverage page](docs_site/development/guideline-coverage.md)
@@ -1545,7 +1545,7 @@ Tracked coverage: **65/65** recommended tools across **16** domains.
 | Anesthesiology | 6 | 6 | 100% |
 | Trauma | 4 | 4 | 100% |
 | Burns | 2 | 2 | 100% |
-| Pediatrics | 2 | 2 | 100% |
+| Pediatrics | 3 | 3 | 100% |
 | Oncology | 2 | 2 | 100% |
 | Nutrition | 2 | 2 | 100% |
 | Rheumatology | 1 | 1 | 100% |

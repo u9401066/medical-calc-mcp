@@ -1,9 +1,11 @@
 # 📋 2020-2025 臨床指引推薦評分工具總整理
 
-> **最後更新**: 2026-01-08
+> **原始盤點**: 2026-01-08
 > **資料來源**: PubMed 系統性搜尋 + ESC/SCCM/AHA/ACC 官方指引
 > **搜尋方法**: PubMed Search MCP 多主題搜尋 (2020-2025)
 > **驗證狀態**: ✅ 已使用 PubMed MCP 2026-01-08 再次驗證
+
+兒科條目另依 [2024 共識與作者實作](phoenix-sepsis.md) 更正。原有日期指當時的文獻盤點。
 
 本文件整理 2020-2025 年間主要臨床指引中提及的評分工具，並與本系統現有工具進行比對，
 以識別缺口並規劃未來開發優先順序。
@@ -25,7 +27,7 @@
 | 麻醉科 | ASA, RCRI, Mallampati, STOP-BANG, Apfel, Aldrete | ✅ 6/6 | EuroSCORE II |
 | 創傷 | GCS | ✅ 1/1 | **ISS, RTS, TRISS** |
 | 燒傷 | - | ❌ 0/2 | **Parkland, TBSA** |
-| 小兒科 | PEWS (多版本) | ❌ 0/1 | **Brighton PEWS, ED-PEWS** |
+| 小兒科 | Phoenix Sepsis Score, PEWS (多版本) | 1/2 | **Brighton PEWS, ED-PEWS** |
 
 **總計**: 70+ 已實作 / 約 15 個高優先待實作
 
@@ -364,13 +366,34 @@
 
 | 工具 | 用途 | 狀態 | 說明 |
 |------|------|------|------|
-| **Phoenix Sepsis Score** | 小兒敗血症診斷 | ❌ **待實作** | 🔴 **2024 新標準** |
-| **Phoenix-8 Score** | 簡化版器官衰竭 | ❌ **待實作** | 🔴 **適合資源有限環境** |
+| **Phoenix Sepsis Score** | 小兒四器官評分 | ✅ **已實作** | `phoenix_sepsis` 主分數 0–13 |
+| **Phoenix-8 Score** | 八器官延伸評分 | ✅ **已實作** | 同一工具回傳 0–17，沒有獨立敗血症切點 |
 
-**Phoenix Criteria 要點**:
-- 取代傳統 SIRS 為基礎的小兒敗血症定義
-- 包含 4 個器官系統評分 (呼吸、心血管、凝血、神經)
-- Phoenix Sepsis Score ≥2 + 感染 = 小兒敗血症
+**兒科評分如何分工？**
+
+```mermaid
+flowchart LR
+    A["六器官功能"] --> B["pediatric_sofa · 2017"]
+    C["首日四器官功能"] --> D["phoenix_sepsis · 2024"]
+    D --> E["Phoenix 判準"]
+    D --> F["Phoenix-8 描述分數"]
+    G["內分泌、免疫、腎、肝"] --> F
+```
+
+**哪些資料可以用來判讀 Phoenix？**
+
+```mermaid
+flowchart TD
+    A{"年齡、住院別與觀測合格？"} -->|否| B["停止並核對資料"]
+    A -->|是| C{"疑似或確認感染？"}
+    C -->|否| D["僅回傳分數"]
+    C -->|是| E{"四器官總分至少 2？"}
+    E -->|否| F["本次未達，缺值不能排除"]
+    E -->|是| G["符合敗血症判準"]
+    G --> H["心血管至少 1 分時也符合休克判準"]
+```
+
+[輸入單位、缺值、年齡排除與合成示範](phoenix-sepsis.md)。僅供判準核對，無法用於篩檢或自動決定治療。
 
 ### 🆕 2022 PODIUM MOD Consensus (小兒多重器官衰竭)
 
@@ -397,9 +420,8 @@
 
 ### 小兒科 Gap 分析 與 優先順序
 
-- **Phoenix Sepsis Score**: 2024 年新發表，為小兒敗血症新定義標準
+- **Phoenix Sepsis Score** 已接入，尚待獨立臨床覆核。
 - **Brighton PEWS**: Lancet 2020 驗證，兒科住院安全核心工具
-- **建議優先實作順序**: Phoenix Sepsis → Brighton PEWS
 
 **關鍵文獻**:
 - PMID: 38245889 - **2024 Pediatric Sepsis Consensus** (JAMA)
@@ -436,7 +458,6 @@
 |------|------|------|----------|
 | **Glasgow-Blatchford** | GI | 2021 ESGE 強烈推薦 | Phase 19 |
 | **AIMS65** | GI | UGIB 死亡率預測 | Phase 19 |
-| **Phoenix Sepsis Score** | Pediatrics | **2024 JAMA 小兒敗血症新標準** | Phase 19 |
 | **Brighton PEWS** | Pediatrics | 2020 Lancet 驗證 | Phase 20 |
 | **ISS** | Trauma | 創傷嚴重度國際標準 | Phase 18 |
 | **RTS** | Trauma | 創傷生理評分 | Phase 18 |
@@ -457,7 +478,6 @@
 | **Murray Score** | Pulmonology | 肺損傷評分 |
 | **ICDSC** | Critical Care | ICU 譫妄替代 |
 | **PESI/sPESI** | Pulmonology | PE 預後 |
-| **Phoenix-8 Score** | Pediatrics | 簡化版小兒敗血症 |
 
 ### 🟢 低優先級/待評估
 

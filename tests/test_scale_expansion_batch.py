@@ -113,4 +113,5 @@ def test_registry_includes_batch_expansion_tools() -> None:
     assert "mini_cog" in tool_ids
     assert "palliative_prognostic_index" in tool_ids
     assert {"cardiac_output_window", "cardiac_output_trace"} <= tool_ids
-    assert len(tool_ids) == 154
+    assert "phoenix_sepsis" in tool_ids
+    assert len(tool_ids) == 155

@@ -378,6 +378,8 @@ def render_guideline_summary(locale: str, audience: str) -> str:
                 f"guideline-recommended tools across **{len(summary.domains)}** clinical domains."
             ),
             "",
+            (PROJECT_ROOT / "docs/visuals/guideline-en.md.inc").read_text(encoding="utf-8").rstrip(),
+            "",
             "## Coverage by Domain",
             "",
             "| Domain | Implemented | Total | Coverage | Outstanding |",
@@ -414,6 +416,8 @@ def render_guideline_summary(locale: str, audience: str) -> str:
         f"> 重新產生指令：`uv run python scripts/generate_tool_catalog_docs.py` (v{version})。",
         "",
         f"目前共追蹤 **{summary.implemented_count}/{summary.total_count}** 個指引建議工具，涵蓋 **{len(summary.domains)}** 個臨床領域。",
+        "",
+        (PROJECT_ROOT / "docs/visuals/guideline-zh-TW.md.inc").read_text(encoding="utf-8").rstrip(),
         "",
         "## 各領域覆蓋率",
         "",

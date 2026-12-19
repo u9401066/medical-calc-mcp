@@ -2,7 +2,7 @@
 
 [引用方式 · Cite this software](CITING.md) · [BibTeX](CITATION.bib)
 
-[Agent 交接契約](agent-contract.json) · [用每搏量或有向血流計算心輸出](docs/cardiac-output-window.md)
+[Agent 交接契約](agent-contract.json) · [用每搏量或有向血流計算心輸出](docs/cardiac-output-window.md) · [兒科 Phoenix 判準與八器官分數](docs/phoenix-sepsis.md)
 
 [專案分工與相依原則](docs/responsibilities.md)
 
@@ -14,7 +14,7 @@
 [![MCP SDK](https://img.shields.io/badge/MCP-MCPServer-green.svg)](https://github.com/modelcontextprotocol/python-sdk)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-targeted%20local-blue.svg)](#-開發指南)
-[![References](https://img.shields.io/badge/references-289%20PMIDs%20|%20246%20DOIs-blue.svg)](#-參考文獻)
+[![References](https://img.shields.io/badge/references-291%20PMIDs%20|%20248%20DOIs-blue.svg)](#-參考文獻)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 [![Code Style](https://img.shields.io/badge/code%20style-ruff-orange.svg)](https://github.com/astral-sh/ruff)
 [![Architecture](https://img.shields.io/badge/architecture-DDD%20Onion-purple.svg)](#-架構)
@@ -831,13 +831,13 @@ LowLevelKey(
 
 ## 🔧 可用工具
 
-> **品質快照**: 289 個 PMID | 246 個 DOI | 100% 計算器具文獻引用
+> **品質快照**: 291 個 PMID | 248 個 DOI | 100% 計算器具文獻引用
 
 ### 📑 快速導覽
 <!-- BEGIN GENERATED:CATALOG_OVERVIEW_ZH -->
 此 README 不再內嵌手動維護的完整工具清單；repository docs 與網站版都改由同一生成來源輸出。
 
-**Registry Snapshot**: 154 個計算器，涵蓋 31 個專科
+**Registry Snapshot**: 155 個計算器，涵蓋 31 個專科
 
 - [完整工具目錄](docs/CALCULATOR_CATALOG.zh-TW.md)
 - [English catalog](docs/CALCULATOR_CATALOG.md)
@@ -872,7 +872,7 @@ LowLevelKey(
 
 這份摘要由與 docs / docs_site 相同的生成來源輸出，不再手動維護。
 
-目前追蹤 **65/65** 個指引建議工具，涵蓋 **16** 個臨床領域。
+目前追蹤 **66/66** 個指引建議工具，涵蓋 **16** 個臨床領域。
 
 - [指引覆蓋摘要](docs/GUIDELINE_COVERAGE_SUMMARY.zh-TW.md)
 - [網站版指引摘要](docs_site/zh-tw/guideline-coverage.md)
@@ -892,7 +892,7 @@ LowLevelKey(
 | 麻醉科 | 6 | 6 | 100% |
 | 創傷 | 4 | 4 | 100% |
 | 燒傷 | 2 | 2 | 100% |
-| 小兒科 | 2 | 2 | 100% |
+| 小兒科 | 3 | 3 | 100% |
 | 腫瘤科 | 2 | 2 | 100% |
 | 營養科 | 2 | 2 | 100% |
 | 風濕科 | 1 | 1 | 100% |

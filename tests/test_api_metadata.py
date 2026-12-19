@@ -10,7 +10,7 @@ def test_api_description_uses_dynamic_catalog_counts() -> None:
     summary = collect_api_catalog_summary()
     description = build_api_description()
 
-    assert f"提供 {summary.calculator_count} 個經過驗證的臨床評分工具" in description
+    assert f"提供 {summary.calculator_count} 個已註冊的臨床評分工具" in description
     assert f"涵蓋 {summary.specialty_count} 個主要專科" in description
 
 
@@ -19,7 +19,7 @@ def test_openapi_info_uses_generated_description() -> None:
     summary = collect_api_catalog_summary()
 
     assert schema["info"]["description"] == build_api_description()
-    assert f"提供 {summary.calculator_count} 個經過驗證的臨床評分工具" in schema["info"]["description"]
+    assert f"提供 {summary.calculator_count} 個已註冊的臨床評分工具" in schema["info"]["description"]
 
 
 def test_api_description_keeps_blank_lines_after_section_headings() -> None:

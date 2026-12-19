@@ -64,8 +64,8 @@ IMPLEMENTED_GUIDELINE_TOOL_ALIASES: dict[str, str] = {
     "PF Ratio": "pf_ratio",
     "PSI PORT": "psi_port",
     "Parkland Formula": "parkland_formula",
-    "Phoenix Sepsis Score": "pediatric_sofa",
-    "Phoenix Sepsis Score pSOFA": "pediatric_sofa",
+    "Phoenix Sepsis Score": "phoenix_sepsis",
+    "Phoenix-8 Score": "phoenix_sepsis",
     "Pitt Bacteremia": "pitt_bacteremia",
     "Pittsburgh Bacteremia": "pitt_bacteremia",
     "QSOFA": "qsofa_score",
@@ -90,20 +90,20 @@ IMPLEMENTED_GUIDELINE_TOOL_ALIASES: dict[str, str] = {
 
 DOC_EXPECTATIONS: dict[str, list[str]] = {
     "README.md": [
-        "Registry Snapshot**: 154 calculators across 31 specialties",
+        "Registry Snapshot**: 155 calculators across 31 specialties",
         "### Generated calculator catalog",
     ],
     "README.zh-TW.md": [
-        "Registry Snapshot**: 154 個計算器，涵蓋 31 個專科",
+        "Registry Snapshot**: 155 個計算器，涵蓋 31 個專科",
         "### 自動生成工具目錄",
     ],
     "docs_site/index.md": [
-        "154 Registered Medical Calculators for AI Agents",
-        "provides **154 registered medical calculators**",
-        "**154 Clinical Calculators**",
+        "155 Registered Medical Calculators for AI Agents",
+        "provides **155 registered medical calculators**",
+        "**155 Clinical Calculators**",
     ],
     "docs_site/development/roadmap.md": [
-        "- ✅ 154 Medical Calculators",
+        "- ✅ 155 Medical Calculators",
     ],
 }
 
@@ -235,14 +235,14 @@ def validate_docs(stats: RegistryStats, version: str, collected_tests: int | Non
     """Validate core documentation snapshots against implementation stats."""
     issues: list[str] = []
 
-    if stats.calculator_count != 154:
-        issues.append(f"Expected 154 calculators, found {stats.calculator_count}.")
+    if stats.calculator_count != 155:
+        issues.append(f"Expected 155 calculators, found {stats.calculator_count}.")
     if stats.specialty_count != 31:
         issues.append(f"Expected 31 specialties, found {stats.specialty_count}.")
-    if stats.unique_pmids != 289:
-        issues.append(f"Expected 289 unique PMIDs, found {stats.unique_pmids}.")
-    if stats.unique_dois != 246:
-        issues.append(f"Expected 246 unique DOIs, found {stats.unique_dois}.")
+    if stats.unique_pmids != 291:
+        issues.append(f"Expected 291 unique PMIDs, found {stats.unique_pmids}.")
+    if stats.unique_dois != 248:
+        issues.append(f"Expected 248 unique DOIs, found {stats.unique_dois}.")
     if stats.tools_without_references:
         issues.append("Calculators without references: " + ", ".join(stats.tools_without_references))
 

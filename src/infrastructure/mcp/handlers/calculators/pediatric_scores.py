@@ -157,9 +157,9 @@ def register_pediatric_score_tools(mcp: MCPServer, use_case: CalculateUseCase) -
         **年齡組別:**
         "0-1m", "1-12m", "1-2y", "2-5y", "5-12y", "12-18y"
 
-        **敗血症標準:** ≥2 分增加提示敗血症相關器官功能障礙
+        單次 pSOFA 無法推定感染或基準變化。查 2024 共識請以 calculate 呼叫 phoenix_sepsis。
 
-        **參考文獻:** Matics 2017, Phoenix Criteria 2024. PMID: 28783810
+        **參考文獻:** Matics 2017. PMID: 28783810
 
         Args:
             age_group: 年齡組別

@@ -5,7 +5,7 @@ Age-adapted SOFA score for pediatric patients (0-18 years).
 Validated for pediatric sepsis and organ dysfunction assessment.
 
 Clinical Application:
-- Pediatric sepsis diagnosis (Sepsis-3 adapted for children)
+- Organ subscores for pediatric Sepsis-3 research with separate infection and baseline assessment
 - Organ dysfunction quantification in PICU
 - Sequential assessment for trend monitoring
 - Research endpoint standardization
@@ -28,10 +28,6 @@ References:
     Sequential Organ Failure Assessment Score and Evaluation of the Sepsis-3
     Definitions in Critically Ill Children.
     JAMA Pediatr. 2017;171(10):e172352. PMID: 28783810
-
-    Schlapbach LJ, et al. International Consensus Criteria for Pediatric
-    Sepsis and Septic Shock (Phoenix Criteria).
-    JAMA. 2024;331(8):665-674. PMID: 38245889
 
     Goldstein B, et al. International pediatric sepsis consensus conference.
     Pediatr Crit Care Med. 2005;6(1):2-8. PMID: 15636651
@@ -82,7 +78,7 @@ class PediatricSOFACalculator(BaseCalculator):
             low_level=LowLevelKey(
                 tool_id="pediatric_sofa",
                 name="Pediatric SOFA (pSOFA) Score",
-                purpose="Age-adapted organ dysfunction assessment for pediatric patients",
+                purpose="2017 six-system pediatric organ dysfunction assessment (pSOFA). A single value cannot establish sepsis.",
                 input_params=[
                     "age_group",
                     "pao2_fio2_ratio",
@@ -123,12 +119,6 @@ class PediatricSOFACalculator(BaseCalculator):
                     doi="10.1001/jamapediatrics.2017.2352",
                     pmid="28783810",
                     year=2017,
-                ),
-                Reference(
-                    citation="Schlapbach LJ, et al. International Consensus Criteria for Pediatric Sepsis (Phoenix). JAMA. 2024;331(8):665-674.",
-                    doi="10.1001/jama.2024.0196",
-                    pmid="38245889",
-                    year=2024,
                 ),
             ),
         )
@@ -221,11 +211,6 @@ class PediatricSOFACalculator(BaseCalculator):
         max_score = max(components.values())
         worst_organs = [k for k, v in components.items() if v == max_score and v >= 2]
 
-        # Sepsis-3 adapted interpretation
-        sepsis_criteria = ""
-        if total_score >= 2:
-            sepsis_criteria = "≥2 point increase from baseline suggests sepsis-associated organ dysfunction"
-
         interpretation = Interpretation(
             severity=severity,
             summary=f"pSOFA {total_score}: {risk}",
@@ -234,7 +219,7 @@ class PediatricSOFACalculator(BaseCalculator):
                 f"Organ subscores: Resp={resp_score}, Coag={coag_score}, Liver={hepatic_score}, "
                 f"CV={cv_score}, CNS={neuro_score}, Renal={renal_score}\n"
                 f"Estimated PICU mortality: {mortality}\n"
-                f"{sepsis_criteria}"
+                "A single pSOFA value does not determine a change from baseline or infection. Use phoenix_sepsis for 2024 consensus criteria."
             ),
             recommendations=(self._get_recommendation(total_score, worst_organs),),
         )
@@ -245,7 +230,6 @@ class PediatricSOFACalculator(BaseCalculator):
             "component_scores": components,
             "worst_organs": worst_organs if worst_organs else None,
             "estimated_mortality": mortality,
-            "sepsis_criteria_met": total_score >= 2,
             "on_mechanical_ventilation": on_mechanical_ventilation,
             "next_step": self._get_next_step(total_score),
         }

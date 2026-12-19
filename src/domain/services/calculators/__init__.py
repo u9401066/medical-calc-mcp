@@ -166,6 +166,7 @@ from .pcl5 import PCL5Calculator
 from .pediatric_dosing import PediatricDosingCalculator
 from .pediatric_gcs import PediatricGCSCalculator
 from .pediatric_sofa import PediatricSOFACalculator
+from .phoenix_sepsis import PhoenixSepsisCalculator
 
 # MedCalc-Bench P0: PE Rule-out
 from .perc_rule import PERCRuleCalculator
@@ -332,6 +333,7 @@ __all__ = [
     "APGARScoreCalculator",
     "PEWSCalculator",
     "PediatricSOFACalculator",
+    "PhoenixSepsisCalculator",
     "PIM3Calculator",
     "PediatricGCSCalculator",
     # Phase 16: Infectious Disease (Guideline-Recommended)
@@ -530,6 +532,7 @@ CALCULATORS: list[type[BaseCalculator]] = [
     APGARScoreCalculator,
     PEWSCalculator,
     PediatricSOFACalculator,
+    PhoenixSepsisCalculator,
     PIM3Calculator,
     PediatricGCSCalculator,
     # Phase 16: Infectious Disease (Guideline-Recommended)

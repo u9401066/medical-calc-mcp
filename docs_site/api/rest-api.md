@@ -48,7 +48,7 @@ Health and docs remain available at the server root: `/health`, `/ready`, `/docs
 
 ## 醫學計算器 REST API
 
-提供 154 個經過驗證的臨床評分工具，涵蓋 31 個主要專科；所有計算器均引用同儕審查研究論文。
+提供 155 個已註冊的臨床評分工具，涵蓋 31 個主要專科。各工具附文獻，臨床驗證狀態須逐項核對。
 
 ### 功能特色
 

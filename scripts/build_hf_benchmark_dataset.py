@@ -227,7 +227,9 @@ def parse_guideline_tool_domains() -> dict[str, tuple[str, ...]]:
                 "parkland": "parkland_formula",
                 "tbsa": "tbsa",
                 "pews": "pews",
-                "psofa_phoenix_2024": "pediatric_sofa",
+                "psofa": "pediatric_sofa",
+                "phoenix_sepsis_score": "phoenix_sepsis",
+                "phoenix_8_score": "phoenix_sepsis",
                 "fib_4": "fib4_index",
             }
             resolved = alias_map.get(normalized, normalized)

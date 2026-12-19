@@ -26,9 +26,9 @@ flowchart LR
 - Specialties with at least one calculator: 44
 - Specialties with no calculators: 32
 - Established coverage (>=5 tools): 27
-- Developing coverage (3-4 tools): 7
-- Thin coverage (1-2 tools): 10
-- Current coverage tracks **65/65** guideline-recommended tools across **16** clinical domains.
+- Developing coverage (3-4 tools): 8
+- Thin coverage (1-2 tools): 9
+- Current coverage tracks **66/66** guideline-recommended tools across **16** clinical domains.
 
 ## Interpretation
 
@@ -41,8 +41,8 @@ flowchart LR
 | Specialty | Tool Count | Example Tool IDs |
 |-----------|-----------:|------------------|
 | Internal Medicine | 84 | 4ts_hit, aa_gradient, abcd2, aims65, anion_gap |
-| Critical Care | 74 | 4ts_hit, aa_gradient, acef_ii, aims65, aldrete_score |
-| Emergency Medicine | 61 | aa_gradient, abcd2, aims65, anion_gap, apache_ii |
+| Critical Care | 75 | 4ts_hit, aa_gradient, acef_ii, aims65, aldrete_score |
+| Emergency Medicine | 62 | aa_gradient, abcd2, aims65, anion_gap, apache_ii |
 | Anesthesiology | 39 | aa_gradient, acef_ii, aldrete_score, anion_gap, apache_ii |
 | Geriatrics | 29 | barthel_index, braden_scale, cfs, charlson_comorbidity_index, cockcroft_gault |
 | Surgery | 27 | 4ts_hit, acef_ii, aldrete_score, apfel_ponv, asa_physical_status |
@@ -52,12 +52,12 @@ flowchart LR
 | Pulmonology | 21 | aa_gradient, apache_ii, berlin_questionnaire, cpis, curb65 |
 | Cardiology | 20 | 4ts_hit, acef_ii, body_surface_area, cardiac_output_trace, cardiac_output_window |
 | Nephrology | 14 | anion_gap, bosniak, charlson_comorbidity_index, ckd_epi_2021, cockcroft_gault |
-| Pediatrics | 12 | apgar_score, ballard_score, body_surface_area, centor_score, parkland_formula |
+| Pediatrics | 13 | apgar_score, ballard_score, body_surface_area, centor_score, parkland_formula |
 | Oncology | 10 | body_surface_area, charlson_comorbidity_index, corrected_calcium, ecog_performance_status, karnofsky_performance_scale |
 | Gastroenterology | 9 | aims65, child_pugh, fib4_index, glasgow_blatchford, lille_model |
+| Infectious Disease | 9 | centor_score, cockcroft_gault, cpis, curb65, mascc_score |
 | Endocrinology | 8 | cas_graves, corrected_calcium, corrected_sodium, cushingoid_score, findrisc |
 | Hematology | 8 | 4ts_hit, caprini_vte, has_bled, mabl, mascc_score |
-| Infectious Disease | 8 | centor_score, cockcroft_gault, cpis, curb65, mascc_score |
 | Physical Medicine | 7 | barthel_index, braden_scale, frail_scale, katz_adl, lawton_iadl |
 | Hepatology | 6 | child_pugh, corrected_calcium, fib4_index, lille_model, maddrey_df |
 | Dermatology | 5 | bsa_dermatology, dlqi, pasi, salt_score, scorad |
@@ -79,6 +79,7 @@ flowchart LR
 | Cardiac Anesthesia | 3 | euroscore_ii, mabl, rcri |
 | Orthopedics | 3 | caprini_vte, frax, tug |
 | Pediatric Anesthesia | 3 | mabl, pediatric_dosing, transfusion_calc |
+| Pediatric Critical Care | 3 | pediatric_sofa, phoenix_sepsis, pim3 |
 
 ## Thin Coverage
 
@@ -91,7 +92,6 @@ flowchart LR
 | Allergy Immunology | 2 | dlqi, scorad |
 | Neonatology | 2 | apgar_score, ballard_score |
 | Palliative Care | 2 | palliative_performance_scale, palliative_prognostic_index |
-| Pediatric Critical Care | 2 | pediatric_sofa, pim3 |
 | Radiology | 2 | bosniak, fisher_grade |
 | Toxicology | 2 | osmolar_gap, serum_osmolality |
 

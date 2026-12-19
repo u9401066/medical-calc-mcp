@@ -3,7 +3,7 @@
 > 由目前 registry 自動產生，請勿手動編輯。
 > 重新產生指令：`uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2)。
 
-此快照包含 **154 個計算器**，涵蓋 **31 個主要專科**。
+此快照包含 **155 個計算器**，涵蓋 **31 個主要專科**。
 
 ## 架構與流程
 
@@ -49,7 +49,7 @@ flowchart LR
 | 腫瘤科 | 4 | `body_surface_area`, `ecog_performance_status`, `karnofsky_performance_scale` |
 | 疼痛醫學 | 1 | `mme_calculator` |
 | palliative care | 2 | `palliative_performance_scale`, `palliative_prognostic_index` |
-| 小兒科 | 6 | `apgar_score`, `pediatric_dosing`, `pediatric_gcs` |
+| 小兒科 | 7 | `apgar_score`, `pediatric_dosing`, `pediatric_gcs` |
 | 精神科 | 9 | `caps5`, `gad7`, `hama` |
 | 胸腔科 | 4 | `aa_gradient`, `curb65`, `psi_port` |
 | 風濕免疫科 | 1 | `das28` |
@@ -183,8 +183,9 @@ flowchart LR
 | `apgar_score` | APGAR Score | 小兒科 | Newborn assessment at 1 and 5 minutes after birth | 2 |
 | `pediatric_dosing` | Pediatric Drug Dosing Calculator | 小兒科 | Calculate weight-based drug doses for pediatric patients | 3 |
 | `pediatric_gcs` | Pediatric Glasgow Coma Scale | 小兒科 | Age-adapted consciousness assessment for children | 2 |
-| `pediatric_sofa` | Pediatric SOFA (pSOFA) Score | 小兒科 | Age-adapted organ dysfunction assessment for pediatric patients | 2 |
+| `pediatric_sofa` | Pediatric SOFA (pSOFA) Score | 小兒科 | 2017 six-system pediatric organ dysfunction assessment (pSOFA). A single value cannot establish sepsis. | 1 |
 | `pews` | Pediatric Early Warning Score (PEWS) | 小兒科 | Identify hospitalized children at risk of clinical deterioration | 2 |
+| `phoenix_sepsis` | Phoenix Sepsis Score and Phoenix-8 | 小兒科 | Score pediatric organ dysfunction in the first 24 h. Assess 2024 Phoenix criteria only with suspected infection. | 3 |
 | `pim3` | Pediatric Index of Mortality 3 (PIM3) | 小兒科 | Predict PICU mortality for quality benchmarking | 2 |
 | `caps5` | CAPS-5 (Clinician-Administered PTSD Scale for DSM-5) | 精神科 | Gold standard diagnostic assessment for PTSD | 2 |
 | `gad7` | GAD-7 (Generalized Anxiety Disorder 7-item) | 精神科 | Screen for anxiety and assess severity | 2 |
@@ -452,15 +453,16 @@ flowchart LR
 | `palliative_performance_scale` | Palliative Performance Scale (PPS) | Assess functional status and prognosis in palliative care |
 | `palliative_prognostic_index` | Palliative Prognostic Index (PPI) | Estimate short-term prognosis in palliative care using PPS and bedside symptoms |
 
-### 小兒科 (6)
+### 小兒科 (7)
 
 | Tool ID | 名稱 | 用途 |
 |--------|------|------|
 | `apgar_score` | APGAR Score | Newborn assessment at 1 and 5 minutes after birth |
 | `pediatric_dosing` | Pediatric Drug Dosing Calculator | Calculate weight-based drug doses for pediatric patients |
 | `pediatric_gcs` | Pediatric Glasgow Coma Scale | Age-adapted consciousness assessment for children |
-| `pediatric_sofa` | Pediatric SOFA (pSOFA) Score | Age-adapted organ dysfunction assessment for pediatric patients |
+| `pediatric_sofa` | Pediatric SOFA (pSOFA) Score | 2017 six-system pediatric organ dysfunction assessment (pSOFA). A single value cannot establish sepsis. |
 | `pews` | Pediatric Early Warning Score (PEWS) | Identify hospitalized children at risk of clinical deterioration |
+| `phoenix_sepsis` | Phoenix Sepsis Score and Phoenix-8 | Score pediatric organ dysfunction in the first 24 h. Assess 2024 Phoenix criteria only with suspected infection. |
 | `pim3` | Pediatric Index of Mortality 3 (PIM3) | Predict PICU mortality for quality benchmarking |
 
 ### 精神科 (9)

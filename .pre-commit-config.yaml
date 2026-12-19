@@ -35,7 +35,7 @@ repos:
         language: system
         entry: uv run --locked --extra dev python -m scripts.generate_tool_catalog_docs --check
         pass_filenames: false
-        files: ^(scripts/generate_tool_catalog_docs\.py|docs/(visuals/catalog-.*\.md\.inc|CALCULATOR_CATALOG.*\.md)|docs_site/(calculators/index|zh-tw/calculators)\.md)$
+        files: ^(scripts/generate_tool_catalog_docs\.py|docs/(visuals/(catalog|guideline)-.*\.md\.inc|CALCULATOR_CATALOG.*\.md|GUIDELINE_(COVERAGE_SUMMARY|RECOMMENDED_TOOLS).*\.md)|docs_site/(calculators/index|zh-tw/calculators|(development|zh-tw)/guideline-coverage)\.md)$
       - id: visual-rest
         name: Check generated REST examples
         language: system
