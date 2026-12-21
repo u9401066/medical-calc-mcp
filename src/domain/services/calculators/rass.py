@@ -22,6 +22,7 @@ from typing import Literal
 
 from ...entities.score_result import ScoreResult
 from ...entities.tool_metadata import ToolMetadata
+from ...validation.arousal import cam_icu_arousal_met
 from ...value_objects.interpretation import Interpretation, RiskLevel, Severity
 from ...value_objects.reference import Reference
 from ...value_objects.tool_keys import ClinicalContext, HighLevelKey, LowLevelKey, Specialty
@@ -152,8 +153,7 @@ class RassCalculator(BaseCalculator):
         Returns:
             ScoreResult with RASS interpretation and management recommendations
         """
-        if rass_score < -5 or rass_score > 4:
-            raise ValueError("RASS score must be between -5 and +4")
+        arousal_met = cam_icu_arousal_met(rass_score)
 
         # Get interpretation
         interpretation = self._get_interpretation(rass_score)
@@ -169,12 +169,17 @@ class RassCalculator(BaseCalculator):
             tool_id=self.tool_id,
             tool_name=self.name,
             raw_inputs={"rass_score": rass_score},
-            calculation_details={"score": rass_score, "category": category["name"], "description": category["description"]},
+            calculation_details={
+                "score": rass_score,
+                "category": category["name"],
+                "description": category["description"],
+                "basis": "recorded_rass",
+                "cam_icu_arousal_met": arousal_met,
+            },
             notes=[
-                "Assess RASS before CAM-ICU for delirium screening",
-                "Target RASS of -2 to 0 for most ICU patients",
-                "RASS -3 to -5: patient cannot be assessed for delirium",
-                "Daily sedation interruption recommended for most patients",
+                "Interpretation of the supplied RASS assessment only. No score can be inferred from a single binary response.",
+                "CAM-ICU training manual (2016), pp. 6, 12: defer at -4 or -5. At -3 or above assess the other criteria separately under the applicable protocol.",
+                "This arousal gate alone does not establish delirium, awareness, recall or a treatment target.",
             ],
         )
 
@@ -308,30 +313,16 @@ class RassCalculator(BaseCalculator):
                 ),
             )
         elif rass_score == -3:
-            # Moderate sedation - may be too deep for many
             return Interpretation(
-                summary=f"RASS -3: {category['name']} - Deeper sedation",
-                detail=category["description"] + ". CAM-ICU cannot be performed. Consider if this depth of sedation is necessary.",
+                summary=f"RASS -3: {category['name']}",
+                detail=category["description"] + ". The CAM-ICU arousal criterion is met under the 2016 training manual.",
                 severity=Severity.MODERATE,
                 risk_level=RiskLevel.INTERMEDIATE,
                 stage=category["name"],
                 stage_description="RASS -3",
-                recommendations=(
-                    "Cannot assess for delirium at this level",
-                    "Evaluate if deep sedation is clinically necessary",
-                    "Consider reducing sedation if stable",
-                    "Document indication for deeper sedation",
-                ),
-                warnings=(
-                    "Deep sedation associated with longer ventilator days",
-                    "Increased risk of ICU-acquired weakness",
-                    "Delirium assessment not possible",
-                ),
-                next_steps=(
-                    "Consider sedation vacation",
-                    "Reassess need for deep sedation",
-                    "Reduce sedation if ARDS/refractory hypoxemia resolved",
-                ),
+                recommendations=("Check whether the separate CAM-ICU assessment is interpretable under the local protocol.",),
+                warnings=("Arousal alone cannot determine delirium status.",),
+                next_steps=("Retain the stimulus, timing and response limitations with the observed score.",),
             )
         elif rass_score == -4:
             # Deep sedation

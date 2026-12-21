@@ -31,6 +31,7 @@ Guideline:
 
 from ...entities.score_result import ScoreResult
 from ...entities.tool_metadata import ToolMetadata
+from ...validation.arousal import cam_icu_arousal_met
 from ...value_objects.interpretation import Interpretation, Severity
 from ...value_objects.reference import Reference
 from ...value_objects.tool_keys import ClinicalContext, HighLevelKey, LowLevelKey, Specialty
@@ -169,16 +170,14 @@ class CamIcuCalculator(BaseCalculator):
         Returns:
             ScoreResult with delirium status
         """
-        # Validate RASS
-        if not -5 <= rass_score <= 4:
-            raise ValueError("RASS must be between -5 and +4")
+        arousal_met = cam_icu_arousal_met(rass_score)
         if not 0 <= inattention_score <= 10:
             raise ValueError("Inattention score (ASE errors) must be between 0 and 10")
         if not 0 <= disorganized_thinking_errors <= 5:
             raise ValueError("Disorganized thinking errors must be between 0 and 5")
 
         # Check if patient is arousable
-        if rass_score <= -4:
+        if not arousal_met:
             return self._comatose_result(rass_score)
 
         # Evaluate features

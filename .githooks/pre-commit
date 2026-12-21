@@ -3,6 +3,7 @@ set -eu
 case "${1:-}" in
   --phoenix-readback) exec uv run --locked --extra dev python -m scripts.phoenix_readback ;;
   --cardiac-window-readback) exec uv run --locked --extra dev python -m scripts.cardiac_window ;;
+  --rass-observation-stdin) exec uv run --locked --extra dev python -m scripts.rass_observation ;;
   --cardiac-window-stdin) exec uv run --locked --extra dev python -m scripts.cardiac_window --stdin ;;
 esac
 python3 .githooks/visual-docs || exit 1
