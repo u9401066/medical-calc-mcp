@@ -2,7 +2,7 @@
 
 [引用方式 · Cite this software](CITING.md) · [BibTeX](CITATION.bib)
 
-[Agent 交接契約](agent-contract.json) · [用每搏量或有向血流計算心輸出](docs/cardiac-output-window.md) · [兒科 Phoenix 判準與八器官分數](docs/phoenix-sepsis.md) · [已記錄 RASS 與 CAM-ICU 覺醒條件](docs/rass-observation.md) · [成人潮氣量與預測體重](docs/respiratory-size.md)
+[Agent 交接契約](agent-contract.json) · [用每搏量或有向血流計算心輸出](docs/cardiac-output-window.md) · [兒科 Phoenix 判準與八器官分數](docs/phoenix-sepsis.md) · [已記錄 RASS 與 CAM-ICU 覺醒條件](docs/rass-observation.md) · [成人潮氣量與預測體重](docs/respiratory-size.md) · [同窗間接熱量估計](docs/weir-calorimetry.md)
 
 [專案分工與相依原則](docs/responsibilities.md)
 
@@ -837,7 +837,7 @@ LowLevelKey(
 <!-- BEGIN GENERATED:CATALOG_OVERVIEW_ZH -->
 此 README 不再內嵌手動維護的完整工具清單；repository docs 與網站版都改由同一生成來源輸出。
 
-**Registry Snapshot**: 155 個計算器，涵蓋 31 個專科
+**Registry Snapshot**: 156 個計算器，涵蓋 31 個專科
 
 - [完整工具目錄](docs/CALCULATOR_CATALOG.zh-TW.md)
 - [English catalog](docs/CALCULATOR_CATALOG.md)
@@ -847,7 +847,7 @@ LowLevelKey(
 
 | 專科 | 工具數 |
 |------|------:|
-| 重症醫學科 | 18 |
+| 重症醫學科 | 19 |
 | 心臟科 | 13 |
 | 老年醫學科 | 13 |
 | 麻醉科 | 9 |

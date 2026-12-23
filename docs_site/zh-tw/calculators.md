@@ -3,7 +3,7 @@
 > 由目前 registry 自動產生，請勿手動編輯。
 > 重新產生指令：`uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2)。
 
-此快照包含 **155 個計算器**，涵蓋 **31 個主要專科**。
+此快照包含 **156 個計算器**，涵蓋 **31 個主要專科**。
 
 ## 架構與流程
 
@@ -28,7 +28,7 @@ flowchart LR
 |------|------:|--------------|
 | 麻醉科 | 9 | `aldrete_score`, `apfel_ponv`, `asa_physical_status` |
 | 心臟科 | 13 | `acef_ii`, `cardiac_output_trace`, `cardiac_output_window` |
-| 重症醫學科 | 18 | `anion_gap`, `apache_ii`, `cam_icu` |
+| 重症醫學科 | 19 | `anion_gap`, `apache_ii`, `cam_icu` |
 | 皮膚科 | 5 | `bsa_dermatology`, `dlqi`, `pasi` |
 | 急診醫學科 | 9 | `centor_score`, `glasgow_coma_scale`, `heart_score` |
 | 內分泌科 | 6 | `cas_graves`, `cushingoid_score`, `findrisc` |
@@ -101,6 +101,7 @@ flowchart LR
 | `sirs_criteria` | SIRS Criteria (Systemic Inflammatory Response Syndrome) | 重症醫學科 | Identify systemic inflammatory response syndrome | 2 |
 | `sofa2_score` | SOFA-2 Score (2025 Update) | 重症醫學科 | Assess organ dysfunction with updated 2025 thresholds based on 3.3M patients | 2 |
 | `sofa_score` | SOFA Score (Sequential Organ Failure Assessment) | 重症醫學科 | Assess organ dysfunction and predict ICU mortality in sepsis | 3 |
+| `weir_calorimetry` | Weir energy expenditure from paired gases | 重症醫學科 | Calculate the nonprotein Weir energy rate and respiratory exchange ratio from simultaneous steady gas exchange. | 1 |
 | `winters_formula` | Winter's Formula | 重症醫學科 | Predict expected PaCO₂ in metabolic acidosis | 2 |
 | `bsa_dermatology` | BSA for Dermatology (Body Surface Area) | 皮膚科 | Estimate body surface area affected by skin disease | 2 |
 | `dlqi` | DLQI (Dermatology Life Quality Index) | 皮膚科 | Assess quality of life impact of skin disease | 2 |
@@ -252,7 +253,7 @@ flowchart LR
 | `score2` | SCORE2 (Systematic Coronary Risk Evaluation 2) | Estimate 10-year cardiovascular risk in apparently healthy individuals |
 | `timi_stemi` | TIMI Risk Score for STEMI | Predict 30-day mortality in STEMI patients |
 
-### 重症醫學科 (18)
+### 重症醫學科 (19)
 
 | Tool ID | 名稱 | 用途 |
 |--------|------|------|
@@ -273,6 +274,7 @@ flowchart LR
 | `sirs_criteria` | SIRS Criteria (Systemic Inflammatory Response Syndrome) | Identify systemic inflammatory response syndrome |
 | `sofa2_score` | SOFA-2 Score (2025 Update) | Assess organ dysfunction with updated 2025 thresholds based on 3.3M patients |
 | `sofa_score` | SOFA Score (Sequential Organ Failure Assessment) | Assess organ dysfunction and predict ICU mortality in sepsis |
+| `weir_calorimetry` | Weir energy expenditure from paired gases | Calculate the nonprotein Weir energy rate and respiratory exchange ratio from simultaneous steady gas exchange. |
 | `winters_formula` | Winter's Formula | Predict expected PaCO₂ in metabolic acidosis |
 
 ### 皮膚科 (5)

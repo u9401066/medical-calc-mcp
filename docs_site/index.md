@@ -2,7 +2,7 @@
 
 <div align="center">
 
-🏥 **155 Registered Medical Calculators for AI Agents**
+🏥 **156 Registered Medical Calculators for AI Agents**
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![MCP SDK](https://img.shields.io/badge/MCP-SDK-green.svg)](https://github.com/modelcontextprotocol/python-sdk)
@@ -39,7 +39,7 @@ An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100
 
 ## 🎯 What is this?
 
-**Medical-Calc-MCP** is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that provides **155 registered medical calculators** for AI agents like Claude, GPT, and other LLMs.
+**Medical-Calc-MCP** is a [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that provides **156 registered medical calculators** for AI agents like Claude, GPT, and other LLMs.
 
 !!! warning "Clinical Disclaimer"
     This tool is for educational and research purposes. Always verify calculations with clinical judgment and institutional protocols.
@@ -48,7 +48,7 @@ An in-process MCP client calls calculate with synthetic inputs of 80 bpm and 100
 
 <div class="grid cards" markdown>
 
-- :material-calculator:{ .lg .middle } **155 Clinical Calculators**
+- :material-calculator:{ .lg .middle } **156 Clinical Calculators**
 
     ---
 

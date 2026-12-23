@@ -217,6 +217,7 @@ from .scale_expansion_batch import (
 # MedCalc-Bench P0: Laboratory Calculations
 from .serum_osmolality import SerumOsmolalityCalculator
 from .sflt_plgf import SFltPlGFRatioCalculator
+from .weir_calorimetry import WeirCalorimetryCalculator
 from .cardiac_output_window import CardiacOutputTraceCalculator, CardiacOutputWindowCalculator
 from .shock_index import ShockIndexCalculator
 
@@ -299,6 +300,7 @@ __all__ = [
     "AaGradientCalculator",
     "CardiacOutputTraceCalculator",
     "CardiacOutputWindowCalculator",
+    "WeirCalorimetryCalculator",
     "ShockIndexCalculator",
     # Phase 11: Upcoming Calculators (All Completed)
     "IdealBodyWeightCalculator",
@@ -498,6 +500,7 @@ CALCULATORS: list[type[BaseCalculator]] = [
     AaGradientCalculator,
     CardiacOutputTraceCalculator,
     CardiacOutputWindowCalculator,
+    WeirCalorimetryCalculator,
     ShockIndexCalculator,
     # Phase 11: Upcoming Calculators (All Completed)
     IdealBodyWeightCalculator,

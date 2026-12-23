@@ -17,6 +17,7 @@ class Unit(Enum):
     UMOL_L = "µmol/L"  # Creatinine (SI)
 
     # General
+    KCAL_DAY = "kcal/day"
     PERCENT = "%"
     SCORE = "points"
     RATIO = "ratio"

@@ -3,7 +3,7 @@
 > Generated from the live calculator registry. Do not edit manually.
 > Regenerate with `uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2).
 
-This snapshot contains **155 calculators** across **31 primary specialties**.
+This snapshot contains **156 calculators** across **31 primary specialties**.
 
 ## Architecture and workflow
 
@@ -28,7 +28,7 @@ flowchart LR
 |-----------|------:|-----------------|
 | Anesthesiology | 9 | `aldrete_score`, `apfel_ponv`, `asa_physical_status` |
 | Cardiology | 13 | `acef_ii`, `cardiac_output_trace`, `cardiac_output_window` |
-| Critical Care | 18 | `anion_gap`, `apache_ii`, `cam_icu` |
+| Critical Care | 19 | `anion_gap`, `apache_ii`, `cam_icu` |
 | Dermatology | 5 | `bsa_dermatology`, `dlqi`, `pasi` |
 | Emergency Medicine | 9 | `centor_score`, `glasgow_coma_scale`, `heart_score` |
 | Endocrinology | 6 | `cas_graves`, `cushingoid_score`, `findrisc` |
@@ -101,6 +101,7 @@ flowchart LR
 | `sirs_criteria` | SIRS Criteria (Systemic Inflammatory Response Syndrome) | Critical Care | Identify systemic inflammatory response syndrome | 2 |
 | `sofa2_score` | SOFA-2 Score (2025 Update) | Critical Care | Assess organ dysfunction with updated 2025 thresholds based on 3.3M patients | 2 |
 | `sofa_score` | SOFA Score (Sequential Organ Failure Assessment) | Critical Care | Assess organ dysfunction and predict ICU mortality in sepsis | 3 |
+| `weir_calorimetry` | Weir energy expenditure from paired gases | Critical Care | Calculate the nonprotein Weir energy rate and respiratory exchange ratio from simultaneous steady gas exchange. | 1 |
 | `winters_formula` | Winter's Formula | Critical Care | Predict expected PaCO₂ in metabolic acidosis | 2 |
 | `bsa_dermatology` | BSA for Dermatology (Body Surface Area) | Dermatology | Estimate body surface area affected by skin disease | 2 |
 | `dlqi` | DLQI (Dermatology Life Quality Index) | Dermatology | Assess quality of life impact of skin disease | 2 |
@@ -252,7 +253,7 @@ flowchart LR
 | `score2` | SCORE2 (Systematic Coronary Risk Evaluation 2) | Estimate 10-year cardiovascular risk in apparently healthy individuals |
 | `timi_stemi` | TIMI Risk Score for STEMI | Predict 30-day mortality in STEMI patients |
 
-### Critical Care (18)
+### Critical Care (19)
 
 | Tool ID | Name | Purpose |
 |--------|------|---------|
@@ -273,6 +274,7 @@ flowchart LR
 | `sirs_criteria` | SIRS Criteria (Systemic Inflammatory Response Syndrome) | Identify systemic inflammatory response syndrome |
 | `sofa2_score` | SOFA-2 Score (2025 Update) | Assess organ dysfunction with updated 2025 thresholds based on 3.3M patients |
 | `sofa_score` | SOFA Score (Sequential Organ Failure Assessment) | Assess organ dysfunction and predict ICU mortality in sepsis |
+| `weir_calorimetry` | Weir energy expenditure from paired gases | Calculate the nonprotein Weir energy rate and respiratory exchange ratio from simultaneous steady gas exchange. |
 | `winters_formula` | Winter's Formula | Predict expected PaCO₂ in metabolic acidosis |
 
 ### Dermatology (5)
