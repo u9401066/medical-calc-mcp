@@ -197,43 +197,23 @@ def register_pulmonology_tools(mcp: MCPServer, use_case: CalculateUseCase) -> No
 
     @mcp.tool()
     def calculate_ideal_body_weight(
-        height: Annotated[float, Field(ge=100, le=250, description="身高 Height | Unit: cm | Range: 100-250")],
-        sex: Annotated[Literal["male", "female"], Field(description="性別 Sex | Options: male, female")],
-        height_unit: Annotated[Literal["cm", "inches"], Field(description="身高單位 Height unit | Default: cm")] = "cm",
+        height_cm: Annotated[float, Field(ge=100, le=250, strict=True, description="成人身高 Height in cm")],
+        sex: Annotated[Literal["male", "female"], Field(description="公式分層 Equation stratum")],
+        actual_weight_kg: Annotated[Optional[float], Field(ge=20, le=500, strict=True, description="實重 in kg")] = None,
+        delivered_tidal_volume_ml: Annotated[Optional[float], Field(gt=0, strict=True, description="實測病人端潮氣量 in mL")] = None,
     ) -> dict[str, Any]:
-        """
-        🫁 Ideal Body Weight (IBW): 理想體重計算 (Devine 公式)
+        """成人 Devine 體重、ARDS Network 預測體重及選填的實測 VT/PBW。
 
-        計算理想體重，用於呼吸器潮氣量設定與藥物劑量計算。
-        ARDSNet 建議使用 IBW 來計算肺保護性通氣的潮氣量。
-
-        **Devine 公式:**
-        - 男性: IBW = 50 + 2.3 × (身高英寸 - 60)
-        - 女性: IBW = 45.5 + 2.3 × (身高英寸 - 60)
-
-        **臨床應用:**
-        - **呼吸器設定**: ARDSNet 建議 TV = 6-8 mL/kg IBW
-        - **藥物劑量**: 親脂性藥物使用 TBW，親水性藥物使用 IBW
-        - **營養評估**: 與實際體重比較評估營養狀態
-
-        **ARDS 潮氣量建議:**
-        - 輕度 ARDS: 6-8 mL/kg IBW
-        - 中度/重度 ARDS: 4-6 mL/kg IBW
-        - 目標 Pplat ≤ 30 cmH₂O
-
-        **參考文獻:**
-        - Devine BJ. Drug Intell Clin Pharm. 1974. (原始公式)
-        - ARDSNet. NEJM 2000;342:1301-1308. PMID: 10793162
-
-        Returns:
-            IBW (kg)、建議潮氣量範圍、與實際體重比較
+        只用身高和公式分層計算 PBW。實重可計 BMI。病人端容積另以未取整的
+        PBW 標準化。無法據此決定順應性、壓力、呼吸器設定或用藥。
         """
         request = CalculateRequest(
             tool_id="ideal_body_weight",
             params={
-                "height": height,
+                "height_cm": height_cm,
                 "sex": sex,
-                "height_unit": height_unit,
+                "actual_weight_kg": actual_weight_kg,
+                "delivered_tidal_volume_ml": delivered_tidal_volume_ml,
             },
         )
         response = use_case.execute(request)

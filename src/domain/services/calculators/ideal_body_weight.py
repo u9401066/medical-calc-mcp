@@ -1,8 +1,7 @@
 """
 Ideal Body Weight Calculator
 
-Calculates ideal body weight (IBW) using multiple formulas.
-Essential for ventilator tidal volume settings (ARDSNet 6-8 mL/kg IBW).
+Adult Devine weight and observed tidal volume per ARDS Network predicted kg.
 
 Reference:
     Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974;8:650-655.
@@ -19,6 +18,7 @@ Reference:
     PMID: 10981254
 """
 
+import math
 from typing import Literal, Optional
 
 from ...entities.score_result import ScoreResult
@@ -35,18 +35,22 @@ from ...value_objects.units import Unit
 from ..base import BaseCalculator
 
 
+def _number(value: object) -> bool:
+    return (type(value) is int and value.bit_length() <= 1023) or (type(value) is float and math.isfinite(value))
+
+
 class IdealBodyWeightCalculator(BaseCalculator):
     """
     Ideal Body Weight Calculator
 
-    Calculates IBW using the Devine formula (most common) or alternatives.
+    Calculates IBW using the Devine formula and standardizes an observed tidal volume.
 
     Formulas:
         Devine (1974) - Most commonly used:
             Male: IBW = 50 + 2.3 × (height_inches - 60)
             Female: IBW = 45.5 + 2.3 × (height_inches - 60)
 
-        Metric conversion:
+        Approximate metric form (rounded coefficient, not used):
             Male: IBW = 50 + 0.91 × (height_cm - 152.4)
             Female: IBW = 45.5 + 0.91 × (height_cm - 152.4)
 
@@ -67,7 +71,7 @@ class IdealBodyWeightCalculator(BaseCalculator):
                 tool_id="ideal_body_weight",
                 name="Ideal Body Weight (IBW)",
                 purpose="Calculate ideal body weight for ventilator settings and drug dosing",
-                input_params=["height_cm", "sex", "actual_weight_kg"],
+                input_params=["height_cm", "sex", "actual_weight_kg", "delivered_tidal_volume_ml"],
                 output_type="IBW (kg) with adjusted body weight and tidal volume range",
             ),
             high_level=HighLevelKey(
@@ -140,6 +144,7 @@ class IdealBodyWeightCalculator(BaseCalculator):
         height_cm: float,
         sex: Literal["male", "female"],
         actual_weight_kg: Optional[float] = None,
+        delivered_tidal_volume_ml: Optional[float] = None,
     ) -> ScoreResult:
         """
         Calculate ideal body weight.
@@ -148,32 +153,29 @@ class IdealBodyWeightCalculator(BaseCalculator):
             height_cm: Height in centimeters
             sex: Patient sex ('male' or 'female')
             actual_weight_kg: Actual body weight in kg (optional, for ABW calculation)
+            delivered_tidal_volume_ml: Optional observed patient-side VT in mL
 
         Returns:
-            ScoreResult with IBW, ABW, and tidal volume recommendations
+            Devine weight, unrounded adult PBW and optional observed VT/PBW
         """
-        # Validate inputs
-        if height_cm < 100 or height_cm > 250:
-            raise ValueError(f"Height {height_cm} cm is outside expected range (100-250 cm)")
+        if not _number(height_cm) or not 100 <= height_cm <= 250:
+            raise ValueError("Height must be within 100-250 cm")
         if sex not in ("male", "female"):
-            raise ValueError(f"Sex must be 'male' or 'female', got '{sex}'")
-        if actual_weight_kg is not None and (actual_weight_kg < 20 or actual_weight_kg > 500):
-            raise ValueError(f"Weight {actual_weight_kg} kg is outside expected range (20-500 kg)")
+            raise ValueError("Select the male or female equation stratum")
+        if actual_weight_kg is not None and (not _number(actual_weight_kg) or not 20 <= actual_weight_kg <= 500):
+            raise ValueError("Weight must be within 20-500 kg")
+        if delivered_tidal_volume_ml is not None and (not _number(delivered_tidal_volume_ml) or delivered_tidal_volume_ml <= 0):
+            raise ValueError("Expected a positive patient-side tidal volume in mL")
 
-        # Convert height to inches for Devine formula
+        # ARDS Network 2008, page 1. Do not round inches or substitute 0.91/cm.
         height_inches = height_cm / 2.54
-
-        # Calculate IBW using Devine formula
-        if sex == "male":
-            ibw = 50 + 2.3 * (height_inches - 60)
-        else:  # female
-            ibw = 45.5 + 2.3 * (height_inches - 60)
-
-        # Ensure IBW is positive (for very short patients)
-        if ibw < 0:
-            ibw = 0
-
-        ibw = round(ibw, 1)
+        pbw = (50.0 if sex == "male" else 45.5) + 2.3 * (height_inches - 60)
+        ibw = round(pbw, 1)
+        if ibw <= 0:
+            raise ValueError("Adult equation gives no positive displayed body weight at this height")
+        per_kg = delivered_tidal_volume_ml / pbw if delivered_tidal_volume_ml is not None else None
+        if per_kg is not None and (not math.isfinite(per_kg) or per_kg <= 0):
+            raise ValueError("Tidal volume per predicted kg is outside numeric range")
 
         # Calculate adjusted body weight if actual weight provided
         abw = None
@@ -186,14 +188,19 @@ class IdealBodyWeightCalculator(BaseCalculator):
                 abw = round(abw, 1)
 
         # Calculate tidal volume range (ARDSNet: 6-8 mL/kg IBW)
-        tv_low = round(6 * ibw)
-        tv_high = round(8 * ibw)
+        tv_low = round(6 * pbw)
+        tv_high = round(8 * pbw)
 
         # Generate interpretation
         interpretation = self._interpret_ibw(ibw, actual_weight_kg, abw, weight_ratio, tv_low, tv_high, sex)
 
         # Build calculation details
-        details = {
+        details: dict[str, object] = {
+            "predicted_body_weight_kg": pbw,
+            "pbw_formula": "ARDSNet-2008-inch",
+            "delivered_tidal_volume_ml": delivered_tidal_volume_ml,
+            "delivered_ml_per_kg_pbw": per_kg,
+            "bmi_kg_per_m2": actual_weight_kg / (height_cm / 100) ** 2 if actual_weight_kg is not None else None,
             "Height": f"{height_cm} cm ({height_inches:.1f} inches)",
             "Sex": sex.capitalize(),
             "Formula": "Devine (1974)",
@@ -218,6 +225,7 @@ class IdealBodyWeightCalculator(BaseCalculator):
                 "height_cm": height_cm,
                 "sex": sex,
                 "actual_weight_kg": actual_weight_kg,
+                "delivered_tidal_volume_ml": delivered_tidal_volume_ml,
             },
             calculation_details=details,
             formula_used=f"IBW ({'male' if sex == 'male' else 'female'}) = {50 if sex == 'male' else 45.5} + 2.3 × (height_inches - 60)",
@@ -267,14 +275,9 @@ class IdealBodyWeightCalculator(BaseCalculator):
             detail = f"IBW calculated using Devine formula for {sex}."
 
         recommendations = [
-            f"ARDSNet tidal volume: {tv_low}-{tv_high} mL (6-8 mL/kg IBW)",
-            "Use IBW for ventilator settings, not actual body weight",
-            "Initial tidal volume: 8 mL/kg IBW, reduce to 6 mL/kg if plateau pressure >30 cmH₂O",
+            f"Arithmetic reference only: 6–8 mL per predicted kg corresponds to {tv_low}–{tv_high} mL.",
+            "Review delivered volume and measured mechanics separately. Weight alone does not establish a ventilator or drug setting.",
         ]
-
-        if abw is not None:
-            recommendations.append(f"Adjusted body weight for drug dosing: {abw} kg")
-            recommendations.append("Use ABW for aminoglycosides, vancomycin loading")
 
         warnings = []
         if ibw < 30:
@@ -287,9 +290,5 @@ class IdealBodyWeightCalculator(BaseCalculator):
             risk_level=risk_level,
             recommendations=tuple(recommendations),
             warnings=tuple(warnings),
-            next_steps=(
-                "Set ventilator tidal volume to 6-8 mL/kg IBW",
-                "Monitor plateau pressure (target <30 cmH₂O)",
-                "Adjust drug doses based on IBW or ABW as appropriate",
-            ),
+            next_steps=("Verify adult equation applicability, measured height and the units of any recorded tidal volume.",),
         )

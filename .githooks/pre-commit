@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 case "${1:-}" in
+  --respiratory-size-stdin) exec uv run --locked --extra dev python -m scripts.respiratory_size ;;
+  --respiratory-size) exec uv run --locked --extra dev pytest -q --tb=short tests/test_respiratory_size.py tests/test_phase11_calculators.py::TestIdealBodyWeightCalculator ;;
   --phoenix-readback) exec uv run --locked --extra dev python -m scripts.phoenix_readback ;;
   --cardiac-window-readback) exec uv run --locked --extra dev python -m scripts.cardiac_window ;;
   --rass-observation-stdin) exec uv run --locked --extra dev python -m scripts.rass_observation ;;
