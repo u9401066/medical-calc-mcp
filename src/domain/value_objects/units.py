@@ -19,6 +19,7 @@ class Unit(Enum):
 
     # General
     KCAL_DAY = "kcal/day"
+    ML_STPD_MIN = "mL STPD/min"  # Oxygen volume at standard temperature and pressure, dry
     PERCENT = "%"
     SCORE = "points"
     RATIO = "ratio"

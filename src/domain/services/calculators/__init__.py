@@ -182,6 +182,7 @@ from .psi_port import PsiPortCalculator
 from .qsofa_score import QsofaScoreCalculator
 from .rass import RassCalculator
 from .rcri import RcriCalculator
+from .regional_fick_oxygen import RegionalFickOxygenCalculator
 from .rockall_score import RockallScoreCalculator
 from .rox_index import RoxIndexCalculator
 from .rts import RevisedTraumaScoreCalculator
@@ -303,6 +304,7 @@ __all__ = [
     "CardiacOutputWindowCalculator",
     "WeirCalorimetryCalculator",
     "TimedUrineOutputCalculator",
+    "RegionalFickOxygenCalculator",
     "ShockIndexCalculator",
     # Phase 11: Upcoming Calculators (All Completed)
     "IdealBodyWeightCalculator",
@@ -504,6 +506,7 @@ CALCULATORS: list[type[BaseCalculator]] = [
     CardiacOutputWindowCalculator,
     WeirCalorimetryCalculator,
     TimedUrineOutputCalculator,
+    RegionalFickOxygenCalculator,
     ShockIndexCalculator,
     # Phase 11: Upcoming Calculators (All Completed)
     IdealBodyWeightCalculator,

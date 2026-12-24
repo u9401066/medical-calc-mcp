@@ -3,7 +3,7 @@
 > Generated from the live calculator registry. Do not edit manually.
 > Regenerate with `uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2).
 
-This snapshot contains **157 calculators** across **31 primary specialties**.
+This snapshot contains **158 calculators** across **31 primary specialties**.
 
 ## Architecture and workflow
 
@@ -28,7 +28,7 @@ flowchart LR
 |-----------|------:|-----------------|
 | Anesthesiology | 9 | `aldrete_score`, `apfel_ponv`, `asa_physical_status` |
 | Cardiology | 13 | `acef_ii`, `cardiac_output_trace`, `cardiac_output_window` |
-| Critical Care | 19 | `anion_gap`, `apache_ii`, `cam_icu` |
+| Critical Care | 20 | `anion_gap`, `apache_ii`, `cam_icu` |
 | Dermatology | 5 | `bsa_dermatology`, `dlqi`, `pasi` |
 | Emergency Medicine | 9 | `centor_score`, `glasgow_coma_scale`, `heart_score` |
 | Endocrinology | 6 | `cas_graves`, `cushingoid_score`, `findrisc` |
@@ -97,6 +97,7 @@ flowchart LR
 | `nutric_score` | NUTRIC Score (Nutrition Risk in Critically Ill) | Critical Care | Identify ICU patients who benefit most from nutritional therapy | 2 |
 | `pf_ratio` | P/F Ratio (PaO2/FiO2) | Critical Care | Calculate P/F ratio for ARDS severity classification | 1 |
 | `rass` | Richmond Agitation-Sedation Scale (RASS) | Critical Care | Assess level of agitation or sedation in ICU patients | 2 |
+| `regional_fick_oxygen` | Regional Fick oxygen uptake and extraction | Critical Care | Calculate regional oxygen uptake from matched arterial and venous oxygen contents and steady regional flow. | 1 |
 | `rox_index` | ROX Index | Critical Care | Predict high-flow nasal cannula failure and need for intubation | 2 |
 | `sirs_criteria` | SIRS Criteria (Systemic Inflammatory Response Syndrome) | Critical Care | Identify systemic inflammatory response syndrome | 2 |
 | `sofa2_score` | SOFA-2 Score (2025 Update) | Critical Care | Assess organ dysfunction with updated 2025 thresholds based on 3.3M patients | 2 |
@@ -254,7 +255,7 @@ flowchart LR
 | `score2` | SCORE2 (Systematic Coronary Risk Evaluation 2) | Estimate 10-year cardiovascular risk in apparently healthy individuals |
 | `timi_stemi` | TIMI Risk Score for STEMI | Predict 30-day mortality in STEMI patients |
 
-### Critical Care (19)
+### Critical Care (20)
 
 | Tool ID | Name | Purpose |
 |--------|------|---------|
@@ -271,6 +272,7 @@ flowchart LR
 | `nutric_score` | NUTRIC Score (Nutrition Risk in Critically Ill) | Identify ICU patients who benefit most from nutritional therapy |
 | `pf_ratio` | P/F Ratio (PaO2/FiO2) | Calculate P/F ratio for ARDS severity classification |
 | `rass` | Richmond Agitation-Sedation Scale (RASS) | Assess level of agitation or sedation in ICU patients |
+| `regional_fick_oxygen` | Regional Fick oxygen uptake and extraction | Calculate regional oxygen uptake from matched arterial and venous oxygen contents and steady regional flow. |
 | `rox_index` | ROX Index | Predict high-flow nasal cannula failure and need for intubation |
 | `sirs_criteria` | SIRS Criteria (Systemic Inflammatory Response Syndrome) | Identify systemic inflammatory response syndrome |
 | `sofa2_score` | SOFA-2 Score (2025 Update) | Assess organ dysfunction with updated 2025 thresholds based on 3.3M patients |

@@ -3,7 +3,7 @@
 > 由目前 registry 自動產生，請勿手動編輯。
 > 重新產生指令：`uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2)。
 
-此快照包含 **157 個計算器**，涵蓋 **31 個主要專科**。
+此快照包含 **158 個計算器**，涵蓋 **31 個主要專科**。
 
 ## 架構與流程
 
@@ -28,7 +28,7 @@ flowchart LR
 |------|------:|--------------|
 | 麻醉科 | 9 | `aldrete_score`, `apfel_ponv`, `asa_physical_status` |
 | 心臟科 | 13 | `acef_ii`, `cardiac_output_trace`, `cardiac_output_window` |
-| 重症醫學科 | 19 | `anion_gap`, `apache_ii`, `cam_icu` |
+| 重症醫學科 | 20 | `anion_gap`, `apache_ii`, `cam_icu` |
 | 皮膚科 | 5 | `bsa_dermatology`, `dlqi`, `pasi` |
 | 急診醫學科 | 9 | `centor_score`, `glasgow_coma_scale`, `heart_score` |
 | 內分泌科 | 6 | `cas_graves`, `cushingoid_score`, `findrisc` |
@@ -97,6 +97,7 @@ flowchart LR
 | `nutric_score` | NUTRIC Score (Nutrition Risk in Critically Ill) | 重症醫學科 | Identify ICU patients who benefit most from nutritional therapy | 2 |
 | `pf_ratio` | P/F Ratio (PaO2/FiO2) | 重症醫學科 | Calculate P/F ratio for ARDS severity classification | 1 |
 | `rass` | Richmond Agitation-Sedation Scale (RASS) | 重症醫學科 | Assess level of agitation or sedation in ICU patients | 2 |
+| `regional_fick_oxygen` | Regional Fick oxygen uptake and extraction | 重症醫學科 | Calculate regional oxygen uptake from matched arterial and venous oxygen contents and steady regional flow. | 1 |
 | `rox_index` | ROX Index | 重症醫學科 | Predict high-flow nasal cannula failure and need for intubation | 2 |
 | `sirs_criteria` | SIRS Criteria (Systemic Inflammatory Response Syndrome) | 重症醫學科 | Identify systemic inflammatory response syndrome | 2 |
 | `sofa2_score` | SOFA-2 Score (2025 Update) | 重症醫學科 | Assess organ dysfunction with updated 2025 thresholds based on 3.3M patients | 2 |
@@ -254,7 +255,7 @@ flowchart LR
 | `score2` | SCORE2 (Systematic Coronary Risk Evaluation 2) | Estimate 10-year cardiovascular risk in apparently healthy individuals |
 | `timi_stemi` | TIMI Risk Score for STEMI | Predict 30-day mortality in STEMI patients |
 
-### 重症醫學科 (19)
+### 重症醫學科 (20)
 
 | Tool ID | 名稱 | 用途 |
 |--------|------|------|
@@ -271,6 +272,7 @@ flowchart LR
 | `nutric_score` | NUTRIC Score (Nutrition Risk in Critically Ill) | Identify ICU patients who benefit most from nutritional therapy |
 | `pf_ratio` | P/F Ratio (PaO2/FiO2) | Calculate P/F ratio for ARDS severity classification |
 | `rass` | Richmond Agitation-Sedation Scale (RASS) | Assess level of agitation or sedation in ICU patients |
+| `regional_fick_oxygen` | Regional Fick oxygen uptake and extraction | Calculate regional oxygen uptake from matched arterial and venous oxygen contents and steady regional flow. |
 | `rox_index` | ROX Index | Predict high-flow nasal cannula failure and need for intubation |
 | `sirs_criteria` | SIRS Criteria (Systemic Inflammatory Response Syndrome) | Identify systemic inflammatory response syndrome |
 | `sofa2_score` | SOFA-2 Score (2025 Update) | Assess organ dysfunction with updated 2025 thresholds based on 3.3M patients |

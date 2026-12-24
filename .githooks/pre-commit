@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
 case "${1:-}" in
+  --regional-fick-aggregates) exec uv run --locked --extra dev python -m scripts.regional_fick_aggregates ;;
+  --regional-fick-stdin) exec uv run --locked --extra dev python -m scripts.regional_fick_readback ;;
+  --regional-fick) exec uv run --locked --extra dev pytest -q --tb=short tests/test_regional_fick_oxygen.py tests/e2e/test_regional_fick_oxygen.py ;;
   --urine-stdin) exec uv run --locked --extra dev python -m scripts.urine_readback ;;
   --urine) exec uv run --locked --extra dev pytest -q --tb=short tests/test_timed_urine_output.py tests/e2e/test_timed_urine_output.py tests/test_nephrology.py::TestKdigoAkiCalculator ;;
   --weir-stdin) exec uv run --locked --extra dev python -m scripts.weir_readback ;;

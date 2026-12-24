@@ -1,0 +1,4 @@
+[
+  {"flow_l_min":0.75,"arterial_ml_dl":20,"venous_ml_dl":14,"basis":"matched_regional_steady_state"},
+  {"flow_l_min":0.75,"arterial_ml_dl":20,"venous_ml_dl":18,"basis":"matched_regional_steady_state"}
+]

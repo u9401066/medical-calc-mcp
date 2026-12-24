@@ -48,7 +48,7 @@ Health and docs remain available at the server root: `/health`, `/ready`, `/docs
 
 ## 醫學計算器 REST API
 
-提供 157 個已註冊的臨床評分工具，涵蓋 31 個主要專科。各工具附文獻，臨床驗證狀態須逐項核對。
+提供 158 個已註冊的臨床評分工具，涵蓋 31 個主要專科。各工具附文獻，臨床驗證狀態須逐項核對。
 
 ### 功能特色
 
@@ -64,7 +64,7 @@ Health and docs remain available at the server root: `/health`, `/ready`, `/docs
 
 ### 代表性專科覆蓋
 
-- Critical Care: 19 tools (APACHE II Score, Anion Gap, CAM-ICU (Confusion Assessment Method for ICU), Clinical Pulmonary Infection Score (CPIS))
+- Critical Care: 20 tools (APACHE II Score, Anion Gap, CAM-ICU (Confusion Assessment Method for ICU), Clinical Pulmonary Infection Score (CPIS))
 - Cardiology: 13 tools (ACEF II Score, CHA₂DS₂-VA Score (2024 ESC), CHA₂DS₂-VASc Score, Cardiac output from sampled flow)
 - Geriatrics: 13 tools (4AT (Rapid Assessment Test for Delirium), Barthel Index (ADL Assessment), CFS (Clinical Frailty Scale), FRAIL Scale)
 - Anesthesiology: 9 tools (ASA Physical Status Classification, Aldrete Score, Apfel Score for PONV, Mallampati Score (Modified))

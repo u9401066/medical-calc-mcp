@@ -114,5 +114,5 @@ def test_registry_includes_batch_expansion_tools() -> None:
     assert "palliative_prognostic_index" in tool_ids
     assert {"cardiac_output_window", "cardiac_output_trace"} <= tool_ids
     assert "phoenix_sepsis" in tool_ids
-    assert {"weir_calorimetry", "timed_urine_output"} <= tool_ids
-    assert len(tool_ids) == 157
+    assert {"weir_calorimetry", "timed_urine_output", "regional_fick_oxygen"} <= tool_ids
+    assert len(tool_ids) == 158

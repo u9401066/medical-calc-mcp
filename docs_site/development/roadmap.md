@@ -4,7 +4,7 @@ See the full [ROADMAP.md](https://github.com/u9401066/medical-calc-mcp/blob/main
 
 ## Current Status (v1.6.2)
 
-- ✅ 157 Medical Calculators
+- ✅ 158 Medical Calculators
 - Targeted local pre-commit checks
 - ✅ MCP + REST API
 - ✅ Docker support
