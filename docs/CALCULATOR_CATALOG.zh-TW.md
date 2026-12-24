@@ -3,7 +3,7 @@
 > 由目前 registry 自動產生，請勿手動編輯。
 > 重新產生指令：`uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2)。
 
-此快照包含 **156 個計算器**，涵蓋 **31 個主要專科**。
+此快照包含 **157 個計算器**，涵蓋 **31 個主要專科**。
 
 ## 架構與流程
 
@@ -41,7 +41,7 @@ flowchart LR
 | 感染科 | 1 | `pitt_bacteremia` |
 | 內科 | 2 | `charlson_comorbidity_index`, `corrected_calcium` |
 | 新生兒科 | 1 | `ballard_score` |
-| 腎臟科 | 6 | `ckd_epi_2021`, `cockcroft_gault`, `fena` |
+| 腎臟科 | 7 | `ckd_epi_2021`, `cockcroft_gault`, `fena` |
 | 神經科 | 7 | `abcd2`, `fisher_grade`, `four_score` |
 | nursing | 1 | `braden_scale` |
 | nutrition medicine | 3 | `conut`, `gnri`, `mst` |
@@ -162,6 +162,7 @@ flowchart LR
 | `free_water_deficit` | Free Water Deficit | 腎臟科 | Calculate free water deficit for hypernatremia treatment | 3 |
 | `kdigo_aki` | KDIGO AKI Staging | 腎臟科 | Classify acute kidney injury severity by KDIGO criteria | 3 |
 | `serum_osmolality` | Serum Osmolality (Calculated) | 腎臟科 | Calculate serum osmolality from sodium, glucose, and BUN | 2 |
+| `timed_urine_output` | Timed urine collection per body weight | 腎臟科 | Normalize a complete urine collection for its actual measurement interval and explicitly supplied adult body weight. | 1 |
 | `abcd2` | ABCD2 Score | 神經科 | Predict stroke risk after TIA at 2, 7, and 90 days | 2 |
 | `fisher_grade` | Fisher Grade (Modified Fisher Scale) | 神經科 | Predict vasospasm risk in subarachnoid hemorrhage based on CT findings | 2 |
 | `four_score` | FOUR Score (Full Outline of UnResponsiveness) | 神經科 | Assess coma severity with detailed brainstem and respiratory evaluation | 1 |
@@ -390,7 +391,7 @@ flowchart LR
 |--------|------|------|
 | `ballard_score` | New Ballard Score | Estimate gestational age of newborns from physical and neuromuscular maturity |
 
-### 腎臟科 (6)
+### 腎臟科 (7)
 
 | Tool ID | 名稱 | 用途 |
 |--------|------|------|
@@ -400,6 +401,7 @@ flowchart LR
 | `free_water_deficit` | Free Water Deficit | Calculate free water deficit for hypernatremia treatment |
 | `kdigo_aki` | KDIGO AKI Staging | Classify acute kidney injury severity by KDIGO criteria |
 | `serum_osmolality` | Serum Osmolality (Calculated) | Calculate serum osmolality from sodium, glucose, and BUN |
+| `timed_urine_output` | Timed urine collection per body weight | Normalize a complete urine collection for its actual measurement interval and explicitly supplied adult body weight. |
 
 ### 神經科 (7)
 

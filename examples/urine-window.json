@@ -1,0 +1,4 @@
+[
+  {"start_ml":120,"end_ml":45,"emptied_ml":300,"window_seconds":10800,"weight_kg":75,"basis":"complete_uncontaminated_collection"},
+  {"start_ml":0,"end_ml":0,"emptied_ml":0,"window_seconds":11,"weight_kg":75,"basis":"complete_uncontaminated_collection"}
+]

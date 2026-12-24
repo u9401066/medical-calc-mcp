@@ -211,14 +211,28 @@ class KdigoAkiCalculator(BaseCalculator):
             "Current Creatinine": f"{current_creatinine} mg/dL",
             "Baseline Creatinine": f"{baseline_creatinine} mg/dL" if baseline_creatinine else "Unknown",
             "Creatinine Ratio": f"{current_creatinine / baseline_creatinine:.2f}x" if baseline_creatinine else "N/A",
-            "48h Creatinine Increase": f"+{creatinine_increase_48h} mg/dL" if creatinine_increase_48h else "N/A",
+            "48h Creatinine Increase": f"{creatinine_increase_48h:+} mg/dL" if creatinine_increase_48h is not None else "N/A",
             "Creatinine-based Stage": cr_stage if cr_stage > 0 else "No AKI by Cr",
-            "Urine Output": f"{urine_output_ml_kg_h} mL/kg/h × {urine_output_duration_hours}h" if urine_output_ml_kg_h else "N/A",
-            "UO-based Stage": uo_stage if uo_stage > 0 else "No AKI by UO",
+            "Urine Output": "N/A"
+            if urine_output_ml_kg_h is None
+            else f"{urine_output_ml_kg_h} mL/kg/h"
+            + (f" × {urine_output_duration_hours}h" if urine_output_duration_hours is not None else " (duration unknown)"),
+            "UO-based Stage": "Insufficient urine data"
+            if urine_output_ml_kg_h is None or urine_output_duration_hours is None
+            else (uo_stage or "No AKI by UO"),
             "On RRT": "Yes (auto Stage 3)" if on_rrt else "No",
             "AKI Present": "Yes" if has_aki else "No",
             "Final KDIGO Stage": final_stage if has_aki else "No AKI",
         }
+        if (
+            urine_output_ml_kg_h is not None
+            and 0 < urine_output_ml_kg_h < 0.1
+            and urine_output_duration_hours is not None
+            and urine_output_duration_hours >= 12
+        ):
+            components["Anuria assumption"] = (
+                "This implementation uses <0.1 mL/kg/h as a proxy. KDIGO 2012 Table 2 specifies anuria for at least 12 hours. Verify independently."
+            )
 
         return ScoreResult(
             tool_name=self.low_level_key.name,

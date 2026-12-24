@@ -13,6 +13,7 @@ class Unit(Enum):
     # Renal
     ML_MIN_1_73M2 = "mL/min/1.73m²"  # GFR
     ML_MIN = "mL/min"  # Creatinine clearance
+    ML_KG_H = "mL/kg/h"  # Timed urine collection
     MG_DL = "mg/dL"  # Creatinine, BUN
     UMOL_L = "µmol/L"  # Creatinine (SI)
 

@@ -1,9 +1,11 @@
 #!/bin/sh
 set -eu
 case "${1:-}" in
+  --urine-stdin) exec uv run --locked --extra dev python -m scripts.urine_readback ;;
+  --urine) exec uv run --locked --extra dev pytest -q --tb=short tests/test_timed_urine_output.py tests/e2e/test_timed_urine_output.py tests/test_nephrology.py::TestKdigoAkiCalculator ;;
   --weir-stdin) exec uv run --locked --extra dev python -m scripts.weir_readback ;;
   --weir) exec uv run --locked --extra dev pytest -q --tb=short tests/test_weir_calorimetry.py ;;
-  --weir-catalog) uv run --locked --extra dev python -m scripts.generate_openapi_spec && uv run --locked --extra dev python -m scripts.generate_tool_catalog_docs && exec uv run --locked --extra dev python -m scripts.generate_rest_api_docs ;;
+  --calculator-catalog) uv run --locked --extra dev python -m scripts.generate_openapi_spec && uv run --locked --extra dev python -m scripts.generate_tool_catalog_docs && exec uv run --locked --extra dev python -m scripts.generate_rest_api_docs ;;
   --respiratory-size-stdin) exec uv run --locked --extra dev python -m scripts.respiratory_size ;;
   --respiratory-size) exec uv run --locked --extra dev pytest -q --tb=short tests/test_respiratory_size.py tests/test_phase11_calculators.py::TestIdealBodyWeightCalculator ;;
   --phoenix-readback) exec uv run --locked --extra dev python -m scripts.phoenix_readback ;;

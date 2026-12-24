@@ -3,7 +3,7 @@
 > Generated from the live calculator registry. Do not edit manually.
 > Regenerate with `uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2).
 
-This snapshot contains **156 calculators** across **31 primary specialties**.
+This snapshot contains **157 calculators** across **31 primary specialties**.
 
 ## Architecture and workflow
 
@@ -41,7 +41,7 @@ flowchart LR
 | Infectious Disease | 1 | `pitt_bacteremia` |
 | Internal Medicine | 2 | `charlson_comorbidity_index`, `corrected_calcium` |
 | Neonatology | 1 | `ballard_score` |
-| Nephrology | 6 | `ckd_epi_2021`, `cockcroft_gault`, `fena` |
+| Nephrology | 7 | `ckd_epi_2021`, `cockcroft_gault`, `fena` |
 | Neurology | 7 | `abcd2`, `fisher_grade`, `four_score` |
 | Nursing | 1 | `braden_scale` |
 | Nutrition Medicine | 3 | `conut`, `gnri`, `mst` |
@@ -162,6 +162,7 @@ flowchart LR
 | `free_water_deficit` | Free Water Deficit | Nephrology | Calculate free water deficit for hypernatremia treatment | 3 |
 | `kdigo_aki` | KDIGO AKI Staging | Nephrology | Classify acute kidney injury severity by KDIGO criteria | 3 |
 | `serum_osmolality` | Serum Osmolality (Calculated) | Nephrology | Calculate serum osmolality from sodium, glucose, and BUN | 2 |
+| `timed_urine_output` | Timed urine collection per body weight | Nephrology | Normalize a complete urine collection for its actual measurement interval and explicitly supplied adult body weight. | 1 |
 | `abcd2` | ABCD2 Score | Neurology | Predict stroke risk after TIA at 2, 7, and 90 days | 2 |
 | `fisher_grade` | Fisher Grade (Modified Fisher Scale) | Neurology | Predict vasospasm risk in subarachnoid hemorrhage based on CT findings | 2 |
 | `four_score` | FOUR Score (Full Outline of UnResponsiveness) | Neurology | Assess coma severity with detailed brainstem and respiratory evaluation | 1 |
@@ -390,7 +391,7 @@ flowchart LR
 |--------|------|---------|
 | `ballard_score` | New Ballard Score | Estimate gestational age of newborns from physical and neuromuscular maturity |
 
-### Nephrology (6)
+### Nephrology (7)
 
 | Tool ID | Name | Purpose |
 |--------|------|---------|
@@ -400,6 +401,7 @@ flowchart LR
 | `free_water_deficit` | Free Water Deficit | Calculate free water deficit for hypernatremia treatment |
 | `kdigo_aki` | KDIGO AKI Staging | Classify acute kidney injury severity by KDIGO criteria |
 | `serum_osmolality` | Serum Osmolality (Calculated) | Calculate serum osmolality from sodium, glucose, and BUN |
+| `timed_urine_output` | Timed urine collection per body weight | Normalize a complete urine collection for its actual measurement interval and explicitly supplied adult body weight. |
 
 ### Neurology (7)
 
