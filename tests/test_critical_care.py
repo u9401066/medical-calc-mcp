@@ -92,6 +92,24 @@ class TestSofa2Calculator:
         assert result.calculation_details is not None
         assert result.calculation_details["respiratory"] == 4
 
+    def test_sofa2_respiratory_without_advanced_support_is_at_most_2(self) -> None:
+        """Scores 3 and 4 need advanced ventilatory support, so a low P/F without it scores 2"""
+        from src.domain.services.calculators import Sofa2ScoreCalculator
+
+        calc = Sofa2ScoreCalculator()
+        for pao2_fio2_ratio, without_support, with_support in ((151, 2, 2), (150, 2, 3), (76, 2, 3), (75, 2, 4), (40, 2, 4)):
+            for advanced_ventilatory_support, expected in ((False, without_support), (True, with_support)):
+                result = calc.calculate(
+                    gcs_score=15,
+                    pao2_fio2_ratio=pao2_fio2_ratio,
+                    bilirubin=1.0,
+                    creatinine=1.0,
+                    platelets=200,
+                    advanced_ventilatory_support=advanced_ventilatory_support,
+                )
+                assert result.calculation_details is not None
+                assert result.calculation_details["respiratory"] == expected, (pao2_fio2_ratio, advanced_ventilatory_support)
+
     def test_sofa2_ecmo_scores_4(self) -> None:
         """Test that ECMO automatically scores respiratory = 4"""
         from src.domain.services.calculators import Sofa2ScoreCalculator
@@ -217,6 +235,16 @@ class TestSofa2Calculator:
         result = calc.calculate(gcs_score=15, pao2_fio2_ratio=400, bilirubin=1.0, creatinine=1.0, platelets=200, urine_output_24h=0.25)
         assert result.calculation_details is not None
         assert result.calculation_details["kidney"] == 3
+
+    def test_sofa2_kidney_anuria_for_12_hours(self) -> None:
+        """No urine for 12 hours scores 3, a low output for 12 hours scores 2"""
+        from src.domain.services.calculators import Sofa2ScoreCalculator
+
+        calc = Sofa2ScoreCalculator()
+        for urine_output_12h, expected in ((0.0, 3), (0.01, 2), (0.49, 2), (0.5, 0)):
+            result = calc.calculate(gcs_score=15, pao2_fio2_ratio=400, bilirubin=1.0, creatinine=1.0, platelets=200, urine_output_12h=urine_output_12h)
+            assert result.calculation_details is not None
+            assert result.calculation_details["kidney"] == expected, urine_output_12h
 
     def test_sofa2_severe_case(self) -> None:
         """Test severe multi-organ failure case"""

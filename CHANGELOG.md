@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- SOFA-2: a P/F ratio of 75 or lower without advanced ventilatory support scores 2 instead of 3, and anuria for 12 hours scores 3 instead of 2
+- SOFA-2: described advanced ventilatory support by the devices the score counts, and corrected the PMID of the reference
+
 ## [1.6.2] - 2026-03-19
 
 ### Changed

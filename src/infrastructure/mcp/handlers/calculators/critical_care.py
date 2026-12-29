@@ -150,10 +150,14 @@ def register_critical_care_tools(mcp: MCPServer, use_case: CalculateUseCase) -> 
             Optional[float], Field(ge=0, le=5, description="NE+Epi合併劑量 | Unit: µg/kg/min (thresholds: ≤0.2=low, >0.2-0.4=medium, >0.4=high)")
         ] = None,
         receiving_sedation_or_delirium_drugs: Annotated[bool, Field(description="是否接受鎮靜/譫妄藥物 (GCS 15 with sedation = score 1)")] = False,
-        advanced_ventilatory_support: Annotated[bool, Field(description="進階呼吸支持 High FiO2 (>0.6), High PEEP, or proning")] = False,
+        advanced_ventilatory_support: Annotated[
+            bool, Field(description="進階呼吸支持 High-flow nasal cannula, CPAP, bilevel, noninvasive or invasive ventilation")
+        ] = False,
         on_ecmo: Annotated[bool, Field(description="是否使用ECMO (automatically scores 4 for respiratory)")] = False,
         urine_output_6h: Annotated[Optional[float], Field(ge=0, le=10, description="6小時尿量 | Unit: mL/kg/h (< 0.5 for 6-12h = score 1)")] = None,
-        urine_output_12h: Annotated[Optional[float], Field(ge=0, le=10, description="12小時尿量 | Unit: mL/kg/h (< 0.5 for ≥12h = score 2)")] = None,
+        urine_output_12h: Annotated[
+            Optional[float], Field(ge=0, le=10, description="12小時尿量 | Unit: mL/kg/h (< 0.5 for ≥12h = score 2, 0 for ≥12h = score 3)")
+        ] = None,
         urine_output_24h: Annotated[Optional[float], Field(ge=0, le=10, description="24小時尿量 | Unit: mL/kg/h (< 0.3 for ≥24h = score 3)")] = None,
         on_rrt: Annotated[bool, Field(description="是否接受RRT (腎臟替代治療, automatically scores 4 for kidney)")] = False,
     ) -> dict[str, Any]:
