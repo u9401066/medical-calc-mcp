@@ -3,7 +3,7 @@
 > Generated from the live calculator registry. Do not edit manually.
 > Regenerate with `uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2).
 
-This snapshot contains **158 calculators** across **31 primary specialties**.
+This snapshot contains **159 calculators** across **31 primary specialties**.
 
 ## Architecture and workflow
 
@@ -27,7 +27,7 @@ flowchart LR
 | Specialty | Tools | Sample tool IDs |
 |-----------|------:|-----------------|
 | Anesthesiology | 9 | `aldrete_score`, `apfel_ponv`, `asa_physical_status` |
-| Cardiology | 13 | `acef_ii`, `cardiac_output_trace`, `cardiac_output_window` |
+| Cardiology | 14 | `acef_ii`, `cardiac_output_trace`, `cardiac_output_window` |
 | Critical Care | 20 | `anion_gap`, `apache_ii`, `cam_icu` |
 | Dermatology | 5 | `bsa_dermatology`, `dlqi`, `pasi` |
 | Emergency Medicine | 9 | `centor_score`, `glasgow_coma_scale`, `heart_score` |
@@ -82,6 +82,7 @@ flowchart LR
 | `grace_score` | GRACE Score | Cardiology | Stratify mortality risk in acute coronary syndrome | 2 |
 | `has_bled` | HAS-BLED Score | Cardiology | Assess 1-year major bleeding risk in AF patients on anticoagulation | 3 |
 | `hfa_peff` | HFA-PEFF Score (Heart Failure with Preserved Ejection Fraction) | Cardiology | Diagnose HFpEF using echocardiographic and biomarker criteria | 2 |
+| `hydraulic_power_window` | Mean hydraulic power over a synchronized window | Cardiology | Compute signed pressure work and the covariance missed by multiplying mean pressure difference and mean flow. | 1 |
 | `score2` | SCORE2 (Systematic Coronary Risk Evaluation 2) | Cardiology | Estimate 10-year cardiovascular risk in apparently healthy individuals | 2 |
 | `timi_stemi` | TIMI Risk Score for STEMI | Cardiology | Predict 30-day mortality in STEMI patients | 1 |
 | `anion_gap` | Anion Gap | Critical Care | Calculate serum anion gap for metabolic acidosis differential diagnosis | 2 |
@@ -237,7 +238,7 @@ flowchart LR
 | `stras_score` | Stroke after Surgery (STRAS) Score | Estimate postoperative stroke risk after non-cardiac surgery |
 | `transfusion_calc` | Transfusion Volume Calculator | Calculate blood product volume needed for target Hct/Hgb/Plt |
 
-### Cardiology (13)
+### Cardiology (14)
 
 | Tool ID | Name | Purpose |
 |--------|------|---------|
@@ -252,6 +253,7 @@ flowchart LR
 | `grace_score` | GRACE Score | Stratify mortality risk in acute coronary syndrome |
 | `has_bled` | HAS-BLED Score | Assess 1-year major bleeding risk in AF patients on anticoagulation |
 | `hfa_peff` | HFA-PEFF Score (Heart Failure with Preserved Ejection Fraction) | Diagnose HFpEF using echocardiographic and biomarker criteria |
+| `hydraulic_power_window` | Mean hydraulic power over a synchronized window | Compute signed pressure work and the covariance missed by multiplying mean pressure difference and mean flow. |
 | `score2` | SCORE2 (Systematic Coronary Risk Evaluation 2) | Estimate 10-year cardiovascular risk in apparently healthy individuals |
 | `timi_stemi` | TIMI Risk Score for STEMI | Predict 30-day mortality in STEMI patients |
 

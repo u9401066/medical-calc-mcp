@@ -3,7 +3,7 @@
 > 由目前 registry 自動產生，請勿手動編輯。
 > 重新產生指令：`uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2)。
 
-此快照包含 **158 個計算器**，涵蓋 **31 個主要專科**。
+此快照包含 **159 個計算器**，涵蓋 **31 個主要專科**。
 
 ## 架構與流程
 
@@ -27,7 +27,7 @@ flowchart LR
 | 專科 | 工具數 | 範例 tool ID |
 |------|------:|--------------|
 | 麻醉科 | 9 | `aldrete_score`, `apfel_ponv`, `asa_physical_status` |
-| 心臟科 | 13 | `acef_ii`, `cardiac_output_trace`, `cardiac_output_window` |
+| 心臟科 | 14 | `acef_ii`, `cardiac_output_trace`, `cardiac_output_window` |
 | 重症醫學科 | 20 | `anion_gap`, `apache_ii`, `cam_icu` |
 | 皮膚科 | 5 | `bsa_dermatology`, `dlqi`, `pasi` |
 | 急診醫學科 | 9 | `centor_score`, `glasgow_coma_scale`, `heart_score` |
@@ -82,6 +82,7 @@ flowchart LR
 | `grace_score` | GRACE Score | 心臟科 | Stratify mortality risk in acute coronary syndrome | 2 |
 | `has_bled` | HAS-BLED Score | 心臟科 | Assess 1-year major bleeding risk in AF patients on anticoagulation | 3 |
 | `hfa_peff` | HFA-PEFF Score (Heart Failure with Preserved Ejection Fraction) | 心臟科 | Diagnose HFpEF using echocardiographic and biomarker criteria | 2 |
+| `hydraulic_power_window` | Mean hydraulic power over a synchronized window | 心臟科 | Compute signed pressure work and the covariance missed by multiplying mean pressure difference and mean flow. | 1 |
 | `score2` | SCORE2 (Systematic Coronary Risk Evaluation 2) | 心臟科 | Estimate 10-year cardiovascular risk in apparently healthy individuals | 2 |
 | `timi_stemi` | TIMI Risk Score for STEMI | 心臟科 | Predict 30-day mortality in STEMI patients | 1 |
 | `anion_gap` | Anion Gap | 重症醫學科 | Calculate serum anion gap for metabolic acidosis differential diagnosis | 2 |
@@ -237,7 +238,7 @@ flowchart LR
 | `stras_score` | Stroke after Surgery (STRAS) Score | Estimate postoperative stroke risk after non-cardiac surgery |
 | `transfusion_calc` | Transfusion Volume Calculator | Calculate blood product volume needed for target Hct/Hgb/Plt |
 
-### 心臟科 (13)
+### 心臟科 (14)
 
 | Tool ID | 名稱 | 用途 |
 |--------|------|------|
@@ -252,6 +253,7 @@ flowchart LR
 | `grace_score` | GRACE Score | Stratify mortality risk in acute coronary syndrome |
 | `has_bled` | HAS-BLED Score | Assess 1-year major bleeding risk in AF patients on anticoagulation |
 | `hfa_peff` | HFA-PEFF Score (Heart Failure with Preserved Ejection Fraction) | Diagnose HFpEF using echocardiographic and biomarker criteria |
+| `hydraulic_power_window` | Mean hydraulic power over a synchronized window | Compute signed pressure work and the covariance missed by multiplying mean pressure difference and mean flow. |
 | `score2` | SCORE2 (Systematic Coronary Risk Evaluation 2) | Estimate 10-year cardiovascular risk in apparently healthy individuals |
 | `timi_stemi` | TIMI Risk Score for STEMI | Predict 30-day mortality in STEMI patients |
 

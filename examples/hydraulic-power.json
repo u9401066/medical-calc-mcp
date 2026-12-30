@@ -1,0 +1,6 @@
+[
+  {"pressure_edges_s":[0,6,12],"flow_edges_s":[0,6,12],"delta_pressure_mmhg":[80,80],"flow_l_min":[9,1],"basis":"synchronized_same_site_piecewise_constant"},
+  {"pressure_edges_s":[0,6,12],"flow_edges_s":[0,6,12],"delta_pressure_mmhg":[90,70],"flow_l_min":[7,3],"basis":"synchronized_same_site_piecewise_constant"},
+  {"pressure_edges_s":[0,6,12],"flow_edges_s":[0,6,12],"delta_pressure_mmhg":[90,70],"flow_l_min":[3,7],"basis":"synchronized_same_site_piecewise_constant"},
+  {"pressure_edges_s":[0,6,12],"flow_edges_s":[0,6,12],"delta_pressure_mmhg":[100,60],"flow_l_min":[5,5],"basis":"synchronized_same_site_piecewise_constant"}
+]

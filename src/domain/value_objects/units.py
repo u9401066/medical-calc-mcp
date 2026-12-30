@@ -28,6 +28,7 @@ class Unit(Enum):
     # Cardiovascular
     PERCENT_PER_YEAR = "%/year"  # Annual risk
     MMHG = "mmHg"  # Blood pressure
+    WATT = "W"  # Signed hydraulic power
     BPM = "bpm"  # Heart rate
 
     # Pulmonary
