@@ -25,6 +25,28 @@ MEASUREMENTS = {
 FIELDS = [*MEASUREMENTS, "basis"]
 
 
+MIX_REFERENCE = Reference(
+    citation="Raimondi Cominesi D, Forcione M, Pozzi M, et al. Pulmonary shunt in critical care: a practical approach with clinical scenarios. J Anesth Analg Crit Care. 2024;4:18. Equations 12, 15 and 20.",
+    doi="10.1186/s44158-024-00147-5",
+    pmid="38449055",
+    pmcid="PMC10916277",
+    year=2024,
+    level_of_evidence="Physiology review",
+)
+
+
+def mixed_content(capillary: Decimal, venous: Decimal, bypass: Decimal) -> Decimal:
+    return capillary - bypass * (capillary - venous)
+
+
+def effective_shunt(capillary: Decimal, venous: Decimal, arterial: Decimal, resolution: Decimal) -> tuple[str, float | None]:
+    if not venous <= arterial <= capillary:
+        return "incompatible_contents", None
+    if capillary - venous <= resolution:
+        return "unresolved_gradient", None
+    return "identified", float((capillary - arterial) / (capillary - venous))
+
+
 class PulmonaryOxygenMixCalculator(BaseCalculator):
     """Supply blood oxygen contents on one convention, with no implicit haemoglobin or saturation imputation."""
 
@@ -45,16 +67,7 @@ class PulmonaryOxygenMixCalculator(BaseCalculator):
                 clinical_questions=("Does the proposed bypass fraction reproduce the outlet oxygen content under a two-stream model?",),
                 keywords=("shunt", "venous admixture", "oxygen content", "DO2", "肺內分流", "氧輸送"),
             ),
-            references=(
-                Reference(
-                    citation="Raimondi Cominesi D, Forcione M, Pozzi M, et al. Pulmonary shunt in critical care: a practical approach with clinical scenarios. J Anesth Analg Crit Care. 2024;4:18. Equations 12, 15 and 20.",
-                    doi="10.1186/s44158-024-00147-5",
-                    pmid="38449055",
-                    pmcid="PMC10916277",
-                    year=2024,
-                    level_of_evidence="Physiology review",
-                ),
-            ),
+            references=(MIX_REFERENCE,),
             validation_status="needs_review",
         )
 
@@ -99,15 +112,8 @@ class PulmonaryOxygenMixCalculator(BaseCalculator):
         if venous > capillary:
             raise ValueError("Mixed venous oxygen content exceeds end-capillary content. Review streams and timing.")
         gradient = capillary - venous
-        predicted = capillary - shunt * gradient
-        inferred = None
-        if not venous <= arterial <= capillary:
-            status = "incompatible_contents"
-        elif gradient <= resolution:
-            status = "unresolved_gradient"
-        else:
-            inferred = float((capillary - arterial) / gradient)
-            status = "identified"
+        predicted = mixed_content(capillary, venous, shunt)
+        status, inferred = effective_shunt(capillary, venous, arterial, resolution)
         return ScoreResult(
             tool_id=self.tool_id,
             tool_name=self.name,

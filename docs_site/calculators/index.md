@@ -3,7 +3,7 @@
 > Generated from the live calculator registry. Do not edit manually.
 > Regenerate with `uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2).
 
-This snapshot contains **160 calculators** across **31 primary specialties**.
+This snapshot contains **161 calculators** across **31 primary specialties**.
 
 ## Architecture and workflow
 
@@ -51,7 +51,7 @@ flowchart LR
 | Palliative Care | 2 | `palliative_performance_scale`, `palliative_prognostic_index` |
 | Pediatrics | 7 | `apgar_score`, `pediatric_dosing`, `pediatric_gcs` |
 | Psychiatry | 9 | `caps5`, `gad7`, `hama` |
-| Pulmonology | 5 | `aa_gradient`, `curb65`, `psi_port` |
+| Pulmonology | 6 | `aa_gradient`, `curb65`, `psi_port` |
 | Rheumatology | 1 | `das28` |
 | Sleep Medicine | 5 | `athens_insomnia_scale`, `berlin_questionnaire`, `epworth_sleepiness_scale` |
 | Surgery | 6 | `caprini_vte`, `iss`, `parkland_formula` |
@@ -204,6 +204,7 @@ flowchart LR
 | `curb65` | CURB-65 Score | Pulmonology | Predict 30-day mortality in community-acquired pneumonia for disposition decisions | 2 |
 | `psi_port` | PSI/PORT Score for Pneumonia | Pulmonology | Stratify CAP patients by mortality risk to guide disposition | 2 |
 | `pulmonary_oxygen_mix` | Two-stream pulmonary oxygen mixing and effective shunt | Pulmonology | Check flow-weighted arterial oxygen content, delivery and the inverse effective shunt fraction in a synchronized two-stream balance. | 1 |
+| `regional_oxygen_mix` | Regional pulmonary oxygen mixing by crossing volume | Pulmonology | Combine parallel end-capillary outlets and their bypasses. Compare supplied bypass with effective shunt under a declared reference. | 1 |
 | `spesi` | Simplified Pulmonary Embolism Severity Index (sPESI) | Pulmonology | Risk stratify acute PE patients for 30-day mortality | 2 |
 | `das28` | DAS28 (Disease Activity Score 28) | Rheumatology | Measure disease activity in rheumatoid arthritis | 2 |
 | `athens_insomnia_scale` | Athens Insomnia Scale (AIS) | Sleep Medicine | Screen for insomnia using an ICD-based eight-item symptom scale | 2 |
@@ -488,7 +489,7 @@ flowchart LR
 | `phq2` | PHQ-2 (Patient Health Questionnaire-2) | Rapidly screen for depressive symptoms in primary and specialty care |
 | `phq9` | PHQ-9 (Patient Health Questionnaire-9) | Screen for depression and assess severity |
 
-### Pulmonology (5)
+### Pulmonology (6)
 
 | Tool ID | Name | Purpose |
 |--------|------|---------|
@@ -496,6 +497,7 @@ flowchart LR
 | `curb65` | CURB-65 Score | Predict 30-day mortality in community-acquired pneumonia for disposition decisions |
 | `psi_port` | PSI/PORT Score for Pneumonia | Stratify CAP patients by mortality risk to guide disposition |
 | `pulmonary_oxygen_mix` | Two-stream pulmonary oxygen mixing and effective shunt | Check flow-weighted arterial oxygen content, delivery and the inverse effective shunt fraction in a synchronized two-stream balance. |
+| `regional_oxygen_mix` | Regional pulmonary oxygen mixing by crossing volume | Combine parallel end-capillary outlets and their bypasses. Compare supplied bypass with effective shunt under a declared reference. |
 | `spesi` | Simplified Pulmonary Embolism Severity Index (sPESI) | Risk stratify acute PE patients for 30-day mortality |
 
 ### Rheumatology (1)

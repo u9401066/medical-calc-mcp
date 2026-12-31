@@ -90,20 +90,20 @@ IMPLEMENTED_GUIDELINE_TOOL_ALIASES: dict[str, str] = {
 
 DOC_EXPECTATIONS: dict[str, list[str]] = {
     "README.md": [
-        "Registry Snapshot**: 160 calculators across 31 specialties",
+        "Registry Snapshot**: 161 calculators across 31 specialties",
         "### Generated calculator catalog",
     ],
     "README.zh-TW.md": [
-        "Registry Snapshot**: 160 個計算器，涵蓋 31 個專科",
+        "Registry Snapshot**: 161 個計算器，涵蓋 31 個專科",
         "### 自動生成工具目錄",
     ],
     "docs_site/index.md": [
-        "160 Registered Medical Calculators for AI Agents",
-        "provides **160 registered medical calculators**",
-        "**160 Clinical Calculators**",
+        "161 Registered Medical Calculators for AI Agents",
+        "provides **161 registered medical calculators**",
+        "**161 Clinical Calculators**",
     ],
     "docs_site/development/roadmap.md": [
-        "- ✅ 160 Medical Calculators",
+        "- ✅ 161 Medical Calculators",
     ],
 }
 
@@ -235,8 +235,8 @@ def validate_docs(stats: RegistryStats, version: str, collected_tests: int | Non
     """Validate core documentation snapshots against implementation stats."""
     issues: list[str] = []
 
-    if stats.calculator_count != 160:
-        issues.append(f"Expected 160 calculators, found {stats.calculator_count}.")
+    if stats.calculator_count != 161:
+        issues.append(f"Expected 161 calculators, found {stats.calculator_count}.")
     if stats.specialty_count != 31:
         issues.append(f"Expected 31 specialties, found {stats.specialty_count}.")
     if stats.unique_pmids != 293:

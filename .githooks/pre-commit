@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 case "${1:-}" in
+  --regional-oxygen-stdin) exec uv run --locked --extra dev python -m scripts.oxygen_mix_readback --regional ;;
+  --regional-oxygen) exec uv run --locked --extra dev pytest -q --tb=short tests/test_regional_oxygen_mix.py tests/e2e/test_regional_oxygen_mix.py tests/test_pulmonary_oxygen_mix.py tests/test_scale_expansion_batch.py::test_registry_includes_batch_expansion_tools ;;
   --oxygen-mix-stdin) exec uv run --locked --extra dev python -m scripts.oxygen_mix_readback ;;
   --oxygen-mix) exec uv run --locked --extra dev pytest -q --tb=short tests/test_pulmonary_oxygen_mix.py tests/e2e/test_pulmonary_oxygen_mix.py tests/test_scale_expansion_batch.py::test_registry_includes_batch_expansion_tools ;;
   --hydraulic-power-stdin) exec uv run --locked --extra dev python -m scripts.hydraulic_power_readback ;;

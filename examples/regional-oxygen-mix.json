@@ -1,0 +1,5 @@
+[
+  {"seconds": 1.5, "venous_ml_dl": 12, "ideal_capillary_ml_dl": 20, "resolution_ml_dl": 0.01, "bed_ml": [75,25], "bypass_fraction": [0,0], "capillary_ml_dl": [20,16], "basis":"synchronized_regional_volumes"},
+  {"seconds": 1.5, "venous_ml_dl": 12, "ideal_capillary_ml_dl": 20, "resolution_ml_dl": 0.01, "bed_ml": [75,25], "bypass_fraction": [0,0.5], "capillary_ml_dl": [20,20], "basis":"synchronized_regional_volumes"},
+  {"seconds": 1.5, "venous_ml_dl": 12, "ideal_capillary_ml_dl": 20, "resolution_ml_dl": 0.01, "bed_ml": [75,25], "bypass_fraction": [0,0.5], "capillary_ml_dl": [20,16], "basis":"synchronized_regional_volumes"}
+]
