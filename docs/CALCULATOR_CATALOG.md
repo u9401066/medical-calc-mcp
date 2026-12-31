@@ -164,7 +164,7 @@ flowchart LR
 | `free_water_deficit` | Free Water Deficit | Nephrology | Calculate free water deficit for hypernatremia treatment | 3 |
 | `kdigo_aki` | KDIGO AKI Staging | Nephrology | Classify acute kidney injury severity by KDIGO criteria | 3 |
 | `serum_osmolality` | Serum Osmolality (Calculated) | Nephrology | Calculate serum osmolality from sodium, glucose, and BUN | 2 |
-| `timed_urine_output` | Timed urine collection per body weight | Nephrology | Normalize a complete urine collection for its actual measurement interval and explicitly supplied adult body weight. | 1 |
+| `timed_urine_output` | Timed urine collection per body weight | Nephrology | Normalize a complete urine collection for its actual measurement interval and explicitly supplied adult body weight. | 2 |
 | `abcd2` | ABCD2 Score | Neurology | Predict stroke risk after TIA at 2, 7, and 90 days | 2 |
 | `fisher_grade` | Fisher Grade (Modified Fisher Scale) | Neurology | Predict vasospasm risk in subarachnoid hemorrhage based on CT findings | 2 |
 | `four_score` | FOUR Score (Full Outline of UnResponsiveness) | Neurology | Assess coma severity with detailed brainstem and respiratory evaluation | 1 |

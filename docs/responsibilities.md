@@ -68,3 +68,9 @@ flowchart LR
 只需要一種產物時，直接使用該專案。由宿主 Agent 按需選擇入口，各專案可獨立安裝、測試和發版。勿在套件中匯入相鄰 checkout、共用虛擬環境或讀取對方資料庫。跨專案引用時，保留產物版本或 commit、輸入定義與單位、適用前提、結果、限制及可重驗的位置。缺少來源或工具時標為未驗證。這是交接清單，無須新增服務或修改既有 API。
 
 公開範例只使用合成或可授權公開的資料。跨程序只傳必要且已獲授權的欄位，禁止轉送病歷原文、識別碼或憑證。
+
+## 研究算術與來源分類
+
+[全血三相分配](blood-partition.md) 只在本機檢查合成假設的數值，尚未收入臨床註冊表。相同總濃度可對應多種游離濃度，呼叫端必須給定結合參數。
+
+[公式來源清單](../data/formula_provenance.json) 將六項既有計算列為 `derived`。其中 `hydraulic_power_window` 做有向時間積分，`pulmonary_oxygen_mix` 與 `regional_oxygen_mix` 依指定流量或容積混合，`regional_fick_oxygen` 用區域收支，`timed_urine_output` 僅換算收集量，`weir_calorimetry` 省略尿氮修正。這些分類描述運算與原始來源的關係。審查狀態及適用限制仍按個別計算器記錄。

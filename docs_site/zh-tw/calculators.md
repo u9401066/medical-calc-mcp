@@ -164,7 +164,7 @@ flowchart LR
 | `free_water_deficit` | Free Water Deficit | 腎臟科 | Calculate free water deficit for hypernatremia treatment | 3 |
 | `kdigo_aki` | KDIGO AKI Staging | 腎臟科 | Classify acute kidney injury severity by KDIGO criteria | 3 |
 | `serum_osmolality` | Serum Osmolality (Calculated) | 腎臟科 | Calculate serum osmolality from sodium, glucose, and BUN | 2 |
-| `timed_urine_output` | Timed urine collection per body weight | 腎臟科 | Normalize a complete urine collection for its actual measurement interval and explicitly supplied adult body weight. | 1 |
+| `timed_urine_output` | Timed urine collection per body weight | 腎臟科 | Normalize a complete urine collection for its actual measurement interval and explicitly supplied adult body weight. | 2 |
 | `abcd2` | ABCD2 Score | 神經科 | Predict stroke risk after TIA at 2, 7, and 90 days | 2 |
 | `fisher_grade` | Fisher Grade (Modified Fisher Scale) | 神經科 | Predict vasospasm risk in subarachnoid hemorrhage based on CT findings | 2 |
 | `four_score` | FOUR Score (Full Outline of UnResponsiveness) | 神經科 | Assess coma severity with detailed brainstem and respiratory evaluation | 1 |

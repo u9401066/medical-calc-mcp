@@ -44,6 +44,12 @@ class TimedUrineOutputCalculator(BaseCalculator):
                     year=2012,
                     level_of_evidence="Clinical guideline",
                 ),
+                Reference(
+                    citation="Kellum JA, Lameire N; KDIGO AKI Guideline Work Group. Diagnosis, evaluation, and management of acute kidney injury: a KDIGO summary (Part 1). Crit Care. 2013;17(1):204.",
+                    doi="10.1186/cc11454",
+                    pmid="23394211",
+                    year=2013,
+                ),
             ),
             validation_status="needs_review",
         )

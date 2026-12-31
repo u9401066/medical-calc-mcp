@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 case "${1:-}" in
+  --blood-partition-stdin) exec uv run --locked --extra dev python -m scripts.blood_partition_readback ;;
+  --blood-partition) exec uv run --locked --extra dev pytest -q --tb=short tests/test_blood_partition.py tests/test_timed_urine_output.py tests/test_formula_provenance.py::test_formula_provenance_manifest_covers_full_registry ;;
   --regional-oxygen-stdin) exec uv run --locked --extra dev python -m scripts.oxygen_mix_readback --regional ;;
   --regional-oxygen) exec uv run --locked --extra dev pytest -q --tb=short tests/test_regional_oxygen_mix.py tests/e2e/test_regional_oxygen_mix.py tests/test_pulmonary_oxygen_mix.py tests/test_scale_expansion_batch.py::test_registry_includes_batch_expansion_tools ;;
   --oxygen-mix-stdin) exec uv run --locked --extra dev python -m scripts.oxygen_mix_readback ;;

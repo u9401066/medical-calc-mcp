@@ -2,7 +2,7 @@
 
 [引用方式 · Cite this software](CITING.md) · [BibTeX](CITATION.bib)
 
-[Agent contract](agent-contract.json) · [Cardiac output from beat volumes or signed flow](docs/cardiac-output-window.md) · [Phoenix Sepsis Score and Phoenix-8](docs/phoenix-sepsis.md) · [Recorded RASS and CAM-ICU arousal](docs/rass-observation.md) · [Observed tidal volume per predicted kg](docs/respiratory-size.md) · [Paired indirect calorimetry](docs/weir-calorimetry.md) · [Timed urine collection](docs/timed-urine-output.md) · [Regional Fick oxygen uptake](docs/regional-fick.md) · [Synchronized hydraulic power](docs/hydraulic-power.md) · [Pulmonary oxygen mixing by bed](docs/pulmonary-oxygen-mix.md)
+[Agent contract](agent-contract.json) · [Cardiac output from beat volumes or signed flow](docs/cardiac-output-window.md) · [Phoenix Sepsis Score and Phoenix-8](docs/phoenix-sepsis.md) · [Recorded RASS and CAM-ICU arousal](docs/rass-observation.md) · [Observed tidal volume per predicted kg](docs/respiratory-size.md) · [Paired indirect calorimetry](docs/weir-calorimetry.md) · [Timed urine collection](docs/timed-urine-output.md) · [Regional Fick oxygen uptake](docs/regional-fick.md) · [Synchronized hydraulic power](docs/hydraulic-power.md) · [Pulmonary oxygen mixing by bed](docs/pulmonary-oxygen-mix.md) · [Synthetic blood partition check](docs/blood-partition.md)
 
 [Project responsibilities and dependencies (繁體中文)](docs/responsibilities.md)
 

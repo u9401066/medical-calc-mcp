@@ -152,12 +152,18 @@
     "corrected_sodium",
     "delta_ratio",
     "free_water_deficit",
+    "hydraulic_power_window",
     "ideal_body_weight",
     "mabl",
     "osmolar_gap",
     "pf_ratio",
+    "pulmonary_oxygen_mix",
+    "regional_fick_oxygen",
+    "regional_oxygen_mix",
     "serum_osmolality",
+    "timed_urine_output",
     "transfusion_calc",
+    "weir_calorimetry",
     "winters_formula"
   ]
 }
