@@ -1,0 +1,5 @@
+[
+  {"flow_l_min": 4, "shunt_fraction": 0.25, "capillary_ml_dl": 20, "venous_ml_dl": 12, "arterial_ml_dl": 18, "resolution_ml_dl": 0.01, "basis": "synchronized_two_stream"},
+  {"flow_l_min": 2, "shunt_fraction": 0.25, "capillary_ml_dl": 20, "venous_ml_dl": 12, "arterial_ml_dl": 18, "resolution_ml_dl": 0.01, "basis": "synchronized_two_stream"},
+  {"flow_l_min": 4, "shunt_fraction": 0.25, "capillary_ml_dl": 20, "venous_ml_dl": 19.99, "arterial_ml_dl": 20, "resolution_ml_dl": 0.01, "basis": "synchronized_two_stream"}
+]

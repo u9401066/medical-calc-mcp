@@ -90,20 +90,20 @@ IMPLEMENTED_GUIDELINE_TOOL_ALIASES: dict[str, str] = {
 
 DOC_EXPECTATIONS: dict[str, list[str]] = {
     "README.md": [
-        "Registry Snapshot**: 159 calculators across 31 specialties",
+        "Registry Snapshot**: 160 calculators across 31 specialties",
         "### Generated calculator catalog",
     ],
     "README.zh-TW.md": [
-        "Registry Snapshot**: 159 個計算器，涵蓋 31 個專科",
+        "Registry Snapshot**: 160 個計算器，涵蓋 31 個專科",
         "### 自動生成工具目錄",
     ],
     "docs_site/index.md": [
-        "159 Registered Medical Calculators for AI Agents",
-        "provides **159 registered medical calculators**",
-        "**159 Clinical Calculators**",
+        "160 Registered Medical Calculators for AI Agents",
+        "provides **160 registered medical calculators**",
+        "**160 Clinical Calculators**",
     ],
     "docs_site/development/roadmap.md": [
-        "- ✅ 159 Medical Calculators",
+        "- ✅ 160 Medical Calculators",
     ],
 }
 
@@ -235,14 +235,14 @@ def validate_docs(stats: RegistryStats, version: str, collected_tests: int | Non
     """Validate core documentation snapshots against implementation stats."""
     issues: list[str] = []
 
-    if stats.calculator_count != 159:
-        issues.append(f"Expected 159 calculators, found {stats.calculator_count}.")
+    if stats.calculator_count != 160:
+        issues.append(f"Expected 160 calculators, found {stats.calculator_count}.")
     if stats.specialty_count != 31:
         issues.append(f"Expected 31 specialties, found {stats.specialty_count}.")
-    if stats.unique_pmids != 292:
-        issues.append(f"Expected 292 unique PMIDs, found {stats.unique_pmids}.")
-    if stats.unique_dois != 249:
-        issues.append(f"Expected 249 unique DOIs, found {stats.unique_dois}.")
+    if stats.unique_pmids != 293:
+        issues.append(f"Expected 293 unique PMIDs, found {stats.unique_pmids}.")
+    if stats.unique_dois != 250:
+        issues.append(f"Expected 250 unique DOIs, found {stats.unique_dois}.")
     if stats.tools_without_references:
         issues.append("Calculators without references: " + ", ".join(stats.tools_without_references))
 

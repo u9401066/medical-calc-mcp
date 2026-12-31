@@ -2,7 +2,7 @@
 
 [引用方式 · Cite this software](CITING.md) · [BibTeX](CITATION.bib)
 
-[Agent 交接契約](agent-contract.json) · [用每搏量或有向血流計算心輸出](docs/cardiac-output-window.md) · [兒科 Phoenix 判準與八器官分數](docs/phoenix-sepsis.md) · [已記錄 RASS 與 CAM-ICU 覺醒條件](docs/rass-observation.md) · [成人潮氣量與預測體重](docs/respiratory-size.md) · [同窗間接熱量估計](docs/weir-calorimetry.md) · [定時尿袋收集量](docs/timed-urine-output.md) · [區域 Fick 攝氧](docs/regional-fick.md) · [同步壓差與流量的水力功率](docs/hydraulic-power.md)
+[Agent 交接契約](agent-contract.json) · [用每搏量或有向血流計算心輸出](docs/cardiac-output-window.md) · [兒科 Phoenix 判準與八器官分數](docs/phoenix-sepsis.md) · [已記錄 RASS 與 CAM-ICU 覺醒條件](docs/rass-observation.md) · [成人潮氣量與預測體重](docs/respiratory-size.md) · [同窗間接熱量估計](docs/weir-calorimetry.md) · [定時尿袋收集量](docs/timed-urine-output.md) · [區域 Fick 攝氧](docs/regional-fick.md) · [同步壓差與流量的水力功率](docs/hydraulic-power.md) · [肺內血流混合與氧輸送](docs/pulmonary-oxygen-mix.md)
 
 [專案分工與相依原則](docs/responsibilities.md)
 
@@ -14,7 +14,7 @@
 [![MCP SDK](https://img.shields.io/badge/MCP-MCPServer-green.svg)](https://github.com/modelcontextprotocol/python-sdk)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-targeted%20local-blue.svg)](#-開發指南)
-[![References](https://img.shields.io/badge/references-292%20PMIDs%20|%20249%20DOIs-blue.svg)](#-參考文獻)
+[![References](https://img.shields.io/badge/references-293%20PMIDs%20|%20250%20DOIs-blue.svg)](#-參考文獻)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 [![Code Style](https://img.shields.io/badge/code%20style-ruff-orange.svg)](https://github.com/astral-sh/ruff)
 [![Architecture](https://img.shields.io/badge/architecture-DDD%20Onion-purple.svg)](#-架構)
@@ -831,13 +831,13 @@ LowLevelKey(
 
 ## 🔧 可用工具
 
-> **品質快照**: 292 個 PMID | 249 個 DOI | 100% 計算器具文獻引用
+> **品質快照**: 293 個 PMID | 250 個 DOI | 100% 計算器具文獻引用
 
 ### 📑 快速導覽
 <!-- BEGIN GENERATED:CATALOG_OVERVIEW_ZH -->
 此 README 不再內嵌手動維護的完整工具清單；repository docs 與網站版都改由同一生成來源輸出。
 
-**Registry Snapshot**: 159 個計算器，涵蓋 31 個專科
+**Registry Snapshot**: 160 個計算器，涵蓋 31 個專科
 
 - [完整工具目錄](docs/CALCULATOR_CATALOG.zh-TW.md)
 - [English catalog](docs/CALCULATOR_CATALOG.md)

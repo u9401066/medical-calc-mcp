@@ -222,6 +222,7 @@ from .timed_urine_output import TimedUrineOutputCalculator
 from .weir_calorimetry import WeirCalorimetryCalculator
 from .cardiac_output_window import CardiacOutputTraceCalculator, CardiacOutputWindowCalculator
 from .hydraulic_power_window import HydraulicPowerWindowCalculator
+from .pulmonary_oxygen_mix import PulmonaryOxygenMixCalculator
 from .shock_index import ShockIndexCalculator
 
 # MedCalc-Bench P0: Sepsis Assessment
@@ -304,6 +305,7 @@ __all__ = [
     "CardiacOutputTraceCalculator",
     "CardiacOutputWindowCalculator",
     "HydraulicPowerWindowCalculator",
+    "PulmonaryOxygenMixCalculator",
     "WeirCalorimetryCalculator",
     "TimedUrineOutputCalculator",
     "RegionalFickOxygenCalculator",
@@ -507,6 +509,7 @@ CALCULATORS: list[type[BaseCalculator]] = [
     CardiacOutputTraceCalculator,
     CardiacOutputWindowCalculator,
     HydraulicPowerWindowCalculator,
+    PulmonaryOxygenMixCalculator,
     WeirCalorimetryCalculator,
     TimedUrineOutputCalculator,
     RegionalFickOxygenCalculator,

@@ -3,7 +3,7 @@
 > 由目前 registry 自動產生，請勿手動編輯。
 > 重新產生指令：`uv run python scripts/generate_tool_catalog_docs.py` (v1.6.2)。
 
-此快照包含 **159 個計算器**，涵蓋 **31 個主要專科**。
+此快照包含 **160 個計算器**，涵蓋 **31 個主要專科**。
 
 ## 架構與流程
 
@@ -51,7 +51,7 @@ flowchart LR
 | palliative care | 2 | `palliative_performance_scale`, `palliative_prognostic_index` |
 | 小兒科 | 7 | `apgar_score`, `pediatric_dosing`, `pediatric_gcs` |
 | 精神科 | 9 | `caps5`, `gad7`, `hama` |
-| 胸腔科 | 4 | `aa_gradient`, `curb65`, `psi_port` |
+| 胸腔科 | 5 | `aa_gradient`, `curb65`, `psi_port` |
 | 風濕免疫科 | 1 | `das28` |
 | sleep medicine | 5 | `athens_insomnia_scale`, `berlin_questionnaire`, `epworth_sleepiness_scale` |
 | 外科 | 6 | `caprini_vte`, `iss`, `parkland_formula` |
@@ -203,6 +203,7 @@ flowchart LR
 | `aa_gradient` | Alveolar-arterial (A-a) Oxygen Gradient | 胸腔科 | Calculate A-a gradient to evaluate hypoxemia etiology | 3 |
 | `curb65` | CURB-65 Score | 胸腔科 | Predict 30-day mortality in community-acquired pneumonia for disposition decisions | 2 |
 | `psi_port` | PSI/PORT Score for Pneumonia | 胸腔科 | Stratify CAP patients by mortality risk to guide disposition | 2 |
+| `pulmonary_oxygen_mix` | Two-stream pulmonary oxygen mixing and effective shunt | 胸腔科 | Check flow-weighted arterial oxygen content, delivery and the inverse effective shunt fraction in a synchronized two-stream balance. | 1 |
 | `spesi` | Simplified Pulmonary Embolism Severity Index (sPESI) | 胸腔科 | Risk stratify acute PE patients for 30-day mortality | 2 |
 | `das28` | DAS28 (Disease Activity Score 28) | 風濕免疫科 | Measure disease activity in rheumatoid arthritis | 2 |
 | `athens_insomnia_scale` | Athens Insomnia Scale (AIS) | sleep medicine | Screen for insomnia using an ICD-based eight-item symptom scale | 2 |
@@ -487,13 +488,14 @@ flowchart LR
 | `phq2` | PHQ-2 (Patient Health Questionnaire-2) | Rapidly screen for depressive symptoms in primary and specialty care |
 | `phq9` | PHQ-9 (Patient Health Questionnaire-9) | Screen for depression and assess severity |
 
-### 胸腔科 (4)
+### 胸腔科 (5)
 
 | Tool ID | 名稱 | 用途 |
 |--------|------|------|
 | `aa_gradient` | Alveolar-arterial (A-a) Oxygen Gradient | Calculate A-a gradient to evaluate hypoxemia etiology |
 | `curb65` | CURB-65 Score | Predict 30-day mortality in community-acquired pneumonia for disposition decisions |
 | `psi_port` | PSI/PORT Score for Pneumonia | Stratify CAP patients by mortality risk to guide disposition |
+| `pulmonary_oxygen_mix` | Two-stream pulmonary oxygen mixing and effective shunt | Check flow-weighted arterial oxygen content, delivery and the inverse effective shunt fraction in a synchronized two-stream balance. |
 | `spesi` | Simplified Pulmonary Embolism Severity Index (sPESI) | Risk stratify acute PE patients for 30-day mortality |
 
 ### 風濕免疫科 (1)
