@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 case "${1:-}" in
+  --renal-window-stdin) exec uv run --locked --extra dev python -m scripts.renal_window_readback ;;
+  --renal-window) exec uv run --locked --extra dev pytest -q --tb=short tests/test_renal_window.py ;;
   --blood-partition-stdin) exec uv run --locked --extra dev python -m scripts.blood_partition_readback ;;
   --blood-partition) exec uv run --locked --extra dev pytest -q --tb=short tests/test_blood_partition.py tests/test_timed_urine_output.py tests/test_formula_provenance.py::test_formula_provenance_manifest_covers_full_registry ;;
   --regional-oxygen-stdin) exec uv run --locked --extra dev python -m scripts.oxygen_mix_readback --regional ;;

@@ -71,6 +71,8 @@ flowchart LR
 
 ## 研究算術與來源分類
 
+[合成腎臟時窗](renal-window.md) 使用已知的濾液、排泄與補液累積量，核對雙庫血量變化。尿袋讀值不能提供濾出量。
+
 [全血三相分配](blood-partition.md) 只在本機檢查合成假設的數值，尚未收入臨床註冊表。相同總濃度可對應多種游離濃度，呼叫端必須給定結合參數。
 
 [公式來源清單](../data/formula_provenance.json) 將六項既有計算列為 `derived`。其中 `hydraulic_power_window` 做有向時間積分，`pulmonary_oxygen_mix` 與 `regional_oxygen_mix` 依指定流量或容積混合，`regional_fick_oxygen` 用區域收支，`timed_urine_output` 僅換算收集量，`weir_calorimetry` 省略尿氮修正。這些分類描述運算與原始來源的關係。審查狀態及適用限制仍按個別計算器記錄。
