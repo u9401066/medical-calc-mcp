@@ -18,7 +18,7 @@ Reference:
     Sequential Organ Failure Assessment (SOFA)-2 Score.
     JAMA. Published Online October 29, 2025.
     DOI: 10.1001/jama.2025.20516
-    PMID: 39476328
+    PMID: 41159833
 """
 
 from typing import Optional
@@ -138,7 +138,7 @@ class Sofa2ScoreCalculator(BaseCalculator):
                     "of the Sequential Organ Failure Assessment (SOFA)-2 Score. "
                     "JAMA. Published Online October 29, 2025.",
                     doi="10.1001/jama.2025.20516",
-                    pmid="39476328",
+                    pmid="41159833",
                     year=2025,
                 ),
                 Reference(
@@ -183,10 +183,10 @@ class Sofa2ScoreCalculator(BaseCalculator):
             map_value: Mean arterial pressure (mmHg), if no vasopressors
             norepinephrine_epinephrine_dose: Combined norepinephrine + epinephrine dose (µg/kg/min)
             receiving_sedation_or_delirium_drugs: Whether receiving sedative/delirium medications
-            advanced_ventilatory_support: High FiO2, high PEEP, or proning
+            advanced_ventilatory_support: High-flow nasal cannula, CPAP, bilevel, noninvasive or invasive ventilation
             on_ecmo: Whether on ECMO support
             urine_output_6h: Urine output in mL/kg/h over 6 hours (for <0.5 criterion)
-            urine_output_12h: Urine output in mL/kg/h over 12 hours (for <0.5 criterion)
+            urine_output_12h: Urine output in mL/kg/h over 12 hours (for <0.5 criterion, and 0 = anuria)
             urine_output_24h: Urine output in mL/kg/h over 24 hours (for <0.3 criterion)
             on_rrt: Whether on renal replacement therapy
 
@@ -275,7 +275,8 @@ class Sofa2ScoreCalculator(BaseCalculator):
         Score 3: P/F ≤ 150 AND advanced ventilatory support
         Score 4: P/F ≤ 75 AND advanced ventilatory support OR ECMO
 
-        Advanced ventilatory support: High FiO2 (>0.6), High PEEP, or proning
+        Advanced ventilatory support: high-flow nasal cannula, CPAP, bilevel, noninvasive or invasive ventilation.
+        Without it, a P/F ≤ 225 scores 2 however low it is.
         """
         if on_ecmo:
             return 4
@@ -286,10 +287,12 @@ class Sofa2ScoreCalculator(BaseCalculator):
             return 1
         elif pao2_fio2 > 150:  # ≤ 225
             return 2
+        elif not advanced_support:  # ≤ 150, but scores 3 and 4 need advanced support
+            return 2
         elif pao2_fio2 > 75:  # ≤ 150
-            return 3 if advanced_support else 2
+            return 3
         else:  # ≤ 75
-            return 4 if advanced_support else 3
+            return 4
 
     def _cardiovascular_score(self, map_value: Optional[float], ne_epi_dose: Optional[float]) -> int:
         """
@@ -347,7 +350,7 @@ class Sofa2ScoreCalculator(BaseCalculator):
         Score 0: Cr ≤ 1.2
         Score 1: Cr ≤ 2.0 (> 1.2) OR UO < 0.5 mL/kg/h for 6-12 hours
         Score 2: Cr ≤ 3.5 (> 2.0) OR UO < 0.5 mL/kg/h for ≥ 12 hours
-        Score 3: Cr > 3.5 OR UO < 0.3 mL/kg/h for ≥ 24 hours
+        Score 3: Cr > 3.5 OR UO < 0.3 mL/kg/h for ≥ 24 hours OR anuria (0 mL) for ≥ 12 hours
         Score 4: RRT or meeting criteria for RRT
 
         Use worst score from creatinine or urine output
@@ -381,11 +384,15 @@ class Sofa2ScoreCalculator(BaseCalculator):
 
         UO parameters are in mL/kg/h.
         - uo_6h: UO over 6 hours (<0.5 for 6-12h = score 1)
-        - uo_12h: UO over 12 hours (<0.5 for ≥12h = score 2)
+        - uo_12h: UO over 12 hours (<0.5 for ≥12h = score 2, 0 for ≥12h = score 3)
         - uo_24h: UO over 24 hours (<0.3 for ≥24h = score 3)
         """
         # Check 24h output first (for score 3)
         if uo_24h is not None and uo_24h < 0.3:
+            return 3
+
+        # Anuria for 12h (for score 3)
+        if uo_12h is not None and uo_12h <= 0:
             return 3
 
         # Check 12h output (for score 2)
